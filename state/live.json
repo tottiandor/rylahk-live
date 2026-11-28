@@ -8,7 +8,7 @@
   "finalSent": false,
   "games": {
    "06m8o": "COV 0 @ LEE 3 F|06m8o|3",
-   "06m8p": "BRF 4 @ MUN 0 94'|06m8p|2",
+   "06m8p": "BRF 4 @ MUN 0 F|06m8p|3",
    "06m8q": "CHE 2 @ NOT 3 F|06m8q|3"
   },
   "labels": {
@@ -61,7 +61,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1795884707.8222024,
+  "lastDigest": 1795885166.5867243,
   "me": "6jj1vsj8mruuonm3",
   "names": {
    "03vlj": {
@@ -1142,7 +1142,7 @@
   "finalSent": false,
   "games": {
    "06m8o": "COV 0 @ LEE 3 F|06m8o|3",
-   "06m8p": "BRF 4 @ MUN 0 94'|06m8p|2",
+   "06m8p": "BRF 4 @ MUN 0 F|06m8p|3",
    "06m8q": "CHE 2 @ NOT 3 F|06m8q|3"
   },
   "labels": {
@@ -1196,7 +1196,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1795884706.025056,
+  "lastDigest": 1795885164.6419272,
   "me": "wfwa6qr6mrsux39t",
   "names": {
    "02lm7": {
@@ -1975,11 +1975,14 @@
  },
  "yb5sb5camrzcbh8e": {
   "announced": true,
-  "digest": {},
+  "digest": {
+   "5xsj4mxjms0a28ls": {},
+   "ks7shg1bms0cbl49": {}
+  },
   "finalSent": false,
   "games": {
    "06m8o": "COV 0 @ LEE 3 F|06m8o|3",
-   "06m8p": "BRF 4 @ MUN 0 94'|06m8p|2",
+   "06m8p": "BRF 4 @ MUN 0 F|06m8p|3",
    "06m8q": "CHE 2 @ NOT 3 F|06m8q|3"
   },
   "labels": {
@@ -2032,7 +2035,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1795884772.3950727,
+  "lastDigest": 1795885103.5408008,
   "me": "5xsj4mxjms0a28ls",
   "names": {
    "02lpf": {
@@ -3000,8 +3003,8 @@
       0
      ],
      "5010#6108#-1": [
-      0,
-      0
+      1.0,
+      1.0
      ],
      "5010#6120#-1": [
       27.0,
