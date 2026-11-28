@@ -1488,15 +1488,15 @@
     "pos": "M",
     "short": "J. Grealish"
    },
-   "02lpf": {
-    "club": "AVL",
-    "pos": "M",
-    "short": "R. Barkley"
-   },
    "03fgo": {
     "club": "TOT",
     "pos": "F",
     "short": "D. Solanke"
+   },
+   "03gu5": {
+    "club": "TOT",
+    "pos": "D",
+    "short": "A. Robertson"
    },
    "03ksl": {
     "club": "HUL",
@@ -2519,10 +2519,10 @@
   "lastDigest": 1795894096.6645422,
   "me": "5xsj4mxjms0a28ls",
   "names": {
-   "02lpf": {
-    "club": "AVL",
-    "pos": "M",
-    "short": "R. Barkley"
+   "02lsa": {
+    "club": "NEW",
+    "pos": "D",
+    "short": "D. Burn"
    },
    "02lz0": {
     "club": "CHE",
