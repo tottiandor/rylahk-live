@@ -46,8 +46,8 @@
     "news": "",
     "status": "a"
    },
-   "06mn1": {
-    "chance": null,
+   "06mgd": {
+    "chance": 100,
     "news": "",
     "status": "a"
    },
@@ -94,7 +94,9 @@
     "status": []
    },
    "04ug0": {
-    "news": [],
+    "news": [
+     "Nov 28, 1:30 PM: Longstaff scored two goals and assisted..."
+    ],
     "status": []
    },
    "052cb": {
@@ -110,7 +112,9 @@
     ]
    },
    "05l2z": {
-    "news": [],
+    "news": [
+     "Nov 28, 1:30 PM: Thomas had one tackle (zero won), five..."
+    ],
     "status": []
    },
    "05trb": {
@@ -125,7 +129,7 @@
     "news": [],
     "status": []
    },
-   "06mn1": {
+   "06mgd": {
     "news": [],
     "status": []
    },
@@ -134,15 +138,11 @@
     "status": []
    },
    "06v21": {
-    "news": [
-     "Nov 27, 2:02 PM: Wirtz scored one goal to go with one..."
-    ],
+    "news": [],
     "status": []
    },
    "06y26": {
-    "news": [
-     "Nov 27, 9:21 AM: Boscagli (illness) is expected to be..."
-    ],
+    "news": [],
     "status": [
      "Illness - Late fitness test (Game-time decision) - Expected return Nov 29"
     ]
@@ -181,6 +181,7 @@
    "0639x": 68,
    "0689w": 125,
    "06clt": 70,
+   "06mgd": 315,
    "06mn1": 600,
    "06mnc": 214,
    "06r5b": 127,
@@ -214,6 +215,10 @@
     "fx": "2026-11-28 04:07",
     "what": "Nov 27, 5:38 PM: Gibbs-White scored twice on a..."
    },
+   "04ug0": {
+    "fx": "2026-11-28 20:49",
+    "what": "Nov 28, 1:30 PM: Longstaff scored two goals and assisted..."
+   },
    "051k7": {
     "fx": "2026-10-13 18:05",
     "what": "Oct 13, 9:34 AM: James was absent for the first 15..."
@@ -228,8 +233,8 @@
     "what": "Could be out until 2027"
    },
    "05l2z": {
-    "fx": "2026-11-22 16:25",
-    "what": "Nov 22, 3:35 AM: Thomas had 10 clearancesand two..."
+    "fx": "2026-11-28 20:49",
+    "what": "Nov 28, 1:30 PM: Thomas had one tackle (zero won), five..."
    },
    "05ogb": {
     "fx": "2026-11-03 11:24",
@@ -321,31 +326,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "548961",
-    "548962",
-    "548963",
-    "548964",
-    "548965",
-    "548966",
-    "548967",
-    "548968",
-    "548969",
-    "548970",
-    "548971",
-    "548972",
-    "549001",
-    "549002",
-    "549003",
-    "549004",
-    "549005",
-    "549006",
-    "549007",
-    "549008",
-    "549009",
-    "549010",
-    "549011",
-    "549012",
-    "549013",
     "549014",
     "549015",
     "549016",
@@ -520,7 +500,32 @@
     "549506",
     "549507",
     "549508",
-    "549509"
+    "549509",
+    "549592",
+    "549593",
+    "549594",
+    "549595",
+    "549596",
+    "549597",
+    "549598",
+    "549599",
+    "549600",
+    "549601",
+    "549602",
+    "549603",
+    "549604",
+    "549605",
+    "549606",
+    "549607",
+    "549608",
+    "549609",
+    "549610",
+    "549611",
+    "549612",
+    "549613",
+    "549614",
+    "549615",
+    "549616"
    ]
   },
   "rwSent": {
@@ -552,20 +557,20 @@
     "news": "",
     "status": "a"
    },
-   "02lpf": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
-   },
    "03fgo": {
     "chance": null,
     "news": "",
     "status": "a"
    },
-   "03r8x": {
-    "chance": null,
+   "03gu5": {
+    "chance": 100,
     "news": "",
     "status": "a"
+   },
+   "03r8x": {
+    "chance": 75,
+    "news": "Ankle injury - 75% chance of playing",
+    "status": "d"
    },
    "04fk1": {
     "chance": null,
@@ -588,11 +593,6 @@
     "status": "a"
    },
    "05oz3": {
-    "chance": null,
-    "news": "",
-    "status": "a"
-   },
-   "05tr1": {
     "chance": null,
     "news": "",
     "status": "a"
@@ -627,6 +627,11 @@
     "news": "",
     "status": "a"
    },
+   "06zwj": {
+    "chance": null,
+    "news": "",
+    "status": "a"
+   },
    "078wo": {
     "chance": 100,
     "news": "",
@@ -638,17 +643,21 @@
     "news": [],
     "status": []
    },
-   "02lpf": {
-    "news": [],
-    "status": []
-   },
    "03fgo": {
     "news": [],
     "status": []
    },
-   "03r8x": {
+   "03gu5": {
     "news": [],
     "status": []
+   },
+   "03r8x": {
+    "news": [
+     "Nov 28, 11:22 AM: Wilson (foot) picked up a knock early..."
+    ],
+    "status": [
+     "Foot - Late fitness test (Game-time decision) - Expected return Dec 2"
+    ]
    },
    "04fk1": {
     "news": [],
@@ -667,11 +676,9 @@
     "status": []
    },
    "05oz3": {
-    "news": [],
-    "status": []
-   },
-   "05tr1": {
-    "news": [],
+    "news": [
+     "Nov 28, 1:30 PM: Trafford had three saves and allowed..."
+    ],
     "status": []
    },
    "05y9n": {
@@ -685,9 +692,7 @@
     "status": []
    },
    "06cmm": {
-    "news": [
-     "Nov 27, 2:02 PM: Szoboszlai assisted once to go with one..."
-    ],
+    "news": [],
     "status": []
    },
    "06do9": {
@@ -699,11 +704,19 @@
     "status": []
    },
    "06zbx": {
+    "news": [
+     "Nov 28, 1:33 PM: Stach recorded three crosses (one..."
+    ],
+    "status": []
+   },
+   "06zwj": {
     "news": [],
     "status": []
    },
    "078wo": {
-    "news": [],
+    "news": [
+     "Nov 28, 1:33 PM: Elvedi generated one shot (zero on..."
+    ],
     "status": []
    }
   },
@@ -712,6 +725,7 @@
    "02lpf": 46,
    "03am7": 457,
    "03fgo": 526,
+   "03gu5": 502,
    "03m3q": 649,
    "03r8x": 108,
    "03rxs": 260,
@@ -748,6 +762,7 @@
    "06y9o": 491,
    "06ymu": 620,
    "06zbx": 335,
+   "06zwj": 42,
    "0700t": 535,
    "072j3": 52,
    "076kg": 170,
@@ -768,6 +783,10 @@
    "03fgo": {
     "fx": "2026-11-23 22:37",
     "what": "Nov 23, 2:19 PM: Solanke scored one goal to go with five..."
+   },
+   "03r8x": {
+    "fx": "2026-11-28 20:49",
+    "what": "Nov 28, 11:22 AM: Wilson (foot) picked up a knock early..."
    },
    "04fk1": {
     "fx": "2026-11-20 18:48",
@@ -797,9 +816,8 @@
     "what": "Two shots despite international injury woes"
    },
    "05oz3": {
-    "fx": "2026-11-22 08:12",
-    "rw": "2026-11-22 08:12",
-    "what": "Concedes once to Chelsea"
+    "fx": "2026-11-28 20:49",
+    "what": "Nov 28, 1:30 PM: Trafford had three saves and allowed..."
    },
    "05tr1": {
     "fx": "2026-11-22 16:24",
@@ -848,8 +866,9 @@
     "what": "Nov 9, 5:49 AM: Diouf registered one tackle (one won),..."
    },
    "06zbx": {
-    "fx": "2026-11-21 15:36",
-    "what": "Nov 21, 9:04 AM: Stach (foot) is on the bench for..."
+    "fx": "2026-11-28 20:49",
+    "rw": "2026-11-28 20:49",
+    "what": "Provides midfield stability off bench"
    },
    "076kg": {
     "fx": "2026-11-22 01:17",
@@ -876,9 +895,8 @@
     "what": "All-around impact against Forest"
    },
    "078wo": {
-    "fx": "2026-09-30 10:26",
-    "rw": "2026-09-30 09:26",
-    "what": "Scores in Switzerland win"
+    "fx": "2026-11-28 20:49",
+    "what": "Nov 28, 1:33 PM: Elvedi generated one shot (zero on..."
    },
    "0794i": {
     "fx": "2026-10-04 15:58",
@@ -912,31 +930,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "548961",
-    "548962",
-    "548963",
-    "548964",
-    "548965",
-    "548966",
-    "548967",
-    "548968",
-    "548969",
-    "548970",
-    "548971",
-    "548972",
-    "549001",
-    "549002",
-    "549003",
-    "549004",
-    "549005",
-    "549006",
-    "549007",
-    "549008",
-    "549009",
-    "549010",
-    "549011",
-    "549012",
-    "549013",
     "549014",
     "549015",
     "549016",
@@ -1111,7 +1104,32 @@
     "549506",
     "549507",
     "549508",
-    "549509"
+    "549509",
+    "549592",
+    "549593",
+    "549594",
+    "549595",
+    "549596",
+    "549597",
+    "549598",
+    "549599",
+    "549600",
+    "549601",
+    "549602",
+    "549603",
+    "549604",
+    "549605",
+    "549606",
+    "549607",
+    "549608",
+    "549609",
+    "549610",
+    "549611",
+    "549612",
+    "549613",
+    "549614",
+    "549615",
+    "549616"
    ]
   },
   "rwSent": {
@@ -1128,7 +1146,7 @@
    "06cmm": 1794754882.07955,
    "06do4": 1792021583.080403,
    "06do9": 1793627585.083321,
-   "06zbx": 1793890355.662796,
+   "06zbx": 1795898985.056881,
    "076kg": 1795275372.685876,
    "0784b": 1791637355.409559,
    "0784w": 1794219934.936524,
@@ -1140,7 +1158,7 @@
  },
  "yb5sb5camrzcbh8e": {
   "fpl": {
-   "02lpf": {
+   "02lsa": {
     "chance": 100,
     "news": "",
     "status": "a"
@@ -1222,7 +1240,7 @@
    }
   },
   "fx": {
-   "02lpf": {
+   "02lsa": {
     "news": [],
     "status": []
    },
@@ -1249,7 +1267,9 @@
     "status": []
    },
    "04ug0": {
-    "news": [],
+    "news": [
+     "Nov 28, 1:30 PM: Longstaff scored two goals and assisted..."
+    ],
     "status": []
    },
    "052cb": {
@@ -1257,8 +1277,12 @@
     "status": []
    },
    "05ye7": {
-    "news": [],
-    "status": []
+    "news": [
+     "Nov 28, 1:12 PM: Bobb (groin) is expected to be out..."
+    ],
+    "status": [
+     "Groin - Out for next game - Expected return Jan 2"
+    ]
    },
    "06jgi": {
     "news": [
@@ -1295,6 +1319,7 @@
   },
   "idmap": {
    "02lpf": 46,
+   "02lsa": 448,
    "032f9": 226,
    "03am7": 457,
    "0477b": 295,
@@ -1358,9 +1383,8 @@
     "what": "Records nine clearances"
    },
    "04ug0": {
-    "fx": "2026-11-22 08:12",
-    "rw": "2026-11-22 08:12",
-    "what": "Retains set-piece duties versus Chelsea"
+    "fx": "2026-11-28 20:49",
+    "what": "Nov 28, 1:30 PM: Longstaff scored two goals and assisted..."
    },
    "052cb": {
     "fx": "2026-11-23 02:26",
@@ -1376,9 +1400,8 @@
     "what": "Not available Saturday"
    },
    "05ye7": {
-    "fx": "2026-11-21 15:36",
-    "rw": "2026-11-21 15:36",
-    "what": "Bobb provides assist against City"
+    "fx": "2026-11-28 20:49",
+    "what": "Nov 28, 1:12 PM: Bobb (groin) is expected to be out..."
    },
    "06195": {
     "fx": "2026-11-07 18:51",
@@ -1465,31 +1488,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "548961",
-    "548962",
-    "548963",
-    "548964",
-    "548965",
-    "548966",
-    "548967",
-    "548968",
-    "548969",
-    "548970",
-    "548971",
-    "548972",
-    "549001",
-    "549002",
-    "549003",
-    "549004",
-    "549005",
-    "549006",
-    "549007",
-    "549008",
-    "549009",
-    "549010",
-    "549011",
-    "549012",
-    "549013",
     "549014",
     "549015",
     "549016",
@@ -1664,7 +1662,32 @@
     "549506",
     "549507",
     "549508",
-    "549509"
+    "549509",
+    "549592",
+    "549593",
+    "549594",
+    "549595",
+    "549596",
+    "549597",
+    "549598",
+    "549599",
+    "549600",
+    "549601",
+    "549602",
+    "549603",
+    "549604",
+    "549605",
+    "549606",
+    "549607",
+    "549608",
+    "549609",
+    "549610",
+    "549611",
+    "549612",
+    "549613",
+    "549614",
+    "549615",
+    "549616"
    ]
   },
   "rwSent": {
