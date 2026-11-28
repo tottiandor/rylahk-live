@@ -157,10 +157,10 @@
     "pos": "M",
     "short": "D. Szoboszlai"
    },
-   "06mn1": {
-    "club": "BHA",
+   "06mgd": {
+    "club": "IPS",
     "pos": "F",
-    "short": "I. Osman"
+    "short": "Abdul Fatawu"
    },
    "06nu7": {
     "club": "ARS",
@@ -691,11 +691,6 @@
     "pos": "G",
     "short": "J. Trafford"
    },
-   "05tr1": {
-    "club": "COV",
-    "pos": "D",
-    "short": "E. Pinnock"
-   },
    "05tr9": {
     "club": "BRF",
     "pos": "M",
@@ -770,6 +765,16 @@
     "club": "LEE",
     "pos": "M",
     "short": "A. Stach"
+   },
+   "06zwj": {
+    "club": "CRY",
+    "pos": "F",
+    "short": "E. Guessand"
+   },
+   "0700p": {
+    "club": "NEW",
+    "pos": "D",
+    "short": "M. Thiaw"
    },
    "078qg": {
     "club": "CRY",
