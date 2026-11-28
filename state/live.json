@@ -1420,14 +1420,7 @@
   "announced": true,
   "digest": {
    "jq0o89v6mrsux39t": {},
-   "wfwa6qr6mrsux39t": {
-    "04gpx": {
-     "KP": [
-      -1.0,
-      -2.0
-     ]
-    }
-   }
+   "wfwa6qr6mrsux39t": {}
   },
   "finalSent": false,
   "games": {
@@ -1487,7 +1480,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1795893760.1548636,
+  "lastDigest": 1795894093.6151836,
   "me": "wfwa6qr6mrsux39t",
   "names": {
    "02lm7": {
@@ -2463,14 +2456,7 @@
  "yb5sb5camrzcbh8e": {
   "announced": true,
   "digest": {
-   "5xsj4mxjms0a28ls": {
-    "04gpx": {
-     "KP": [
-      -1.0,
-      -2.0
-     ]
-    }
-   },
+   "5xsj4mxjms0a28ls": {},
    "ks7shg1bms0cbl49": {}
   },
   "finalSent": false,
@@ -2530,7 +2516,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1795893763.7496586,
+  "lastDigest": 1795894096.6645422,
   "me": "5xsj4mxjms0a28ls",
   "names": {
    "02lpf": {
