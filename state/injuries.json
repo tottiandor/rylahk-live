@@ -84,7 +84,9 @@
   },
   "fx": {
    "0414o": {
-    "news": [],
+    "news": [
+     "Nov 29, 6:25 PM: Maddison scored two goals to go with..."
+    ],
     "status": []
    },
    "04qr9": {
@@ -92,13 +94,13 @@
     "status": []
    },
    "04ug0": {
-    "news": [
-     "Nov 28, 1:30 PM: Longstaff scored two goals and assisted..."
-    ],
+    "news": [],
     "status": []
    },
    "052cb": {
-    "news": [],
+    "news": [
+     "Nov 29, 1:57 PM: Maatsen had one shot (zero on goal),..."
+    ],
     "status": []
    },
    "05g2o": {
@@ -110,9 +112,7 @@
     ]
    },
    "05l2z": {
-    "news": [
-     "Nov 28, 1:30 PM: Thomas had one tackle (zero won), five..."
-    ],
+    "news": [],
     "status": []
    },
    "05trb": {
@@ -120,7 +120,9 @@
     "status": []
    },
    "0639x": {
-    "news": [],
+    "news": [
+     "Nov 29, 2:59 PM: Tavernier scored one goal to go with..."
+    ],
     "status": []
    },
    "06clt": {
@@ -132,7 +134,9 @@
     ]
    },
    "06mgd": {
-    "news": [],
+    "news": [
+     "Nov 29, 2:01 PM: Fatawu registered one shot (zero on..."
+    ],
     "status": []
    },
    "06r5b": {
@@ -160,7 +164,9 @@
     "status": []
    },
    "078wl": {
-    "news": [],
+    "news": [
+     "Nov 29, 1:52 PM: Suzuki recorded three saves and allowed..."
+    ],
     "status": []
    }
   },
@@ -208,8 +214,8 @@
   },
   "lag": {
    "0414o": {
-    "fx": "2026-11-23 22:37",
-    "what": "Nov 23, 2:22 PM: Maddison generated four shots (one on..."
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 6:25 PM: Maddison scored two goals to go with..."
    },
    "04hk9": {
     "fx": "2026-10-24 18:23",
@@ -228,8 +234,8 @@
     "what": "Oct 13, 9:34 AM: James was absent for the first 15..."
    },
    "052cb": {
-    "fx": "2026-11-23 02:26",
-    "what": "Nov 22, 5:55 PM: Maatsen recorded two shots (one on..."
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 1:57 PM: Maatsen had one shot (zero on goal),..."
    },
    "05g2o": {
     "fx": "2026-11-23 22:37",
@@ -258,14 +264,17 @@
     "what": "Oct 22, 10:12 AM: Collins (calf) has made further..."
    },
    "0639x": {
-    "fx": "2026-11-22 16:25",
-    "rw": "2026-11-22 16:25",
-    "what": "Assists second in 2-0 win"
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 2:59 PM: Tavernier scored one goal to go with..."
    },
    "06clt": {
     "fx": "2026-11-29 18:17",
     "rw": "2026-11-29 18:17",
     "what": "Sent off late against Fulham"
+   },
+   "06mgd": {
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 2:01 PM: Fatawu registered one shot (zero on..."
    },
    "06r5b": {
     "fx": "2026-11-25 20:38",
@@ -302,9 +311,8 @@
     "what": "Creates two chances in defeat"
    },
    "078wl": {
-    "fx": "2026-11-25 02:24",
-    "rw": "2026-11-25 02:24",
-    "what": "Single save in loss"
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 1:52 PM: Suzuki recorded three saves and allowed..."
    }
   },
   "ready": true,
@@ -331,31 +339,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "549281",
-    "549282",
-    "549284",
-    "549285",
-    "549286",
-    "549287",
-    "549288",
-    "549289",
-    "549290",
-    "549291",
-    "549292",
-    "549293",
-    "549294",
-    "549295",
-    "549296",
-    "549297",
-    "549298",
-    "549299",
-    "549300",
-    "549301",
-    "549302",
-    "549303",
-    "549304",
-    "549305",
-    "549306",
     "549385",
     "549386",
     "549387",
@@ -530,7 +513,32 @@
     "549813",
     "549814",
     "549815",
-    "549816"
+    "549816",
+    "549945",
+    "549946",
+    "549947",
+    "549948",
+    "549949",
+    "549950",
+    "549951",
+    "549952",
+    "549953",
+    "549954",
+    "549955",
+    "549956",
+    "549957",
+    "549958",
+    "549959",
+    "549960",
+    "549961",
+    "549962",
+    "549963",
+    "549964",
+    "549965",
+    "549966",
+    "549967",
+    "549968",
+    "549969"
    ]
   },
   "rwSent": {
@@ -651,23 +659,23 @@
     "status": []
    },
    "04gpx": {
-    "news": [],
+    "news": [
+     "Nov 29, 2:04 PM: O'Shea had six clearancesand two..."
+    ],
     "status": []
    },
    "04qfm": {
-    "news": [],
+    "news": [
+     "Nov 29, 5:13 PM: Sessegnon had five crosses (two..."
+    ],
     "status": []
    },
    "05a6e": {
-    "news": [
-     "Nov 28, 4:02 PM: Williams registered one cross (zero..."
-    ],
+    "news": [],
     "status": []
    },
    "05oz3": {
-    "news": [
-     "Nov 28, 1:30 PM: Trafford had three saves and allowed..."
-    ],
+    "news": [],
     "status": []
    },
    "05y9n": {
@@ -677,7 +685,9 @@
     "status": []
    },
    "068n8": {
-    "news": [],
+    "news": [
+     "Nov 29, 6:57 PM: Madueke had three shots (one on goal),..."
+    ],
     "status": []
    },
    "06cmm": {
@@ -693,19 +703,17 @@
     ]
    },
    "06zbx": {
-    "news": [
-     "Nov 28, 1:33 PM: Stach recorded three crosses (one..."
-    ],
-    "status": []
-   },
-   "07898": {
     "news": [],
     "status": []
    },
-   "078wo": {
+   "07898": {
     "news": [
-     "Nov 28, 1:33 PM: Elvedi generated one shot (zero on..."
+     "Nov 29, 5:14 PM: Gonzalo Garcia generated one cross..."
     ],
+    "status": []
+   },
+   "078wo": {
+    "news": [],
     "status": []
    }
   },
@@ -784,12 +792,16 @@
     "what": "Signs new deal through 2028"
    },
    "04gpx": {
-    "fx": "2026-11-09 20:58",
-    "what": "Nov 9, 10:15 AM: O'Shea recorded two tackles (one won)..."
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 2:04 PM: O'Shea had six clearancesand two..."
    },
    "04hk9": {
     "fx": "2026-10-24 18:23",
     "what": "Oct 24, 1:49 PM: Merino had five shots (zero on goal)..."
+   },
+   "04qfm": {
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 5:13 PM: Sessegnon had five crosses (two..."
    },
    "04rzl": {
     "fx": "2026-11-22 01:17",
@@ -825,9 +837,9 @@
     "what": "Nov 3, 4:46 AM: Johnson recorded no stats in Monday's..."
    },
    "068n8": {
-    "fx": "2026-11-25 02:24",
-    "rw": "2026-11-25 02:24",
-    "what": "Tallies an assist"
+    "fx": "2026-11-30 00:29",
+    "rw": "2026-11-30 00:29",
+    "what": "Three shots, no goal"
    },
    "068yc": {
     "fx": "2026-10-26 19:31",
@@ -883,6 +895,10 @@
     "rw": "2026-10-31 20:05",
     "what": "All-around impact against Forest"
    },
+   "07898": {
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 5:14 PM: Gonzalo Garcia generated one cross..."
+   },
    "078wo": {
     "fx": "2026-11-28 20:49",
     "what": "Nov 28, 1:33 PM: Elvedi generated one shot (zero on..."
@@ -919,31 +935,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "549281",
-    "549282",
-    "549284",
-    "549285",
-    "549286",
-    "549287",
-    "549288",
-    "549289",
-    "549290",
-    "549291",
-    "549292",
-    "549293",
-    "549294",
-    "549295",
-    "549296",
-    "549297",
-    "549298",
-    "549299",
-    "549300",
-    "549301",
-    "549302",
-    "549303",
-    "549304",
-    "549305",
-    "549306",
     "549385",
     "549386",
     "549387",
@@ -1118,7 +1109,32 @@
     "549813",
     "549814",
     "549815",
-    "549816"
+    "549816",
+    "549945",
+    "549946",
+    "549947",
+    "549948",
+    "549949",
+    "549950",
+    "549951",
+    "549952",
+    "549953",
+    "549954",
+    "549955",
+    "549956",
+    "549957",
+    "549958",
+    "549959",
+    "549960",
+    "549961",
+    "549962",
+    "549963",
+    "549964",
+    "549965",
+    "549966",
+    "549967",
+    "549968",
+    "549969"
    ]
   },
   "rwSent": {
@@ -1130,7 +1146,7 @@
    "05oz3": 1795335146.020539,
    "05tr1": 1793550203.944561,
    "05y9n": 1795310236.52873,
-   "068n8": 1795573488.434745,
+   "068n8": 1795998588.261867,
    "068yc": 1792351343.957616,
    "06cmm": 1794754882.07955,
    "06do4": 1792021583.080403,
@@ -1237,11 +1253,15 @@
     "status": []
    },
    "04gpx": {
-    "news": [],
+    "news": [
+     "Nov 29, 2:04 PM: O'Shea had six clearancesand two..."
+    ],
     "status": []
    },
    "04qfm": {
-    "news": [],
+    "news": [
+     "Nov 29, 5:13 PM: Sessegnon had five crosses (two..."
+    ],
     "status": []
    },
    "04qr9": {
@@ -1249,13 +1269,13 @@
     "status": []
    },
    "04ug0": {
-    "news": [
-     "Nov 28, 1:30 PM: Longstaff scored two goals and assisted..."
-    ],
+    "news": [],
     "status": []
    },
    "052cb": {
-    "news": [],
+    "news": [
+     "Nov 29, 1:57 PM: Maatsen had one shot (zero on goal),..."
+    ],
     "status": []
    },
    "068y0": {
@@ -1284,9 +1304,7 @@
     "news": [
      "Nov 29, 10:21 AM: Cherki was left out of Manchester..."
     ],
-    "status": [
-     "Not injury related - Out for next game - Expected return Dec 2"
-    ]
+    "status": []
    },
    "06ybp": {
     "news": [],
@@ -1352,8 +1370,12 @@
     "what": "Rotating in right-back spot"
    },
    "04gpx": {
-    "fx": "2026-11-09 20:58",
-    "what": "Nov 9, 10:15 AM: O'Shea recorded two tackles (one won)..."
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 2:04 PM: O'Shea had six clearancesand two..."
+   },
+   "04qfm": {
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 5:13 PM: Sessegnon had five crosses (two..."
    },
    "04qr9": {
     "fx": "2026-11-28 04:07",
@@ -1369,8 +1391,8 @@
     "what": "Nov 28, 1:30 PM: Longstaff scored two goals and assisted..."
    },
    "052cb": {
-    "fx": "2026-11-23 02:26",
-    "what": "Nov 22, 5:55 PM: Maatsen recorded two shots (one on..."
+    "fx": "2026-11-30 00:29",
+    "what": "Nov 29, 1:57 PM: Maatsen had one shot (zero on goal),..."
    },
    "05o4c": {
     "fx": "2026-10-25 15:01",
@@ -1470,31 +1492,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "549281",
-    "549282",
-    "549284",
-    "549285",
-    "549286",
-    "549287",
-    "549288",
-    "549289",
-    "549290",
-    "549291",
-    "549292",
-    "549293",
-    "549294",
-    "549295",
-    "549296",
-    "549297",
-    "549298",
-    "549299",
-    "549300",
-    "549301",
-    "549302",
-    "549303",
-    "549304",
-    "549305",
-    "549306",
     "549385",
     "549386",
     "549387",
@@ -1669,7 +1666,32 @@
     "549813",
     "549814",
     "549815",
-    "549816"
+    "549816",
+    "549945",
+    "549946",
+    "549947",
+    "549948",
+    "549949",
+    "549950",
+    "549951",
+    "549952",
+    "549953",
+    "549954",
+    "549955",
+    "549956",
+    "549957",
+    "549958",
+    "549959",
+    "549960",
+    "549961",
+    "549962",
+    "549963",
+    "549964",
+    "549965",
+    "549966",
+    "549967",
+    "549968",
+    "549969"
    ]
   },
   "rwSent": {
