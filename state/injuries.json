@@ -71,8 +71,8 @@
     "news": "",
     "status": "a"
    },
-   "078qg": {
-    "chance": 100,
+   "076db": {
+    "chance": null,
     "news": "",
     "status": "a"
    },
@@ -98,9 +98,7 @@
     "status": []
    },
    "052cb": {
-    "news": [
-     "Nov 29, 1:57 PM: Maatsen had one shot (zero on goal),..."
-    ],
+    "news": [],
     "status": []
    },
    "05g2o": {
@@ -120,53 +118,49 @@
     "status": []
    },
    "0639x": {
-    "news": [
-     "Nov 29, 2:59 PM: Tavernier scored one goal to go with..."
-    ],
+    "news": [],
     "status": []
    },
    "06clt": {
-    "news": [
-     "Nov 29, 11:57 AM: Kluivert was sent off in the 96th..."
-    ],
+    "news": [],
     "status": [
      "Suspended"
     ]
    },
    "06mgd": {
-    "news": [
-     "Nov 29, 2:01 PM: Fatawu registered one shot (zero on..."
-    ],
+    "news": [],
     "status": []
    },
    "06r5b": {
-    "news": [],
+    "news": [
+     "Nov 30, 5:25 AM: Diego Gomez had five shots (one on..."
+    ],
     "status": []
    },
    "06v21": {
-    "news": [],
+    "news": [
+     "Nov 30, 11:07 AM: Wirtz assisted once to go with four..."
+    ],
     "status": []
    },
    "06y26": {
-    "news": [
-     "Nov 29, 12:08 PM: Boscagli received his fifth yellow card..."
-    ],
+    "news": [],
     "status": [
      "Suspended"
     ]
    },
    "0703c": {
-    "news": [],
+    "news": [
+     "Nov 30, 4:25 PM: Mukiele had three crosses (one..."
+    ],
     "status": []
    },
-   "078qg": {
+   "076db": {
     "news": [],
     "status": []
    },
    "078wl": {
-    "news": [
-     "Nov 29, 1:52 PM: Suzuki recorded three saves and allowed..."
-    ],
+    "news": [],
     "status": []
    }
   },
@@ -204,6 +198,7 @@
    "06zna": 483,
    "0703c": 533,
    "070cj": 336,
+   "076db": 194,
    "076qg": 377,
    "078qg": 588,
    "078ud": 593,
@@ -277,12 +272,12 @@
     "what": "Nov 29, 2:01 PM: Fatawu registered one shot (zero on..."
    },
    "06r5b": {
-    "fx": "2026-11-25 20:38",
-    "what": "Nov 25, 9:23 AM: Gomez will be rested for Thursday's..."
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 5:25 AM: Diego Gomez had five shots (one on..."
    },
    "06v21": {
-    "fx": "2026-11-27 22:22",
-    "what": "Nov 27, 2:02 PM: Wirtz scored one goal to go with one..."
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 11:07 AM: Wirtz assisted once to go with four..."
    },
    "06y26": {
     "fx": "2026-11-29 18:17",
@@ -294,8 +289,9 @@
     "what": "Nov 7, 10:36 AM: Gudmundsson was replaced at halftime of..."
    },
    "0703c": {
-    "fx": "2026-11-23 02:26",
-    "what": "Nov 22, 5:43 PM: Mukiele had three tackles (one won),..."
+    "fx": "2026-11-30 22:11",
+    "rw": "2026-11-30 22:11",
+    "what": "Three crosses in loss"
    },
    "076qg": {
     "fx": "2026-11-26 03:07",
@@ -339,31 +335,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "549418",
-    "549419",
-    "549420",
-    "549421",
-    "549422",
-    "549423",
-    "549424",
-    "549425",
-    "549426",
-    "549427",
-    "549428",
-    "549429",
-    "549430",
-    "549431",
-    "549432",
-    "549433",
-    "549434",
-    "549435",
-    "549436",
-    "549437",
-    "549438",
-    "549439",
-    "549440",
-    "549441",
-    "549442",
     "549485",
     "549486",
     "549487",
@@ -538,7 +509,32 @@
     "550044",
     "550045",
     "550046",
-    "550047"
+    "550047",
+    "550232",
+    "550233",
+    "550234",
+    "550235",
+    "550236",
+    "550237",
+    "550238",
+    "550239",
+    "550240",
+    "550241",
+    "550242",
+    "550243",
+    "550244",
+    "550245",
+    "550246",
+    "550247",
+    "550248",
+    "550249",
+    "550250",
+    "550251",
+    "550252",
+    "550253",
+    "550254",
+    "550255",
+    "550256"
    ]
   },
   "rwSent": {
@@ -558,7 +554,7 @@
    "06v21": 1794875181.138413,
    "06y26": 1795976223.785586,
    "06yb7": 1794060668.925411,
-   "0703c": 1792952585.666055,
+   "0703c": 1796076703.267171,
    "078ud": 1793705063.615763,
    "078wl": 1795573489.413589
   }
@@ -572,11 +568,6 @@
    },
    "03fgo": {
     "chance": null,
-    "news": "",
-    "status": "a"
-   },
-   "03gu5": {
-    "chance": 100,
     "news": "",
     "status": "a"
    },
@@ -610,12 +601,27 @@
     "news": "",
     "status": "a"
    },
+   "063e7": {
+    "chance": null,
+    "news": "",
+    "status": "a"
+   },
+   "063zi": {
+    "chance": 100,
+    "news": "",
+    "status": "a"
+   },
    "068n8": {
     "chance": 100,
     "news": "",
     "status": "a"
    },
    "06cmm": {
+    "chance": 100,
+    "news": "",
+    "status": "a"
+   },
+   "06rf9": {
     "chance": 100,
     "news": "",
     "status": "a"
@@ -630,7 +636,7 @@
     "news": "",
     "status": "a"
    },
-   "07898": {
+   "076d7": {
     "chance": null,
     "news": "",
     "status": "a"
@@ -643,25 +649,23 @@
   },
   "fx": {
    "02lm7": {
-    "news": [],
+    "news": [
+     "Nov 30, 11:24 AM: Grealish registered three crosses (zero..."
+    ],
     "status": []
    },
    "03fgo": {
     "news": [],
     "status": []
    },
-   "03gu5": {
-    "news": [],
-    "status": []
-   },
    "04fk1": {
-    "news": [],
+    "news": [
+     "Nov 30, 5:29 AM: Gross generated four shots (one on..."
+    ],
     "status": []
    },
    "04gpx": {
-    "news": [
-     "Nov 29, 2:04 PM: O'Shea had six clearancesand two..."
-    ],
+    "news": [],
     "status": []
    },
    "04qfm": {
@@ -680,8 +684,16 @@
    },
    "05y9n": {
     "news": [
-     "Nov 27, 9:33 AM: Hall (cramp) trained fully throughout..."
+     "Nov 30, 9:53 AM: Hall registered six crosses (two..."
     ],
+    "status": []
+   },
+   "063e7": {
+    "news": [],
+    "status": []
+   },
+   "063zi": {
+    "news": [],
     "status": []
    },
    "068n8": {
@@ -691,6 +703,12 @@
     "status": []
    },
    "06cmm": {
+    "news": [
+     "Nov 30, 11:06 AM: Szoboszlai scored one goal to go with..."
+    ],
+    "status": []
+   },
+   "06rf9": {
     "news": [],
     "status": []
    },
@@ -706,10 +724,8 @@
     "news": [],
     "status": []
    },
-   "07898": {
-    "news": [
-     "Nov 29, 5:14 PM: Gonzalo Garcia generated one cross..."
-    ],
+   "076d7": {
+    "news": [],
     "status": []
    },
    "078wo": {
@@ -744,6 +760,8 @@
    "061ya": 209,
    "062oh": 232,
    "0635j": 202,
+   "063e7": 498,
+   "063zi": 389,
    "066nn": 72,
    "068n8": 16,
    "068yc": 129,
@@ -753,6 +771,7 @@
    "06mgd": 315,
    "06mow": 222,
    "06msb": 605,
+   "06rf9": 401,
    "06rm8": 514,
    "06uzo": 640,
    "06v0g": 534,
@@ -763,6 +782,7 @@
    "06zwj": 42,
    "0700t": 535,
    "072j3": 52,
+   "076d7": 188,
    "076kg": 170,
    "0784b": 152,
    "0784w": 316,
@@ -775,8 +795,8 @@
   },
   "lag": {
    "02lm7": {
-    "fx": "2026-11-24 18:07",
-    "what": "Nov 24, 3:40 AM: Grealish recorded one interception in..."
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 11:24 AM: Grealish registered three crosses (zero..."
    },
    "03fgo": {
     "fx": "2026-11-23 22:37",
@@ -787,9 +807,8 @@
     "what": "Nov 28, 11:22 AM: Wilson (foot) picked up a knock early..."
    },
    "04fk1": {
-    "fx": "2026-11-20 18:48",
-    "rw": "2026-11-20 18:48",
-    "what": "Signs new deal through 2028"
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 5:29 AM: Gross generated four shots (one on..."
    },
    "04gpx": {
     "fx": "2026-11-30 00:29",
@@ -825,8 +844,8 @@
     "what": "Nov 22, 3:34 AM: Pinnock recorded one shot (zero on..."
    },
    "05y9n": {
-    "fx": "2026-11-27 22:22",
-    "what": "Nov 27, 9:33 AM: Hall (cramp) trained fully throughout..."
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 9:53 AM: Hall registered six crosses (two..."
    },
    "06195": {
     "fx": "2026-11-07 18:51",
@@ -846,8 +865,8 @@
     "what": "Oct 26, 12:33 PM: Ayari registered three shots (zero on..."
    },
    "06cmm": {
-    "fx": "2026-11-27 22:22",
-    "what": "Nov 27, 2:02 PM: Szoboszlai assisted once to go with one..."
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 11:06 AM: Szoboszlai scored one goal to go with..."
    },
    "06do4": {
     "fx": "2026-10-14 23:46",
@@ -935,31 +954,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "549418",
-    "549419",
-    "549420",
-    "549421",
-    "549422",
-    "549423",
-    "549424",
-    "549425",
-    "549426",
-    "549427",
-    "549428",
-    "549429",
-    "549430",
-    "549431",
-    "549432",
-    "549433",
-    "549434",
-    "549435",
-    "549436",
-    "549437",
-    "549438",
-    "549439",
-    "549440",
-    "549441",
-    "549442",
     "549485",
     "549486",
     "549487",
@@ -1134,7 +1128,32 @@
     "550044",
     "550045",
     "550046",
-    "550047"
+    "550047",
+    "550232",
+    "550233",
+    "550234",
+    "550235",
+    "550236",
+    "550237",
+    "550238",
+    "550239",
+    "550240",
+    "550241",
+    "550242",
+    "550243",
+    "550244",
+    "550245",
+    "550246",
+    "550247",
+    "550248",
+    "550249",
+    "550250",
+    "550251",
+    "550252",
+    "550253",
+    "550254",
+    "550255",
+    "550256"
    ]
   },
   "rwSent": {
@@ -1233,6 +1252,11 @@
     "news": "",
     "status": "a"
    },
+   "076kd": {
+    "chance": 100,
+    "news": "",
+    "status": "a"
+   },
    "0793q": {
     "chance": null,
     "news": "",
@@ -1241,11 +1265,15 @@
   },
   "fx": {
    "02lsa": {
-    "news": [],
+    "news": [
+     "Nov 30, 10:18 AM: Burn registered one shot (zero on goal)..."
+    ],
     "status": []
    },
    "032f9": {
-    "news": [],
+    "news": [
+     "Nov 30, 11:26 AM: Pickford made two saves and allowed one..."
+    ],
     "status": []
    },
    "0477b": {
@@ -1255,9 +1283,7 @@
     "status": []
    },
    "04gpx": {
-    "news": [
-     "Nov 29, 2:04 PM: O'Shea had six clearancesand two..."
-    ],
+    "news": [],
     "status": []
    },
    "04qfm": {
@@ -1275,9 +1301,7 @@
     "status": []
    },
    "052cb": {
-    "news": [
-     "Nov 29, 1:57 PM: Maatsen had one shot (zero on goal),..."
-    ],
+    "news": [],
     "status": []
    },
    "068y0": {
@@ -1299,21 +1323,33 @@
     ]
    },
    "06r5b": {
-    "news": [],
-    "status": []
-   },
-   "06v07": {
     "news": [
-     "Nov 29, 10:21 AM: Cherki was left out of Manchester..."
+     "Nov 30, 5:25 AM: Diego Gomez had five shots (one on..."
     ],
     "status": []
    },
-   "06ybp": {
+   "06v07": {
     "news": [],
+    "status": [
+     "Not injury related - Late fitness test (Game-time decision) - Expected return Dec 2"
+    ]
+   },
+   "06ybp": {
+    "news": [
+     "Nov 30, 11:19 AM: Barry generated two shots (zero on..."
+    ],
+    "status": []
+   },
+   "076kd": {
+    "news": [
+     "Nov 29, 11:46 AM: Costinha is available for Wednesday's..."
+    ],
     "status": []
    },
    "0793q": {
-    "news": [],
+    "news": [
+     "Nov 30, 11:11 AM: Barcola had two shots (zero on goal)..."
+    ],
     "status": []
    }
   },
@@ -1349,13 +1385,18 @@
    "06yb7": 331,
    "06ybp": 249,
    "0700p": 445,
+   "076kd": 119,
    "078ud": 593,
    "0793q": 627
   },
   "lag": {
+   "02lsa": {
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 10:18 AM: Burn registered one shot (zero on goal)..."
+   },
    "032f9": {
-    "fx": "2026-11-24 18:07",
-    "what": "Nov 24, 3:38 AM: Pickford registered three saves and..."
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 11:26 AM: Pickford made two saves and allowed one..."
    },
    "0477b": {
     "fx": "2026-11-30 08:55",
@@ -1429,8 +1470,8 @@
     "what": "Nov 1, 11:53 AM: Mfuni had one shot (zero on goal) in..."
    },
    "06r5b": {
-    "fx": "2026-11-25 20:38",
-    "what": "Nov 25, 9:23 AM: Gomez will be rested for Thursday's..."
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 5:25 AM: Diego Gomez had five shots (one on..."
    },
    "06v07": {
     "fx": "2026-11-29 18:17",
@@ -1450,8 +1491,8 @@
     "what": "Nov 7, 10:36 AM: Gudmundsson was replaced at halftime of..."
    },
    "06ybp": {
-    "fx": "2026-11-24 18:07",
-    "what": "Nov 24, 3:38 AM: Barry recorded one shot (one on goal)..."
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 11:19 AM: Barry generated two shots (zero on..."
    },
    "0700p": {
     "fx": "2026-11-07 18:51",
@@ -1463,8 +1504,8 @@
     "what": "Oct 12, 2:19 PM: Dedic (hamstring) is on the bench for..."
    },
    "0793q": {
-    "fx": "2026-11-23 22:37",
-    "what": "Nov 23, 6:34 AM: Barcola assisted once to go with three..."
+    "fx": "2026-11-30 22:11",
+    "what": "Nov 30, 11:11 AM: Barcola had two shots (zero on goal)..."
    }
   },
   "ready": true,
@@ -1493,31 +1534,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "549418",
-    "549419",
-    "549420",
-    "549421",
-    "549422",
-    "549423",
-    "549424",
-    "549425",
-    "549426",
-    "549427",
-    "549428",
-    "549429",
-    "549430",
-    "549431",
-    "549432",
-    "549433",
-    "549434",
-    "549435",
-    "549436",
-    "549437",
-    "549438",
-    "549439",
-    "549440",
-    "549441",
-    "549442",
     "549485",
     "549486",
     "549487",
@@ -1692,7 +1708,32 @@
     "550044",
     "550045",
     "550046",
-    "550047"
+    "550047",
+    "550232",
+    "550233",
+    "550234",
+    "550235",
+    "550236",
+    "550237",
+    "550238",
+    "550239",
+    "550240",
+    "550241",
+    "550242",
+    "550243",
+    "550244",
+    "550245",
+    "550246",
+    "550247",
+    "550248",
+    "550249",
+    "550250",
+    "550251",
+    "550252",
+    "550253",
+    "550254",
+    "550255",
+    "550256"
    ]
   },
   "rwSent": {
