@@ -70,11 +70,6 @@
     "pos": "D",
     "short": "S. Ajayi"
    },
-   "03rxs": {
-    "club": "LEE",
-    "pos": "M",
-    "short": "H. Wilson"
-   },
    "0414o": {
     "club": "TOT",
     "pos": "M",
@@ -210,15 +205,20 @@
     "pos": "D",
     "short": "N. Mukiele"
    },
-   "078qg": {
-    "club": "CRY",
-    "pos": "D",
-    "short": "A. Khalaili"
+   "076db": {
+    "club": "COV",
+    "pos": "F",
+    "short": "B. Thomas-Asante"
    },
    "078wl": {
     "club": "AVL",
     "pos": "G",
     "short": "Z. Suzuki"
+   },
+   "078wo": {
+    "club": "LEE",
+    "pos": "D",
+    "short": "N. Elvedi"
    }
   },
   "opp": "riy8pejnmruynmcv",
@@ -447,6 +447,11 @@
     "pos": "D",
     "short": "D. Burn"
    },
+   "03am7": {
+    "club": "NEW",
+    "pos": "M",
+    "short": "Jacob Murphy"
+   },
    "03fgo": {
     "club": "TOT",
     "pos": "F",
@@ -471,11 +476,6 @@
     "club": "IPS",
     "pos": "D",
     "short": "D. O'Shea"
-   },
-   "04p0d": {
-    "club": "CRY",
-    "pos": "M",
-    "short": "D. McNeil"
    },
    "04qfm": {
     "club": "FUL",
@@ -517,6 +517,16 @@
     "pos": "D",
     "short": "L. Hall"
    },
+   "063e7": {
+    "club": "TOT",
+    "pos": "D",
+    "short": "M. Senesi"
+   },
+   "063zi": {
+    "club": "MCI",
+    "pos": "D",
+    "short": "Matheus Nunes"
+   },
    "067ys": {
     "club": "BHA",
     "pos": "M",
@@ -551,11 +561,6 @@
     "club": "NOT",
     "pos": "D",
     "short": "D. Munoz"
-   },
-   "06phe": {
-    "club": "BHA",
-    "pos": "D",
-    "short": "F. Kadioglu"
    },
    "06r2g": {
     "club": "LIV",
@@ -592,10 +597,10 @@
     "pos": "M",
     "short": "X. Simons"
    },
-   "07898": {
-    "club": "FUL",
-    "pos": "F",
-    "short": "G. García"
+   "076d7": {
+    "club": "COV",
+    "pos": "M",
+    "short": "V. Torp"
    },
    "078wo": {
     "club": "LEE",
@@ -830,6 +835,11 @@
     "club": "BOU",
     "pos": "F",
     "short": "Rayan"
+   },
+   "076kd": {
+    "club": "BHA",
+    "pos": "D",
+    "short": "Costinha"
    },
    "0784w": {
     "club": "IPS",
