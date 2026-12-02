@@ -101,14 +101,16 @@
    },
    "05g2o": {
     "news": [
-     "Nov 23, 4:45 PM: Pedro (thigh) could remain sidelined..."
+     "Dec 1, 8:44 AM: Pedro (thigh) remains unavailable for..."
     ],
     "status": [
      "Thigh - Out for next game - Expected return Dec 5"
     ]
    },
    "05l2z": {
-    "news": [],
+    "news": [
+     "Dec 1, 7:36 PM: Thomas registered 12 clearances and two..."
+    ],
     "status": []
    },
    "05trb": {
@@ -126,7 +128,9 @@
     ]
    },
    "06mgd": {
-    "news": [],
+    "news": [
+     "Dec 1, 5:24 PM: Fatawu registered four shots (zero on..."
+    ],
     "status": []
    },
    "06r5b": {
@@ -134,9 +138,7 @@
     "status": []
    },
    "06v21": {
-    "news": [
-     "Nov 30, 11:07 AM: Wirtz assisted once to go with four..."
-    ],
+    "news": [],
     "status": []
    },
    "06y26": {
@@ -146,13 +148,13 @@
     ]
    },
    "0703c": {
-    "news": [
-     "Nov 30, 4:25 PM: Mukiele had three crosses (one..."
-    ],
+    "news": [],
     "status": []
    },
    "076db": {
-    "news": [],
+    "news": [
+     "Dec 1, 7:27 PM: Thomas-Asante scored two goals to go..."
+    ],
     "status": []
    },
    "078wl": {
@@ -229,13 +231,12 @@
     "what": "Nov 29, 1:57 PM: Maatsen had one shot (zero on goal),..."
    },
    "05g2o": {
-    "fx": "2026-11-23 22:37",
-    "rw": "2026-11-23 22:37",
-    "what": "Could be out until 2027"
+    "fx": "2026-12-02 08:45",
+    "what": "Dec 1, 8:44 AM: Pedro (thigh) remains unavailable for..."
    },
    "05l2z": {
-    "fx": "2026-11-28 20:49",
-    "what": "Nov 28, 1:30 PM: Thomas had one tackle (zero won), five..."
+    "fx": "2026-12-02 08:45",
+    "what": "Dec 1, 7:36 PM: Thomas registered 12 clearances and two..."
    },
    "05ogb": {
     "fx": "2026-11-03 11:24",
@@ -264,8 +265,8 @@
     "what": "Sent off late against Fulham"
    },
    "06mgd": {
-    "fx": "2026-11-30 00:29",
-    "what": "Nov 29, 2:01 PM: Fatawu registered one shot (zero on..."
+    "fx": "2026-12-02 08:45",
+    "what": "Dec 1, 5:24 PM: Fatawu registered four shots (zero on..."
    },
    "06r5b": {
     "fx": "2026-11-30 22:11",
@@ -288,6 +289,10 @@
     "fx": "2026-11-30 22:11",
     "rw": "2026-11-30 22:11",
     "what": "Three crosses in loss"
+   },
+   "076db": {
+    "fx": "2026-12-02 08:45",
+    "what": "Dec 1, 7:27 PM: Thomas-Asante scored two goals to go..."
    },
    "076qg": {
     "fx": "2026-11-26 03:07",
@@ -331,31 +336,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "549592",
-    "549593",
-    "549594",
-    "549595",
-    "549596",
-    "549597",
-    "549598",
-    "549599",
-    "549600",
-    "549601",
-    "549602",
-    "549603",
-    "549604",
-    "549605",
-    "549606",
-    "549607",
-    "549608",
-    "549609",
-    "549610",
-    "549611",
-    "549612",
-    "549613",
-    "549614",
-    "549615",
-    "549616",
     "549630",
     "549631",
     "549632",
@@ -530,7 +510,32 @@
     "550354",
     "550355",
     "550356",
-    "550357"
+    "550357",
+    "550535",
+    "550536",
+    "550537",
+    "550538",
+    "550539",
+    "550540",
+    "550541",
+    "550542",
+    "550543",
+    "550544",
+    "550545",
+    "550546",
+    "550547",
+    "550548",
+    "550549",
+    "550550",
+    "550551",
+    "550552",
+    "550553",
+    "550554",
+    "550555",
+    "550556",
+    "550557",
+    "550558",
+    "550559"
    ]
   },
   "rwSent": {
@@ -632,7 +637,7 @@
     "news": "",
     "status": "a"
    },
-   "076d7": {
+   "076db": {
     "chance": null,
     "news": "",
     "status": "a"
@@ -645,9 +650,7 @@
   },
   "fx": {
    "02lm7": {
-    "news": [
-     "Nov 30, 11:24 AM: Grealish registered three crosses (zero..."
-    ],
+    "news": [],
     "status": []
    },
    "03fgo": {
@@ -659,7 +662,9 @@
     "status": []
    },
    "04gpx": {
-    "news": [],
+    "news": [
+     "Dec 1, 5:25 PM: O'Shea registered two shots (one on..."
+    ],
     "status": []
    },
    "04qfm": {
@@ -675,9 +680,7 @@
     "status": []
    },
    "05y9n": {
-    "news": [
-     "Nov 30, 9:53 AM: Hall registered six crosses (two..."
-    ],
+    "news": [],
     "status": []
    },
    "063e7": {
@@ -693,9 +696,7 @@
     "status": []
    },
    "06cmm": {
-    "news": [
-     "Nov 30, 11:06 AM: Szoboszlai scored one goal to go with..."
-    ],
+    "news": [],
     "status": []
    },
    "06rf9": {
@@ -704,7 +705,7 @@
    },
    "06v0y": {
     "news": [
-     "Dec 1, 4:17 AM: Vuskovic (ankle) is questionable for..."
+     "Dec 1, 11:54 AM: Vuskovic (ankle) was spotted in..."
     ],
     "status": [
      "Ankle - Late fitness test (Game-time decision) - Expected return Dec 2"
@@ -714,8 +715,10 @@
     "news": [],
     "status": []
    },
-   "076d7": {
-    "news": [],
+   "076db": {
+    "news": [
+     "Dec 1, 7:27 PM: Thomas-Asante scored two goals to go..."
+    ],
     "status": []
    },
    "078wo": {
@@ -773,6 +776,7 @@
    "0700t": 535,
    "072j3": 52,
    "076d7": 188,
+   "076db": 194,
    "076kg": 170,
    "0784b": 152,
    "0784w": 316,
@@ -801,8 +805,8 @@
     "what": "Nov 30, 5:29 AM: Gross generated four shots (one on..."
    },
    "04gpx": {
-    "fx": "2026-11-30 00:29",
-    "what": "Nov 29, 2:04 PM: O'Shea had six clearancesand two..."
+    "fx": "2026-12-02 08:45",
+    "what": "Dec 1, 5:25 PM: O'Shea registered two shots (one on..."
    },
    "04hk9": {
     "fx": "2026-10-24 18:23",
@@ -868,9 +872,8 @@
     "what": "Nov 23, 6:31 AM: Kerkez generated two crosses (zero..."
    },
    "06v0y": {
-    "fx": "2026-12-01 10:58",
-    "rw": "2026-12-01 10:58",
-    "what": "Hopeful for Bournemouth clash"
+    "fx": "2026-12-02 08:45",
+    "what": "Dec 1, 11:54 AM: Vuskovic (ankle) was spotted in..."
    },
    "06ymu": {
     "fx": "2026-11-09 20:58",
@@ -946,31 +949,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "549592",
-    "549593",
-    "549594",
-    "549595",
-    "549596",
-    "549597",
-    "549598",
-    "549599",
-    "549600",
-    "549601",
-    "549602",
-    "549603",
-    "549604",
-    "549605",
-    "549606",
-    "549607",
-    "549608",
-    "549609",
-    "549610",
-    "549611",
-    "549612",
-    "549613",
-    "549614",
-    "549615",
-    "549616",
     "549630",
     "549631",
     "549632",
@@ -1145,7 +1123,32 @@
     "550354",
     "550355",
     "550356",
-    "550357"
+    "550357",
+    "550535",
+    "550536",
+    "550537",
+    "550538",
+    "550539",
+    "550540",
+    "550541",
+    "550542",
+    "550543",
+    "550544",
+    "550545",
+    "550546",
+    "550547",
+    "550548",
+    "550549",
+    "550550",
+    "550551",
+    "550552",
+    "550553",
+    "550554",
+    "550555",
+    "550556",
+    "550557",
+    "550558",
+    "550559"
    ]
   },
   "rwSent": {
@@ -1258,25 +1261,21 @@
   },
   "fx": {
    "02lsa": {
-    "news": [
-     "Nov 30, 10:18 AM: Burn registered one shot (zero on goal)..."
-    ],
+    "news": [],
     "status": []
    },
    "032f9": {
-    "news": [
-     "Nov 30, 11:26 AM: Pickford made two saves and allowed one..."
-    ],
+    "news": [],
     "status": []
    },
    "0477b": {
-    "news": [
-     "Nov 30, 9:41 PM: McBurnie scored one goal and assisted..."
-    ],
+    "news": [],
     "status": []
    },
    "04gpx": {
-    "news": [],
+    "news": [
+     "Dec 1, 5:25 PM: O'Shea registered two shots (one on..."
+    ],
     "status": []
    },
    "04qfm": {
@@ -1321,14 +1320,10 @@
     "news": [
      "Dec 1, 4:48 AM: Cherki could return to the squad for..."
     ],
-    "status": [
-     "Not injury related - Late fitness test (Game-time decision) - Expected return Dec 2"
-    ]
+    "status": []
    },
    "06ybp": {
-    "news": [
-     "Nov 30, 11:19 AM: Barry generated two shots (zero on..."
-    ],
+    "news": [],
     "status": []
    },
    "076kd": {
@@ -1338,9 +1333,7 @@
     "status": []
    },
    "0793q": {
-    "news": [
-     "Nov 30, 11:11 AM: Barcola had two shots (zero on goal)..."
-    ],
+    "news": [],
     "status": []
    }
   },
@@ -1403,8 +1396,8 @@
     "what": "Rotating in right-back spot"
    },
    "04gpx": {
-    "fx": "2026-11-30 00:29",
-    "what": "Nov 29, 2:04 PM: O'Shea had six clearancesand two..."
+    "fx": "2026-12-02 08:45",
+    "what": "Dec 1, 5:25 PM: O'Shea registered two shots (one on..."
    },
    "04qfm": {
     "fx": "2026-11-30 00:29",
@@ -1526,31 +1519,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "549592",
-    "549593",
-    "549594",
-    "549595",
-    "549596",
-    "549597",
-    "549598",
-    "549599",
-    "549600",
-    "549601",
-    "549602",
-    "549603",
-    "549604",
-    "549605",
-    "549606",
-    "549607",
-    "549608",
-    "549609",
-    "549610",
-    "549611",
-    "549612",
-    "549613",
-    "549614",
-    "549615",
-    "549616",
     "549630",
     "549631",
     "549632",
@@ -1725,7 +1693,32 @@
     "550354",
     "550355",
     "550356",
-    "550357"
+    "550357",
+    "550535",
+    "550536",
+    "550537",
+    "550538",
+    "550539",
+    "550540",
+    "550541",
+    "550542",
+    "550543",
+    "550544",
+    "550545",
+    "550546",
+    "550547",
+    "550548",
+    "550549",
+    "550550",
+    "550551",
+    "550552",
+    "550553",
+    "550554",
+    "550555",
+    "550556",
+    "550557",
+    "550558",
+    "550559"
    ]
   },
   "rwSent": {
