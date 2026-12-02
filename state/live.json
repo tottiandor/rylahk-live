@@ -1,7 +1,10 @@
 {
  "5cfv4rkwmrcniqha": {
   "announced": true,
-  "digest": {},
+  "digest": {
+   "6jj1vsj8mruuonm3": {},
+   "riy8pejnmruynmcv": {}
+  },
   "finalSent": false,
   "games": {
    "06m8s": "EVE 1 @ AVL 2 F|06m8s|3",
