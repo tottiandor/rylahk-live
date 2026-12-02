@@ -192,11 +192,6 @@
     "pos": "M",
     "short": "F. Wirtz"
    },
-   "06y26": {
-    "club": "BHA",
-    "pos": "D",
-    "short": "O. Boscagli"
-   },
    "0700p": {
     "club": "NEW",
     "pos": "D",
@@ -206,6 +201,11 @@
     "club": "SUN",
     "pos": "D",
     "short": "N. Mukiele"
+   },
+   "070ci": {
+    "club": "BOU",
+    "pos": "F",
+    "short": "A. Adli"
    },
    "076db": {
     "club": "COV",
@@ -734,10 +734,10 @@
     "pos": "D",
     "short": "D. Burn"
    },
-   "03am7": {
-    "club": "NEW",
-    "pos": "M",
-    "short": "Jacob Murphy"
+   "02lz0": {
+    "club": "CHE",
+    "pos": "G",
+    "short": "Emiliano Martinez"
    },
    "03fgo": {
     "club": "TOT",
@@ -773,6 +773,11 @@
     "club": "AVL",
     "pos": "M",
     "short": "J. McGinn"
+   },
+   "0558w": {
+    "club": "ARS",
+    "pos": "D",
+    "short": "W. Saliba"
    },
    "05a6e": {
     "club": "NOT",
@@ -873,11 +878,6 @@
     "club": "LEE",
     "pos": "M",
     "short": "A. Stach"
-   },
-   "06znb": {
-    "club": "SUN",
-    "pos": "G",
-    "short": "R. Roefs"
    },
    "070fa": {
     "club": "TOT",
