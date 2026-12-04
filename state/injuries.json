@@ -6,13 +6,13 @@
     "news": "",
     "status": "a"
    },
-   "04qr9": {
+   "04qfm": {
     "chance": 100,
     "news": "",
     "status": "a"
    },
-   "04ug0": {
-    "chance": null,
+   "04qr9": {
+    "chance": 100,
     "news": "",
     "status": "a"
    },
@@ -46,17 +46,17 @@
     "news": "",
     "status": "a"
    },
-   "06mgd": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
-   },
    "06r5b": {
     "chance": null,
     "news": "",
     "status": "a"
    },
    "06v21": {
+    "chance": 100,
+    "news": "",
+    "status": "a"
+   },
+   "06y26": {
     "chance": 100,
     "news": "",
     "status": "a"
@@ -85,17 +85,19 @@
   "fx": {
    "0414o": {
     "news": [
-     "Dec 3, 1:54 PM: Maddison has been left out of the squad..."
+     "Dec 4, 7:02 AM: Maddison (undisclosed) is back..."
     ],
     "status": [
      "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 6"
     ]
    },
-   "04qr9": {
-    "news": [],
+   "04qfm": {
+    "news": [
+     "Dec 4, 8:38 AM: Sessegnon generated three shots (one on..."
+    ],
     "status": []
    },
-   "04ug0": {
+   "04qr9": {
     "news": [],
     "status": []
    },
@@ -105,10 +107,10 @@
    },
    "05g2o": {
     "news": [
-     "Dec 1, 8:44 AM: Pedro (thigh) remains unavailable for..."
+     "Dec 4, 8:55 AM: Pedro (thigh) remains unavailable for..."
     ],
     "status": [
-     "Thigh - Late fitness test (Game-time decision) - Expected return Dec 5"
+     "Thigh - Out for next game - Expected return Dec 12"
     ]
    },
    "05l2z": {
@@ -116,9 +118,7 @@
     "status": []
    },
    "05trb": {
-    "news": [
-     "Dec 3, 8:32 AM: Mbeumo assisted once to go with two..."
-    ],
+    "news": [],
     "status": []
    },
    "0639x": {
@@ -126,10 +126,6 @@
     "status": []
    },
    "06clt": {
-    "news": [],
-    "status": []
-   },
-   "06mgd": {
     "news": [],
     "status": []
    },
@@ -141,10 +137,12 @@
     "news": [],
     "status": []
    },
+   "06y26": {
+    "news": [],
+    "status": []
+   },
    "0703c": {
-    "news": [
-     "Dec 3, 7:55 AM: Mukiele (undisclosed) remains..."
-    ],
+    "news": [],
     "status": [
      "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 6"
     ]
@@ -171,6 +169,7 @@
    "0414o": 515,
    "04e1c": 116,
    "04hk9": 17,
+   "04qfm": 269,
    "04qr9": 480,
    "04ug0": 339,
    "051k7": 142,
@@ -212,8 +211,8 @@
   },
   "lag": {
    "0414o": {
-    "fx": "2026-12-04 07:16",
-    "what": "Dec 3, 1:54 PM: Maddison has been left out of the squad..."
+    "fx": "2026-12-04 16:06",
+    "what": "Dec 4, 7:02 AM: Maddison (undisclosed) is back..."
    },
    "04hk9": {
     "fx": "2026-10-24 18:23",
@@ -236,8 +235,8 @@
     "what": "Nov 29, 1:57 PM: Maatsen had one shot (zero on goal),..."
    },
    "05g2o": {
-    "fx": "2026-12-02 08:45",
-    "what": "Dec 1, 8:44 AM: Pedro (thigh) remains unavailable for..."
+    "fx": "2026-12-04 16:06",
+    "what": "Dec 4, 8:55 AM: Pedro (thigh) remains unavailable for..."
    },
    "05l2z": {
     "fx": "2026-12-02 08:45",
@@ -343,31 +342,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "549792",
-    "549793",
-    "549794",
-    "549795",
-    "549796",
-    "549797",
-    "549798",
-    "549799",
-    "549800",
-    "549801",
-    "549802",
-    "549803",
-    "549804",
-    "549805",
-    "549806",
-    "549807",
-    "549808",
-    "549809",
-    "549810",
-    "549811",
-    "549812",
-    "549813",
-    "549814",
-    "549815",
-    "549816",
     "549945",
     "549946",
     "549947",
@@ -542,7 +516,32 @@
     "551045",
     "551046",
     "551047",
-    "551048"
+    "551048",
+    "551181",
+    "551182",
+    "551183",
+    "551184",
+    "551185",
+    "551186",
+    "551187",
+    "551188",
+    "551189",
+    "551190",
+    "551191",
+    "551192",
+    "551193",
+    "551194",
+    "551195",
+    "551196",
+    "551197",
+    "551198",
+    "551199",
+    "551200",
+    "551201",
+    "551202",
+    "551203",
+    "551204",
+    "551205"
    ]
   },
   "rwSent": {
@@ -620,16 +619,6 @@
     "status": "a"
    },
    "06mpp": {
-    "chance": 75,
-    "news": "Ankle injury - 75% chance of playing",
-    "status": "d"
-   },
-   "06pe1": {
-    "chance": null,
-    "news": "",
-    "status": "a"
-   },
-   "06rf9": {
     "chance": 100,
     "news": "",
     "status": "a"
@@ -639,8 +628,18 @@
     "news": "",
     "status": "a"
    },
+   "06y9o": {
+    "chance": 100,
+    "news": "",
+    "status": "a"
+   },
    "06zbx": {
     "chance": 100,
+    "news": "",
+    "status": "a"
+   },
+   "076d7": {
+    "chance": null,
     "news": "",
     "status": "a"
    },
@@ -665,9 +664,7 @@
     "status": []
    },
    "04fk1": {
-    "news": [
-     "Dec 3, 8:55 AM: Gross recorded one shot (one on goal),..."
-    ],
+    "news": [],
     "status": []
    },
    "04gpx": {
@@ -675,7 +672,9 @@
     "status": []
    },
    "04qfm": {
-    "news": [],
+    "news": [
+     "Dec 4, 8:38 AM: Sessegnon generated three shots (one on..."
+    ],
     "status": []
    },
    "05a6e": {
@@ -687,15 +686,11 @@
     "status": []
    },
    "05y9n": {
-    "news": [
-     "Dec 3, 8:36 AM: Hall recorded three crosses (one..."
-    ],
+    "news": [],
     "status": []
    },
    "068n8": {
-    "news": [
-     "Dec 3, 2:55 AM: Madueke recorded one shot (one on..."
-    ],
+    "news": [],
     "status": []
    },
    "06cmm": {
@@ -703,26 +698,26 @@
     "status": []
    },
    "06mpp": {
-    "news": [],
+    "news": [
+     "Dec 4, 4:21 AM: Wieffer is available for Saturday's..."
+    ],
     "status": [
      "Ankle - Late fitness test (Game-time decision) - Expected return Dec 5"
     ]
-   },
-   "06pe1": {
-    "news": [],
-    "status": []
-   },
-   "06rf9": {
-    "news": [
-     "Dec 3, 6:51 PM: Marmoush delivered one assist to go..."
-    ],
-    "status": []
    },
    "06v0y": {
     "news": [],
     "status": []
    },
+   "06y9o": {
+    "news": [],
+    "status": []
+   },
    "06zbx": {
+    "news": [],
+    "status": []
+   },
+   "076d7": {
     "news": [],
     "status": []
    },
@@ -824,8 +819,8 @@
     "what": "Oct 24, 1:49 PM: Merino had five shots (zero on goal)..."
    },
    "04qfm": {
-    "fx": "2026-11-30 00:29",
-    "what": "Nov 29, 5:13 PM: Sessegnon had five crosses (two..."
+    "fx": "2026-12-04 16:06",
+    "what": "Dec 4, 8:38 AM: Sessegnon generated three shots (one on..."
    },
    "04rzl": {
     "fx": "2026-11-22 01:17",
@@ -880,6 +875,10 @@
    "06do9": {
     "fx": "2026-11-23 22:37",
     "what": "Nov 23, 6:31 AM: Kerkez generated two crosses (zero..."
+   },
+   "06mpp": {
+    "fx": "2026-12-04 16:06",
+    "what": "Dec 4, 4:21 AM: Wieffer is available for Saturday's..."
    },
    "06rf9": {
     "fx": "2026-12-04 07:16",
@@ -962,31 +961,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "549792",
-    "549793",
-    "549794",
-    "549795",
-    "549796",
-    "549797",
-    "549798",
-    "549799",
-    "549800",
-    "549801",
-    "549802",
-    "549803",
-    "549804",
-    "549805",
-    "549806",
-    "549807",
-    "549808",
-    "549809",
-    "549810",
-    "549811",
-    "549812",
-    "549813",
-    "549814",
-    "549815",
-    "549816",
     "549945",
     "549946",
     "549947",
@@ -1161,7 +1135,32 @@
     "551045",
     "551046",
     "551047",
-    "551048"
+    "551048",
+    "551181",
+    "551182",
+    "551183",
+    "551184",
+    "551185",
+    "551186",
+    "551187",
+    "551188",
+    "551189",
+    "551190",
+    "551191",
+    "551192",
+    "551193",
+    "551194",
+    "551195",
+    "551196",
+    "551197",
+    "551198",
+    "551199",
+    "551200",
+    "551201",
+    "551202",
+    "551203",
+    "551204",
+    "551205"
    ]
   },
   "rwSent": {
@@ -1221,11 +1220,6 @@
     "news": "",
     "status": "a"
    },
-   "04ug0": {
-    "chance": null,
-    "news": "",
-    "status": "a"
-   },
    "052cb": {
     "chance": 100,
     "news": "",
@@ -1246,6 +1240,11 @@
     "news": "",
     "status": "a"
    },
+   "06p4k": {
+    "chance": 100,
+    "news": "",
+    "status": "a"
+   },
    "06r5b": {
     "chance": null,
     "news": "",
@@ -1261,8 +1260,8 @@
     "news": "",
     "status": "a"
    },
-   "076kd": {
-    "chance": 100,
+   "076db": {
+    "chance": null,
     "news": "",
     "status": "a"
    },
@@ -1274,9 +1273,7 @@
   },
   "fx": {
    "02lsa": {
-    "news": [
-     "Dec 3, 8:35 AM: Burn generated one shot (zero on goal),..."
-    ],
+    "news": [],
     "status": []
    },
    "032f9": {
@@ -1296,14 +1293,12 @@
     "status": []
    },
    "04qfm": {
-    "news": [],
+    "news": [
+     "Dec 4, 8:38 AM: Sessegnon generated three shots (one on..."
+    ],
     "status": []
    },
    "04qr9": {
-    "news": [],
-    "status": []
-   },
-   "04ug0": {
     "news": [],
     "status": []
    },
@@ -1312,7 +1307,9 @@
     "status": []
    },
    "068y0": {
-    "news": [],
+    "news": [
+     "Dec 4, 5:09 AM: Semenyo is expected to receive..."
+    ],
     "status": []
    },
    "06jgi": {
@@ -1323,14 +1320,16 @@
     "news": [],
     "status": []
    },
+   "06p4k": {
+    "news": [],
+    "status": []
+   },
    "06r5b": {
     "news": [],
     "status": []
    },
    "06v07": {
-    "news": [
-     "Dec 3, 2:43 AM: Cherki remained an unused substitute in..."
-    ],
+    "news": [],
     "status": []
    },
    "06ybp": {
@@ -1339,10 +1338,8 @@
     ],
     "status": []
    },
-   "076kd": {
-    "news": [
-     "Nov 29, 11:46 AM: Costinha is available for Wednesday's..."
-    ],
+   "076db": {
+    "news": [],
     "status": []
    },
    "0793q": {
@@ -1374,6 +1371,7 @@
    "06jgi": 201,
    "06mn0": 106,
    "06nbu": 656,
+   "06p4k": 416,
    "06r5b": 127,
    "06v07": 399,
    "06v0g": 534,
@@ -1382,6 +1380,7 @@
    "06yb7": 331,
    "06ybp": 249,
    "0700p": 445,
+   "076db": 194,
    "076kd": 119,
    "078ud": 593,
    "0793q": 627
@@ -1413,8 +1412,8 @@
     "what": "Dec 1, 5:25 PM: O'Shea registered two shots (one on..."
    },
    "04qfm": {
-    "fx": "2026-11-30 00:29",
-    "what": "Nov 29, 5:13 PM: Sessegnon had five crosses (two..."
+    "fx": "2026-12-04 16:06",
+    "what": "Dec 4, 8:38 AM: Sessegnon generated three shots (one on..."
    },
    "04qr9": {
     "fx": "2026-12-03 10:43",
@@ -1451,8 +1450,8 @@
     "what": "Nov 7, 11:48 AM: Dibling registered one shot (zero on..."
    },
    "068y0": {
-    "fx": "2026-12-03 10:43",
-    "what": "Dec 2, 5:49 PM: Semenyo had two shots (zero on goal)..."
+    "fx": "2026-12-04 16:06",
+    "what": "Dec 4, 5:09 AM: Semenyo is expected to receive..."
    },
    "068yc": {
     "fx": "2026-10-26 19:31",
@@ -1535,31 +1534,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "549792",
-    "549793",
-    "549794",
-    "549795",
-    "549796",
-    "549797",
-    "549798",
-    "549799",
-    "549800",
-    "549801",
-    "549802",
-    "549803",
-    "549804",
-    "549805",
-    "549806",
-    "549807",
-    "549808",
-    "549809",
-    "549810",
-    "549811",
-    "549812",
-    "549813",
-    "549814",
-    "549815",
-    "549816",
     "549945",
     "549946",
     "549947",
@@ -1734,7 +1708,32 @@
     "551045",
     "551046",
     "551047",
-    "551048"
+    "551048",
+    "551181",
+    "551182",
+    "551183",
+    "551184",
+    "551185",
+    "551186",
+    "551187",
+    "551188",
+    "551189",
+    "551190",
+    "551191",
+    "551192",
+    "551193",
+    "551194",
+    "551195",
+    "551196",
+    "551197",
+    "551198",
+    "551199",
+    "551200",
+    "551201",
+    "551202",
+    "551203",
+    "551204",
+    "551205"
    ]
   },
   "rwSent": {
