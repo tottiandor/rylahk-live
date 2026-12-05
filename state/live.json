@@ -7,10 +7,10 @@
   },
   "finalSent": false,
   "games": {
-   "06m92": "CRY 3 @ AVL 0 Halftime|06m92|2",
-   "06m93": "HUL 1 @ BOU 0 Halftime|06m93|2",
+   "06m92": "CRY 3 @ AVL 0 45'|06m92|2",
+   "06m93": "HUL 1 @ BOU 0 45'|06m93|2",
    "06m95": "LIV 0 @ CHE 3 F|06m95|3",
-   "06m97": "IPS 0 @ LEE 1 Halftime|06m97|2"
+   "06m97": "IPS 0 @ LEE 1 45'|06m97|2"
   },
   "labels": {
    "5010#6002#-1": "KP",
@@ -1236,9 +1236,9 @@
   },
   "finalSent": false,
   "games": {
-   "06m92": "CRY 3 @ AVL 0 Halftime|06m92|2",
+   "06m92": "CRY 3 @ AVL 0 45'|06m92|2",
    "06m95": "LIV 0 @ CHE 3 F|06m95|3",
-   "06m97": "IPS 0 @ LEE 1 Halftime|06m97|2"
+   "06m97": "IPS 0 @ LEE 1 45'|06m97|2"
   },
   "labels": {
    "5010#6002#-1": "KP",
@@ -2277,9 +2277,9 @@
   },
   "finalSent": false,
   "games": {
-   "06m92": "CRY 3 @ AVL 0 Halftime|06m92|2",
+   "06m92": "CRY 3 @ AVL 0 45'|06m92|2",
    "06m95": "LIV 0 @ CHE 3 F|06m95|3",
-   "06m97": "IPS 0 @ LEE 1 Halftime|06m97|2"
+   "06m97": "IPS 0 @ LEE 1 45'|06m97|2"
   },
   "labels": {
    "5010#6002#-1": "KP",
