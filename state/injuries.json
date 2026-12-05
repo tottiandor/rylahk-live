@@ -16,6 +16,11 @@
     "news": "",
     "status": "a"
    },
+   "04ug0": {
+    "chance": null,
+    "news": "",
+    "status": "a"
+   },
    "052cb": {
     "chance": 100,
     "news": "",
@@ -66,11 +71,6 @@
     "news": "Leg injury - 75% chance of playing",
     "status": "d"
    },
-   "070ci": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
-   },
    "076db": {
     "chance": null,
     "news": "",
@@ -97,6 +97,10 @@
     "news": [],
     "status": []
    },
+   "04ug0": {
+    "news": [],
+    "status": []
+   },
    "052cb": {
     "news": [],
     "status": []
@@ -106,7 +110,7 @@
      "Dec 4, 5:54 PM: Pedro (thigh) won't play Saturday..."
     ],
     "status": [
-     "Thigh - Out for next game - Expected return Dec 12"
+     "Thigh - Late fitness test (Game-time decision) - Expected return Dec 12"
     ]
    },
    "05l2z": {
@@ -130,7 +134,9 @@
     "status": []
    },
    "06v21": {
-    "news": [],
+    "news": [
+     "Dec 5, 10:08 AM: Wirtz recorded one shot (one on goal)..."
+    ],
     "status": []
    },
    "06y26": {
@@ -142,10 +148,6 @@
     "status": [
      "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 6"
     ]
-   },
-   "070ci": {
-    "news": [],
-    "status": []
    },
    "076db": {
     "news": [],
@@ -269,8 +271,8 @@
     "what": "Dec 2, 8:40 PM: Gomez generated three shots (zero on..."
    },
    "06v21": {
-    "fx": "2026-12-03 10:43",
-    "what": "Dec 2, 4:44 PM: Wirtz scored one goal to go with two..."
+    "fx": "2026-12-05 21:34",
+    "what": "Dec 5, 10:08 AM: Wirtz recorded one shot (one on goal)..."
    },
    "06y26": {
     "fx": "2026-11-29 18:17",
@@ -335,31 +337,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "550248",
-    "550249",
-    "550250",
-    "550251",
-    "550252",
-    "550253",
-    "550254",
-    "550255",
-    "550256",
-    "550333",
-    "550334",
-    "550335",
-    "550336",
-    "550337",
-    "550338",
-    "550339",
-    "550340",
-    "550341",
-    "550342",
-    "550343",
-    "550344",
-    "550345",
-    "550346",
-    "550347",
-    "550348",
     "550349",
     "550350",
     "550351",
@@ -534,7 +511,32 @@
     "551339",
     "551340",
     "551341",
-    "551342"
+    "551342",
+    "551447",
+    "551448",
+    "551449",
+    "551450",
+    "551451",
+    "551452",
+    "551453",
+    "551454",
+    "551455",
+    "551456",
+    "551457",
+    "551458",
+    "551459",
+    "551460",
+    "551461",
+    "551462",
+    "551463",
+    "551464",
+    "551465",
+    "551466",
+    "551467",
+    "551468",
+    "551469",
+    "551470",
+    "551471"
    ]
   },
   "rwSent": {
@@ -631,11 +633,6 @@
     "news": "",
     "status": "a"
    },
-   "076d7": {
-    "chance": null,
-    "news": "",
-    "status": "a"
-   },
    "076db": {
     "chance": null,
     "news": "",
@@ -643,6 +640,11 @@
    },
    "078wo": {
     "chance": 100,
+    "news": "",
+    "status": "a"
+   },
+   "0794e": {
+    "chance": null,
     "news": "",
     "status": "a"
    }
@@ -685,16 +687,16 @@
     "status": []
    },
    "06cmm": {
-    "news": [],
+    "news": [
+     "Dec 5, 10:36 AM: Szoboszlai recorded four shots (one on..."
+    ],
     "status": []
    },
    "06mpp": {
     "news": [
-     "Dec 4, 4:21 AM: Wieffer is available for Saturday's..."
+     "Dec 5, 11:27 AM: Wieffer (ankle) is among the..."
     ],
-    "status": [
-     "Ankle - Late fitness test (Game-time decision) - Expected return Dec 5"
-    ]
+    "status": []
    },
    "06v0y": {
     "news": [],
@@ -708,15 +710,15 @@
     "news": [],
     "status": []
    },
-   "076d7": {
-    "news": [],
-    "status": []
-   },
    "076db": {
     "news": [],
     "status": []
    },
    "078wo": {
+    "news": [],
+    "status": []
+   },
+   "0794e": {
     "news": [],
     "status": []
    }
@@ -782,6 +784,7 @@
    "07898": 569,
    "078wn": 599,
    "078wo": 598,
+   "0794e": 647,
    "0794i": 648
   },
   "lag": {
@@ -855,8 +858,8 @@
     "what": "Oct 26, 12:33 PM: Ayari registered three shots (zero on..."
    },
    "06cmm": {
-    "fx": "2026-12-03 10:43",
-    "what": "Dec 2, 4:46 PM: Szoboszlai registered six shots (one on..."
+    "fx": "2026-12-05 21:34",
+    "what": "Dec 5, 10:36 AM: Szoboszlai recorded four shots (one on..."
    },
    "06do4": {
     "fx": "2026-10-14 23:46",
@@ -868,8 +871,8 @@
     "what": "Nov 23, 6:31 AM: Kerkez generated two crosses (zero..."
    },
    "06mpp": {
-    "fx": "2026-12-04 16:06",
-    "what": "Dec 4, 4:21 AM: Wieffer is available for Saturday's..."
+    "fx": "2026-12-05 21:34",
+    "what": "Dec 5, 11:27 AM: Wieffer (ankle) is among the..."
    },
    "06rf9": {
     "fx": "2026-12-04 07:16",
@@ -952,31 +955,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "550248",
-    "550249",
-    "550250",
-    "550251",
-    "550252",
-    "550253",
-    "550254",
-    "550255",
-    "550256",
-    "550333",
-    "550334",
-    "550335",
-    "550336",
-    "550337",
-    "550338",
-    "550339",
-    "550340",
-    "550341",
-    "550342",
-    "550343",
-    "550344",
-    "550345",
-    "550346",
-    "550347",
-    "550348",
     "550349",
     "550350",
     "550351",
@@ -1151,7 +1129,32 @@
     "551339",
     "551340",
     "551341",
-    "551342"
+    "551342",
+    "551447",
+    "551448",
+    "551449",
+    "551450",
+    "551451",
+    "551452",
+    "551453",
+    "551454",
+    "551455",
+    "551456",
+    "551457",
+    "551458",
+    "551459",
+    "551460",
+    "551461",
+    "551462",
+    "551463",
+    "551464",
+    "551465",
+    "551466",
+    "551467",
+    "551468",
+    "551469",
+    "551470",
+    "551471"
    ]
   },
   "rwSent": {
@@ -1192,9 +1195,9 @@
     "status": "a"
    },
    "0477b": {
-    "chance": 0,
-    "news": "Suspended until 14 Dec",
-    "status": "s"
+    "chance": 100,
+    "news": "",
+    "status": "a"
    },
    "04gpx": {
     "chance": null,
@@ -1227,11 +1230,6 @@
     "status": "a"
    },
    "06mn0": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
-   },
-   "06p4k": {
     "chance": 100,
     "news": "",
     "status": "a"
@@ -1257,6 +1255,11 @@
     "status": "a"
    },
    "0793q": {
+    "chance": 0,
+    "news": "Suspended until 19 Dec",
+    "status": "s"
+   },
+   "0794e": {
     "chance": null,
     "news": "",
     "status": "a"
@@ -1274,10 +1277,10 @@
     "status": []
    },
    "0477b": {
-    "news": [],
-    "status": [
-     "Suspended"
-    ]
+    "news": [
+     "Dec 5, 12:13 PM: McBurnie served his one-match..."
+    ],
+    "status": []
    },
    "04gpx": {
     "news": [],
@@ -1304,10 +1307,6 @@
     "status": []
    },
    "06mn0": {
-    "news": [],
-    "status": []
-   },
-   "06p4k": {
     "news": [],
     "status": []
    },
@@ -1330,6 +1329,14 @@
     "status": []
    },
    "0793q": {
+    "news": [
+     "Dec 5, 8:54 AM: Barcola received a second yellow card..."
+    ],
+    "status": [
+     "Suspended"
+    ]
+   },
+   "0794e": {
     "news": [],
     "status": []
    }
@@ -1370,7 +1377,8 @@
    "076db": 194,
    "076kd": 119,
    "078ud": 593,
-   "0793q": 627
+   "0793q": 627,
+   "0794e": 647
   },
   "lag": {
    "02lsa": {
@@ -1382,8 +1390,8 @@
     "what": "Dec 3, 12:38 PM: Pickford had one save and allowed two..."
    },
    "0477b": {
-    "fx": "2026-12-03 10:43",
-    "what": "Dec 2, 4:49 PM: McBurnie scored a penalty in..."
+    "fx": "2026-12-05 21:34",
+    "what": "Dec 5, 12:13 PM: McBurnie served his one-match..."
    },
    "04adp": {
     "fx": "2026-11-21 15:36",
@@ -1492,8 +1500,8 @@
     "what": "Oct 12, 2:19 PM: Dedic (hamstring) is on the bench for..."
    },
    "0793q": {
-    "fx": "2026-12-03 10:43",
-    "what": "Dec 2, 4:43 PM: Barcola scored one goal to go with..."
+    "fx": "2026-12-05 21:34",
+    "what": "Dec 5, 8:54 AM: Barcola received a second yellow card..."
    }
   },
   "ready": true,
@@ -1522,31 +1530,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "550248",
-    "550249",
-    "550250",
-    "550251",
-    "550252",
-    "550253",
-    "550254",
-    "550255",
-    "550256",
-    "550333",
-    "550334",
-    "550335",
-    "550336",
-    "550337",
-    "550338",
-    "550339",
-    "550340",
-    "550341",
-    "550342",
-    "550343",
-    "550344",
-    "550345",
-    "550346",
-    "550347",
-    "550348",
     "550349",
     "550350",
     "550351",
@@ -1721,7 +1704,32 @@
     "551339",
     "551340",
     "551341",
-    "551342"
+    "551342",
+    "551447",
+    "551448",
+    "551449",
+    "551450",
+    "551451",
+    "551452",
+    "551453",
+    "551454",
+    "551455",
+    "551456",
+    "551457",
+    "551458",
+    "551459",
+    "551460",
+    "551461",
+    "551462",
+    "551463",
+    "551464",
+    "551465",
+    "551466",
+    "551467",
+    "551468",
+    "551469",
+    "551470",
+    "551471"
    ]
   },
   "rwSent": {
