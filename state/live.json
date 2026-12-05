@@ -75,6 +75,11 @@
     "pos": "M",
     "short": "P. Gross"
    },
+   "04qfm": {
+    "club": "FUL",
+    "pos": "D",
+    "short": "R. Sessegnon"
+   },
    "04qr9": {
     "club": "NOT",
     "pos": "M",
@@ -85,20 +90,15 @@
     "pos": "M",
     "short": "J. Garner"
    },
-   "04ug0": {
-    "club": "LEE",
+   "0522h": {
+    "club": "LIV",
     "pos": "M",
-    "short": "S. Longstaff"
+    "short": "A. Mac Allister"
    },
    "052cb": {
     "club": "AVL",
     "pos": "D",
     "short": "I. Maatsen"
-   },
-   "05748": {
-    "club": "CRY",
-    "pos": "M",
-    "short": "Ismaila Sarr"
    },
    "05a6e": {
     "club": "NOT",
@@ -124,11 +124,6 @@
     "club": "MUN",
     "pos": "F",
     "short": "B. Mbeumo"
-   },
-   "05uhs": {
-    "club": "NOT",
-    "pos": "M",
-    "short": "J. Mcatee"
    },
    "061xs": {
     "club": "IPS",
@@ -165,10 +160,10 @@
     "pos": "D",
     "short": "Murillo"
    },
-   "06mgd": {
-    "club": "IPS",
-    "pos": "F",
-    "short": "Abdul Fatawu"
+   "06nbu": {
+    "club": "COV",
+    "pos": "D",
+    "short": "S. Mfuni"
    },
    "06r5b": {
     "club": "BHA",
@@ -189,6 +184,11 @@
     "club": "BHA",
     "pos": "F",
     "short": "C. Kostoulas"
+   },
+   "06y26": {
+    "club": "BHA",
+    "pos": "D",
+    "short": "O. Boscagli"
    },
    "06y9m": {
     "club": "BHA",
@@ -472,6 +472,11 @@
     "pos": "M",
     "short": "J. Garner"
    },
+   "051kl": {
+    "club": "AVL",
+    "pos": "M",
+    "short": "E. Buendia"
+   },
    "05220": {
     "club": "BRF",
     "pos": "D",
@@ -491,11 +496,6 @@
     "club": "EVE",
     "pos": "D",
     "short": "J. Branthwaite"
-   },
-   "05nil": {
-    "club": "IPS",
-    "pos": "D",
-    "short": "L. Davis"
    },
    "05opj": {
     "club": "MCI",
@@ -552,16 +552,6 @@
     "pos": "D",
     "short": "M. Wieffer"
    },
-   "06pe1": {
-    "club": "TOT",
-    "pos": "M",
-    "short": "Mateus Fernandes"
-   },
-   "06rf9": {
-    "club": "TOT",
-    "pos": "F",
-    "short": "Omar Marmoush"
-   },
    "06v0y": {
     "club": "BHA",
     "pos": "D",
@@ -577,6 +567,11 @@
     "pos": "F",
     "short": "C. Kostoulas"
    },
+   "06y9o": {
+    "club": "NOT",
+    "pos": "F",
+    "short": "Igor Jesus"
+   },
    "06zbx": {
     "club": "LEE",
     "pos": "M",
@@ -586,6 +581,11 @@
     "club": "AVL",
     "pos": "F",
     "short": "Alysson"
+   },
+   "076d7": {
+    "club": "COV",
+    "pos": "M",
+    "short": "V. Torp"
    },
    "076db": {
     "club": "COV",
@@ -741,11 +741,6 @@
     "pos": "M",
     "short": "M. Gibbs-White"
    },
-   "04ug0": {
-    "club": "LEE",
-    "pos": "M",
-    "short": "S. Longstaff"
-   },
    "04y92": {
     "club": "ARS",
     "pos": "M",
@@ -755,11 +750,6 @@
     "club": "AVL",
     "pos": "D",
     "short": "I. Maatsen"
-   },
-   "05n3v": {
-    "club": "LIV",
-    "pos": "D",
-    "short": "K. Tsimikas"
    },
    "05o6h": {
     "club": "ARS",
@@ -801,6 +791,21 @@
     "pos": "F",
     "short": "Igor Thiago"
    },
+   "06mow": {
+    "club": "CRY",
+    "pos": "F",
+    "short": "J. Strand Larsen"
+   },
+   "06nbu": {
+    "club": "COV",
+    "pos": "D",
+    "short": "S. Mfuni"
+   },
+   "06p4k": {
+    "club": "MUN",
+    "pos": "D",
+    "short": "M. de Ligt"
+   },
    "06r5b": {
     "club": "BHA",
     "pos": "M",
@@ -816,25 +821,20 @@
     "pos": "M",
     "short": "R. Cherki"
    },
+   "06yb7": {
+    "club": "LEE",
+    "pos": "D",
+    "short": "G. Gudmundsson"
+   },
    "06ybp": {
     "club": "EVE",
     "pos": "F",
     "short": "T. Barry"
    },
-   "06ygm": {
-    "club": "NOT",
-    "pos": "D",
-    "short": "Jair Cunha"
-   },
-   "076kd": {
-    "club": "BHA",
-    "pos": "D",
-    "short": "Costinha"
-   },
-   "0784p": {
-    "club": "EVE",
-    "pos": "M",
-    "short": "H. Hackney"
+   "076db": {
+    "club": "COV",
+    "pos": "F",
+    "short": "B. Thomas-Asante"
    },
    "078wo": {
     "club": "LEE",
