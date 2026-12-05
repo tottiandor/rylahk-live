@@ -92,6 +92,11 @@
     "pos": "M",
     "short": "J. Garner"
    },
+   "04ug0": {
+    "club": "LEE",
+    "pos": "M",
+    "short": "S. Longstaff"
+   },
    "0522h": {
     "club": "LIV",
     "pos": "M",
@@ -201,11 +206,6 @@
     "club": "SUN",
     "pos": "D",
     "short": "N. Mukiele"
-   },
-   "070ci": {
-    "club": "BOU",
-    "pos": "F",
-    "short": "A. Adli"
    },
    "076db": {
     "club": "COV",
@@ -776,11 +776,6 @@
     "pos": "F",
     "short": "Alysson"
    },
-   "076d7": {
-    "club": "COV",
-    "pos": "M",
-    "short": "V. Torp"
-   },
    "076db": {
     "club": "COV",
     "pos": "F",
@@ -800,6 +795,11 @@
     "club": "LIV",
     "pos": "F",
     "short": "B. Barcola"
+   },
+   "0794e": {
+    "club": "CRY",
+    "pos": "M",
+    "short": "D. Osorio"
    }
   },
   "opp": "tda8bpjbmrsux39t",
@@ -1150,6 +1150,11 @@
     "pos": "F",
     "short": "K. Havertz"
    },
+   "05ogb": {
+    "club": "NEW",
+    "pos": "F",
+    "short": "A. Elanga"
+   },
    "05r9b": {
     "club": "ARS",
     "pos": "M",
@@ -1185,20 +1190,10 @@
     "pos": "F",
     "short": "Igor Thiago"
    },
-   "06mow": {
-    "club": "CRY",
-    "pos": "F",
-    "short": "J. Strand Larsen"
-   },
    "06nbu": {
     "club": "COV",
     "pos": "D",
     "short": "S. Mfuni"
-   },
-   "06p4k": {
-    "club": "MUN",
-    "pos": "D",
-    "short": "M. de Ligt"
    },
    "06r5b": {
     "club": "BHA",
@@ -1244,6 +1239,11 @@
     "club": "BHA",
     "pos": "M",
     "short": "Chema Andres"
+   },
+   "0794e": {
+    "club": "CRY",
+    "pos": "M",
+    "short": "D. Osorio"
    }
   },
   "opp": "bt1cwvbims0cngsj",
