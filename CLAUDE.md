@@ -16,4 +16,8 @@ Rules:
 
 Environment: Windows, `python`, `PYTHONUTF8=1`. Standard library only.
 
+`ledger/` is data, not state: the points ledger (`ledger.py`) appends to it during games.
+Never rewrite or delete its files; the ledger must never stop the Telegram feed (always
+called inside try/except).
+
 Test without a live game: `python live.py --replay 2` prints a round replayed as if live.
