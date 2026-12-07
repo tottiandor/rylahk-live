@@ -51,13 +51,15 @@ def save_state(name, obj):
 
 
 def commit_state(msg='state'):
-    """On GitHub only (COMMIT_STATE=1): save state/ back to the repo so the next run
+    """On GitHub only (COMMIT_STATE=1): save state/ (and the points ledger/) back to the repo so the next run
     carries on from here instead of alerting everything again."""
     if os.environ.get('COMMIT_STATE') != '1':
         return
     def git(*a):
         return subprocess.run(['git', *a], cwd=HERE, capture_output=True, text=True)
     git('add', 'state')
+    if os.path.isdir(os.path.join(HERE, 'ledger')):
+        git('add', 'ledger')
     if git('diff', '--cached', '--quiet').returncode == 0:
         return
     git('commit', '-q', '-m', msg)

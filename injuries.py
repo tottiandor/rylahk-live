@@ -200,6 +200,13 @@ def main(dry):
             fotmob.run(dry)
         except Exception as e:
             log('FotMob check failed:', e)
+    # points ledger: the end-of-round re-read, once Fantrax's corrections are in
+    if not dry:
+        try:
+            import ledger
+            ledger.finals()
+        except Exception as e:
+            log('ledger final read failed:', e)
     commit_state('injury state')
 
 

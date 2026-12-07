@@ -17,7 +17,7 @@ Every Fantrax call is a read.
 """
 import argparse, random, sys, time
 from datetime import datetime, timedelta, timezone
-import fotmob
+import fotmob, ledger
 from common import (CFG, fantrax, fpl, roster, live_scores, telegram, esc, log, now,
                     local_hm, load_state, save_state, commit_state, leagues)
 
@@ -275,6 +275,7 @@ def watch():
         m.prepare()
         ms.append(m)
         log(lg['name'], 'round', m.st['period'], m.who(m.st['me']), 'vs', m.who(m.st['opp']))
+    book = ledger.Ledger()      # the points ledger: records, never sends
     t0 = START          # from the start of the run, waiting included: the job has a hard limit
     last_commit = time.time()
     last_fotmob = 0
@@ -283,9 +284,19 @@ def watch():
         for m in ms:
             try:
                 snap, done = live_scores(m.lg, m.st['period'])
-                m.step(snap, done, time.time())
+                clock = time.time()
+                m.step(snap, done, clock)
             except Exception as e:
                 log(m.lg['name'], 'poll failed:', e)
+                continue
+            try:
+                book.record(m, snap, clock)
+            except Exception as e:
+                log(m.lg['name'], 'ledger failed:', e)
+        try:
+            book.clock(time.time())
+        except Exception as e:
+            log('ledger FotMob clock failed:', e)
         if time.time() - last_fotmob > 120:        # line-ups and injury substitutions
             try:
                 fotmob.run()

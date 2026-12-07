@@ -9,6 +9,13 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
 - **Injuries** (`injuries.py`, every 10 min): FPL status/news and Fantrax injury flags for
   every player on a roster in the league.
 
+- **Points ledger** (`ledger.py`, run inside the live feed): a timestamped log of every
+  Fantrax points change for every team's active players, plus FotMob's match minute, score,
+  events and line-ups, for analysing when and why points come. Sends nothing; writes to
+  `ledger/`. About 36 hours after a round, the injuries run saves one final read
+  (`r<round>-final.json`) once Fantrax's corrections are in. Bench and unowned players are
+  not in Fantrax's live feed, so they are not logged.
+
 Every Fantrax call is a read, with no login: the league must stay publicly viewable on Fantrax.
 
 ## Setup (once)
