@@ -1,4 +1,92 @@
 {
- "clock": {},
+ "clock": {
+  "5795559": {
+   "day": "20261212",
+   "v": {
+    "as": 2,
+    "hs": 0,
+    "status": {
+     "cancelled": false,
+     "finished": false,
+     "halfs": {
+      "firstHalfStarted": "12.12.2026 16:00:54",
+      "secondHalfStarted": "12.12.2026 17:06:57"
+     },
+     "liveTime": {
+      "addedTime": 0,
+      "basePeriod": 90,
+      "long": "63:18",
+      "longKey": "",
+      "maxTime": 90,
+      "short": "64‎’‎",
+      "shortKey": ""
+     },
+     "ongoing": true,
+     "periodLength": 45,
+     "scoreStr": "0 - 2",
+     "started": true,
+     "utcTime": "2026-12-12T15:00:00.000Z"
+    }
+   }
+  },
+  "5795561": {
+   "day": "20261212",
+   "v": {
+    "as": 3,
+    "hs": 0,
+    "status": {
+     "cancelled": false,
+     "finished": false,
+     "halfs": {
+      "firstHalfStarted": "12.12.2026 16:00:33",
+      "secondHalfStarted": "12.12.2026 17:02:58"
+     },
+     "liveTime": {
+      "addedTime": 0,
+      "basePeriod": 90,
+      "long": "67:17",
+      "longKey": "",
+      "maxTime": 90,
+      "short": "68‎’‎",
+      "shortKey": ""
+     },
+     "ongoing": true,
+     "periodLength": 45,
+     "scoreStr": "0 - 3",
+     "started": true,
+     "utcTime": "2026-12-12T15:00:00.000Z"
+    }
+   }
+  },
+  "5795562": {
+   "day": "20261212",
+   "v": {
+    "as": 0,
+    "hs": 0,
+    "status": {
+     "cancelled": false,
+     "finished": false,
+     "halfs": {
+      "firstHalfStarted": "12.12.2026 16:00:19",
+      "secondHalfStarted": "12.12.2026 17:04:18"
+     },
+     "liveTime": {
+      "addedTime": 0,
+      "basePeriod": 90,
+      "long": "65:57",
+      "longKey": "",
+      "maxTime": 90,
+      "short": "66‎’‎",
+      "shortKey": ""
+     },
+     "ongoing": true,
+     "periodLength": 45,
+     "scoreStr": "0 - 0",
+     "started": true,
+     "utcTime": "2026-12-12T15:00:00.000Z"
+    }
+   }
+  }
+ },
  "fotmobSaved": []
 }
