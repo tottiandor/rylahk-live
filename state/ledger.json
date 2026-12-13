@@ -6,23 +6,20 @@
     "as": 1,
     "hs": 4,
     "status": {
+     "awarded": false,
      "cancelled": false,
-     "finished": false,
+     "finished": true,
      "halfs": {
       "firstHalfStarted": "13.12.2026 15:00:12",
       "secondHalfStarted": "13.12.2026 16:02:46"
      },
-     "liveTime": {
-      "addedTime": 0,
-      "basePeriod": 90,
-      "long": "90:37",
-      "longKey": "",
-      "maxTime": 90,
-      "short": "91‎’‎",
-      "shortKey": ""
-     },
-     "ongoing": true,
      "periodLength": 45,
+     "reason": {
+      "long": "Full-Time",
+      "longKey": "finished",
+      "short": "FT",
+      "shortKey": "fulltime_short"
+     },
      "scoreStr": "4 - 1",
      "started": true,
      "utcTime": "2026-12-13T14:00:00.000Z"
@@ -35,26 +32,51 @@
     "as": 1,
     "hs": 2,
     "status": {
+     "awarded": false,
      "cancelled": false,
-     "finished": false,
+     "finished": true,
      "halfs": {
       "firstHalfStarted": "13.12.2026 15:00:11",
       "secondHalfStarted": "13.12.2026 16:04:26"
      },
+     "periodLength": 45,
+     "reason": {
+      "long": "Full-Time",
+      "longKey": "finished",
+      "short": "FT",
+      "shortKey": "fulltime_short"
+     },
+     "scoreStr": "2 - 1",
+     "started": true,
+     "utcTime": "2026-12-13T14:00:00.000Z"
+    }
+   }
+  },
+  "5795557": {
+   "day": "20261213",
+   "v": {
+    "as": 2,
+    "hs": 0,
+    "status": {
+     "cancelled": false,
+     "finished": false,
+     "halfs": {
+      "firstHalfStarted": "13.12.2026 17:30:45"
+     },
      "liveTime": {
       "addedTime": 0,
-      "basePeriod": 90,
-      "long": "88:57",
+      "basePeriod": 45,
+      "long": "42:41",
       "longKey": "",
-      "maxTime": 90,
-      "short": "89‎’‎",
+      "maxTime": 45,
+      "short": "43‎’‎",
       "shortKey": ""
      },
      "ongoing": true,
      "periodLength": 45,
-     "scoreStr": "2 - 1",
+     "scoreStr": "0 - 2",
      "started": true,
-     "utcTime": "2026-12-13T14:00:00.000Z"
+     "utcTime": "2026-12-13T16:30:00.000Z"
     }
    }
   },
@@ -64,23 +86,20 @@
     "as": 2,
     "hs": 2,
     "status": {
+     "awarded": false,
      "cancelled": false,
-     "finished": false,
+     "finished": true,
      "halfs": {
       "firstHalfStarted": "13.12.2026 15:00:37",
       "secondHalfStarted": "13.12.2026 16:04:55"
      },
-     "liveTime": {
-      "addedTime": 0,
-      "basePeriod": 90,
-      "long": "88:28",
-      "longKey": "",
-      "maxTime": 90,
-      "short": "89‎’‎",
-      "shortKey": ""
-     },
-     "ongoing": true,
      "periodLength": 45,
+     "reason": {
+      "long": "Full-Time",
+      "longKey": "finished",
+      "short": "FT",
+      "shortKey": "fulltime_short"
+     },
      "scoreStr": "2 - 2",
      "started": true,
      "utcTime": "2026-12-13T14:00:00.000Z"
