@@ -4,25 +4,26 @@
    "day": "20261213",
    "v": {
     "as": 1,
-    "hs": 1,
+    "hs": 4,
     "status": {
      "cancelled": false,
      "finished": false,
      "halfs": {
-      "firstHalfStarted": "13.12.2026 15:00:12"
+      "firstHalfStarted": "13.12.2026 15:00:12",
+      "secondHalfStarted": "13.12.2026 16:02:46"
      },
      "liveTime": {
       "addedTime": 0,
-      "basePeriod": 45,
-      "long": "47:39",
+      "basePeriod": 90,
+      "long": "90:37",
       "longKey": "",
-      "maxTime": 45,
-      "short": "48‎’‎",
+      "maxTime": 90,
+      "short": "91‎’‎",
       "shortKey": ""
      },
      "ongoing": true,
      "periodLength": 45,
-     "scoreStr": "1 - 1",
+     "scoreStr": "4 - 1",
      "started": true,
      "utcTime": "2026-12-13T14:00:00.000Z"
     }
@@ -31,26 +32,27 @@
   "5795556": {
    "day": "20261213",
    "v": {
-    "as": 0,
-    "hs": 1,
+    "as": 1,
+    "hs": 2,
     "status": {
      "cancelled": false,
      "finished": false,
      "halfs": {
-      "firstHalfStarted": "13.12.2026 15:00:11"
+      "firstHalfStarted": "13.12.2026 15:00:11",
+      "secondHalfStarted": "13.12.2026 16:04:26"
      },
      "liveTime": {
       "addedTime": 0,
-      "basePeriod": 45,
-      "long": "47:40",
+      "basePeriod": 90,
+      "long": "88:57",
       "longKey": "",
-      "maxTime": 45,
-      "short": "48‎’‎",
+      "maxTime": 90,
+      "short": "89‎’‎",
       "shortKey": ""
      },
      "ongoing": true,
      "periodLength": 45,
-     "scoreStr": "1 - 0",
+     "scoreStr": "2 - 1",
      "started": true,
      "utcTime": "2026-12-13T14:00:00.000Z"
     }
@@ -59,26 +61,27 @@
   "5795564": {
    "day": "20261213",
    "v": {
-    "as": 1,
-    "hs": 1,
+    "as": 2,
+    "hs": 2,
     "status": {
      "cancelled": false,
      "finished": false,
      "halfs": {
-      "firstHalfStarted": "13.12.2026 15:00:37"
+      "firstHalfStarted": "13.12.2026 15:00:37",
+      "secondHalfStarted": "13.12.2026 16:04:55"
      },
      "liveTime": {
       "addedTime": 0,
-      "basePeriod": 45,
-      "long": "47:14",
+      "basePeriod": 90,
+      "long": "88:28",
       "longKey": "",
-      "maxTime": 45,
-      "short": "48‎’‎",
+      "maxTime": 90,
+      "short": "89‎’‎",
       "shortKey": ""
      },
      "ongoing": true,
      "periodLength": 45,
-     "scoreStr": "1 - 1",
+     "scoreStr": "2 - 2",
      "started": true,
      "utcTime": "2026-12-13T14:00:00.000Z"
     }
