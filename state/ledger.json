@@ -1,4 +1,89 @@
 {
- "clock": {},
+ "clock": {
+  "5795555": {
+   "day": "20261213",
+   "v": {
+    "as": 1,
+    "hs": 1,
+    "status": {
+     "cancelled": false,
+     "finished": false,
+     "halfs": {
+      "firstHalfStarted": "13.12.2026 15:00:12"
+     },
+     "liveTime": {
+      "addedTime": 0,
+      "basePeriod": 45,
+      "long": "44:34",
+      "longKey": "",
+      "maxTime": 45,
+      "short": "45‎’‎",
+      "shortKey": ""
+     },
+     "ongoing": true,
+     "periodLength": 45,
+     "scoreStr": "1 - 1",
+     "started": true,
+     "utcTime": "2026-12-13T14:00:00.000Z"
+    }
+   }
+  },
+  "5795556": {
+   "day": "20261213",
+   "v": {
+    "as": 0,
+    "hs": 1,
+    "status": {
+     "cancelled": false,
+     "finished": false,
+     "halfs": {
+      "firstHalfStarted": "13.12.2026 15:00:11"
+     },
+     "liveTime": {
+      "addedTime": 0,
+      "basePeriod": 45,
+      "long": "44:35",
+      "longKey": "",
+      "maxTime": 45,
+      "short": "45‎’‎",
+      "shortKey": ""
+     },
+     "ongoing": true,
+     "periodLength": 45,
+     "scoreStr": "1 - 0",
+     "started": true,
+     "utcTime": "2026-12-13T14:00:00.000Z"
+    }
+   }
+  },
+  "5795564": {
+   "day": "20261213",
+   "v": {
+    "as": 0,
+    "hs": 1,
+    "status": {
+     "cancelled": false,
+     "finished": false,
+     "halfs": {
+      "firstHalfStarted": "13.12.2026 15:00:37"
+     },
+     "liveTime": {
+      "addedTime": 0,
+      "basePeriod": 45,
+      "long": "44:09",
+      "longKey": "",
+      "maxTime": 45,
+      "short": "45‎’‎",
+      "shortKey": ""
+     },
+     "ongoing": true,
+     "periodLength": 45,
+     "scoreStr": "1 - 0",
+     "started": true,
+     "utcTime": "2026-12-13T14:00:00.000Z"
+    }
+   }
+  }
+ },
  "fotmobSaved": []
 }
