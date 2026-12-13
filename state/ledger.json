@@ -66,11 +66,11 @@
      "liveTime": {
       "addedTime": 0,
       "basePeriod": 45,
-      "long": "42:41",
-      "longKey": "",
+      "long": "Half-Time",
+      "longKey": "pause_match",
       "maxTime": 45,
-      "short": "43‎’‎",
-      "shortKey": ""
+      "short": "HT",
+      "shortKey": "halftime_short"
      },
      "ongoing": true,
      "periodLength": 45,
