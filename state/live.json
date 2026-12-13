@@ -1,13 +1,16 @@
 {
  "5cfv4rkwmrcniqha": {
   "announced": true,
-  "digest": {},
+  "digest": {
+   "6jj1vsj8mruuonm3": {},
+   "pmmsb8xqmryla42u": {}
+  },
   "finalSent": false,
   "games": {
    "06m9c": "BOU 1 @ ARS 4 F|06m9c|3",
    "06m9d": "EVE 1 @ BHA 2 F|06m9d|3",
    "06m9e": "AVL 6 @ COV 0 F|06m9e|3",
-   "06m9f": "MUN 1 @ CRY 2 94'|06m9f|2",
+   "06m9f": "MUN 1 @ CRY 2 F|06m9f|3",
    "06m9g": "BRF 2 @ FUL 0 F|06m9g|3",
    "06m9j": "LEE 0 @ LIV 0 F|06m9j|3",
    "06m9k": "CHE 3 @ MCI 3 F|06m9k|3",
@@ -63,7 +66,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1797195097.039667,
+  "lastDigest": 1797195566.0013092,
   "me": "6jj1vsj8mruuonm3",
   "names": {
    "02lm7": {
@@ -2265,13 +2268,16 @@
  },
  "rylahk": {
   "announced": true,
-  "digest": {},
+  "digest": {
+   "e7bu0g79mrsux39s": {},
+   "wfwa6qr6mrsux39t": {}
+  },
   "finalSent": false,
   "games": {
    "06m9c": "BOU 1 @ ARS 4 F|06m9c|3",
    "06m9d": "EVE 1 @ BHA 2 F|06m9d|3",
    "06m9e": "AVL 6 @ COV 0 F|06m9e|3",
-   "06m9f": "MUN 1 @ CRY 2 94'|06m9f|2",
+   "06m9f": "MUN 1 @ CRY 2 F|06m9f|3",
    "06m9g": "BRF 2 @ FUL 0 F|06m9g|3",
    "06m9i": "NEW 3 @ IPS 0 F|06m9i|3",
    "06m9j": "LEE 0 @ LIV 0 F|06m9j|3",
@@ -2329,7 +2335,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1797195095.149793,
+  "lastDigest": 1797195563.710703,
   "me": "wfwa6qr6mrsux39t",
   "names": {
    "02lm7": {
@@ -4679,19 +4685,12 @@
   "announced": true,
   "digest": {
    "5xsj4mxjms0a28ls": {},
-   "q12fl7vwms0o8ywi": {
-    "05r8o": {
-     "CLR": [
-      1.0,
-      0.25
-     ]
-    }
-   }
+   "q12fl7vwms0o8ywi": {}
   },
   "finalSent": false,
   "games": {
    "06m9d": "EVE 1 @ BHA 2 F|06m9d|3",
-   "06m9f": "MUN 1 @ CRY 2 94'|06m9f|2",
+   "06m9f": "MUN 1 @ CRY 2 F|06m9f|3",
    "06m9g": "BRF 2 @ FUL 0 F|06m9g|3",
    "06m9i": "NEW 3 @ IPS 0 F|06m9i|3",
    "06m9j": "LEE 0 @ LIV 0 F|06m9j|3",
@@ -4748,7 +4747,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1797194942.261156,
+  "lastDigest": 1797195257.2786503,
   "me": "5xsj4mxjms0a28ls",
   "names": {
    "02lsa": {
