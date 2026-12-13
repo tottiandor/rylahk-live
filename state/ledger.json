@@ -14,10 +14,10 @@
      "liveTime": {
       "addedTime": 0,
       "basePeriod": 45,
-      "long": "44:34",
+      "long": "47:39",
       "longKey": "",
       "maxTime": 45,
-      "short": "45‎’‎",
+      "short": "48‎’‎",
       "shortKey": ""
      },
      "ongoing": true,
@@ -42,10 +42,10 @@
      "liveTime": {
       "addedTime": 0,
       "basePeriod": 45,
-      "long": "44:35",
+      "long": "47:40",
       "longKey": "",
       "maxTime": 45,
-      "short": "45‎’‎",
+      "short": "48‎’‎",
       "shortKey": ""
      },
      "ongoing": true,
@@ -59,7 +59,7 @@
   "5795564": {
    "day": "20261213",
    "v": {
-    "as": 0,
+    "as": 1,
     "hs": 1,
     "status": {
      "cancelled": false,
@@ -70,15 +70,15 @@
      "liveTime": {
       "addedTime": 0,
       "basePeriod": 45,
-      "long": "44:09",
+      "long": "47:14",
       "longKey": "",
       "maxTime": 45,
-      "short": "45‎’‎",
+      "short": "48‎’‎",
       "shortKey": ""
      },
      "ongoing": true,
      "periodLength": 45,
-     "scoreStr": "1 - 0",
+     "scoreStr": "1 - 1",
      "started": true,
      "utcTime": "2026-12-13T14:00:00.000Z"
     }
