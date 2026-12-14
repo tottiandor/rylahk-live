@@ -1,43 +1,17 @@
 {
  "clock": {
-  "5795555": {
-   "day": "20261213",
+  "5795560": {
+   "day": "20261214",
    "v": {
-    "as": 1,
-    "hs": 4,
-    "status": {
-     "awarded": false,
-     "cancelled": false,
-     "finished": true,
-     "halfs": {
-      "firstHalfStarted": "13.12.2026 15:00:12",
-      "secondHalfStarted": "13.12.2026 16:02:46"
-     },
-     "periodLength": 45,
-     "reason": {
-      "long": "Full-Time",
-      "longKey": "finished",
-      "short": "FT",
-      "shortKey": "fulltime_short"
-     },
-     "scoreStr": "4 - 1",
-     "started": true,
-     "utcTime": "2026-12-13T14:00:00.000Z"
-    }
-   }
-  },
-  "5795556": {
-   "day": "20261213",
-   "v": {
-    "as": 1,
+    "as": 0,
     "hs": 2,
     "status": {
      "awarded": false,
      "cancelled": false,
      "finished": true,
      "halfs": {
-      "firstHalfStarted": "13.12.2026 15:00:11",
-      "secondHalfStarted": "13.12.2026 16:04:26"
+      "firstHalfStarted": "14.12.2026 21:00:49",
+      "secondHalfStarted": "14.12.2026 22:05:34"
      },
      "periodLength": 45,
      "reason": {
@@ -46,63 +20,9 @@
       "short": "FT",
       "shortKey": "fulltime_short"
      },
-     "scoreStr": "2 - 1",
+     "scoreStr": "2 - 0",
      "started": true,
-     "utcTime": "2026-12-13T14:00:00.000Z"
-    }
-   }
-  },
-  "5795557": {
-   "day": "20261213",
-   "v": {
-    "as": 2,
-    "hs": 0,
-    "status": {
-     "cancelled": false,
-     "finished": false,
-     "halfs": {
-      "firstHalfStarted": "13.12.2026 17:30:45"
-     },
-     "liveTime": {
-      "addedTime": 0,
-      "basePeriod": 45,
-      "long": "Half-Time",
-      "longKey": "pause_match",
-      "maxTime": 45,
-      "short": "HT",
-      "shortKey": "halftime_short"
-     },
-     "ongoing": true,
-     "periodLength": 45,
-     "scoreStr": "0 - 2",
-     "started": true,
-     "utcTime": "2026-12-13T16:30:00.000Z"
-    }
-   }
-  },
-  "5795564": {
-   "day": "20261213",
-   "v": {
-    "as": 2,
-    "hs": 2,
-    "status": {
-     "awarded": false,
-     "cancelled": false,
-     "finished": true,
-     "halfs": {
-      "firstHalfStarted": "13.12.2026 15:00:37",
-      "secondHalfStarted": "13.12.2026 16:04:55"
-     },
-     "periodLength": 45,
-     "reason": {
-      "long": "Full-Time",
-      "longKey": "finished",
-      "short": "FT",
-      "shortKey": "fulltime_short"
-     },
-     "scoreStr": "2 - 2",
-     "started": true,
-     "utcTime": "2026-12-13T14:00:00.000Z"
+     "utcTime": "2026-12-14T20:00:00.000Z"
     }
    }
   }
