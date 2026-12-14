@@ -250,6 +250,23 @@ def due(minutes):
     return w is not None and w - t <= timedelta(minutes=minutes)
 
 
+def unfinished(lg, period):
+    """The round this league was on, if a game in it is still to finish: Fantrax may
+    already show the next round as current (on 14 Dec it did while TOT v HUL was at
+    half-time), and a run starting then would skip the rest of that game. None = current."""
+    if period is None:
+        return None
+    try:
+        snap, done = live_scores(lg, period)
+    except Exception as e:
+        log(lg['name'], 'could not check round', period, e)
+        return None
+    # only a game under way counts: a postponed one would hold the feed on that round for good
+    live = any('~' not in g and not game_final(g) for t in snap.values()
+               for g in (t.get('games') or {}).values())
+    return period if live and not done else None
+
+
 def watch():
     fx = fixtures()
     t = now()
@@ -272,7 +289,8 @@ def watch():
     ms = []
     for lg in leagues():
         m = Matchup(lg, state.setdefault(lg['key'], {}), dry=False)
-        m.prepare()
+        was = m.st.get('period')
+        m.prepare(unfinished(lg, was))
         ms.append(m)
         log(lg['name'], 'round', m.st['period'], m.who(m.st['me']), 'vs', m.who(m.st['opp']))
     book = ledger.Ledger()      # the points ledger: records, never sends
@@ -293,15 +311,15 @@ def watch():
                 book.record(m, snap, clock)
             except Exception as e:
                 log(m.lg['name'], 'ledger failed:', e)
-        try:
-            book.clock(time.time())
-        except Exception as e:
-            log('ledger FotMob clock failed:', e)
         if time.time() - last_fotmob > 120:        # line-ups and injury substitutions
             try:
                 fotmob.run()
             except Exception as e:
                 log('FotMob check failed:', e)
+            try:
+                book.clock(time.time())
+            except Exception as e:
+                log('ledger FotMob clock failed:', e)
             last_fotmob = time.time()
         save_state('live.json', state)
         if time.time() - last_commit > 600:
