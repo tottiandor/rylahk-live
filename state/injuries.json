@@ -90,11 +90,15 @@
     "status": []
    },
    "04qr9": {
-    "news": [],
+    "news": [
+     "Dec 13, 2:01 PM: Gibbs-White generated five shots (one..."
+    ],
     "status": []
    },
    "04ug0": {
-    "news": [],
+    "news": [
+     "Dec 13, 11:33 AM: Longstaff registered one shot (zero on..."
+    ],
     "status": []
    },
    "05g2o": {
@@ -122,11 +126,15 @@
     "status": []
    },
    "06r5b": {
-    "news": [],
+    "news": [
+     "Dec 13, 11:50 PM: Gomez assisted twice to go with two..."
+    ],
     "status": []
    },
    "06v21": {
-    "news": [],
+    "news": [
+     "Dec 13, 12:01 PM: Wirtz had four shots (two on goal),..."
+    ],
     "status": []
    },
    "06y26": {
@@ -134,7 +142,9 @@
     "status": []
    },
    "0703c": {
-    "news": [],
+    "news": [
+     "Dec 13, 2:50 PM: Mukiele assisted once to go with one..."
+    ],
     "status": []
    },
    "070hj": {
@@ -142,7 +152,9 @@
     "status": []
    },
    "078j4": {
-    "news": [],
+    "news": [
+     "Dec 13, 2:12 PM: Diomande recorded one shot (zero on..."
+    ],
     "status": []
    },
    "078wl": {
@@ -217,13 +229,12 @@
     "what": "Dec 6, 9:19 AM: Sessegnon was forced off in the 13th..."
    },
    "04qr9": {
-    "fx": "2026-12-07 23:42",
-    "what": "Dec 7, 11:42 AM: Gibbs-White registered three shots (one..."
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 2:01 PM: Gibbs-White generated five shots (one..."
    },
    "04ug0": {
-    "fx": "2026-12-06 10:57",
-    "rw": "2026-12-06 10:57",
-    "what": "Creates opportunities before substitution"
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 11:33 AM: Longstaff registered one shot (zero on..."
    },
    "051k7": {
     "fx": "2026-10-13 18:05",
@@ -273,12 +284,13 @@
     "what": "Dec 1, 5:24 PM: Fatawu registered four shots (zero on..."
    },
    "06r5b": {
-    "fx": "2026-12-07 23:42",
-    "what": "Dec 7, 10:22 AM: Gomez had two shots (zero on goal), two..."
+    "fx": "2026-12-14 05:14",
+    "rw": "2026-12-14 05:14",
+    "what": "Shines with two assists in win"
    },
    "06v21": {
-    "fx": "2026-12-10 08:23",
-    "what": "Dec 9, 5:14 PM: Wirtz scored one goal to go with five..."
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 12:01 PM: Wirtz had four shots (two on goal),..."
    },
    "06y26": {
     "fx": "2026-11-29 18:17",
@@ -290,8 +302,8 @@
     "what": "Nov 7, 10:36 AM: Gudmundsson was replaced at halftime of..."
    },
    "0703c": {
-    "fx": "2026-12-07 09:56",
-    "what": "Dec 7, 1:44 AM: Mukiele had two shots (two on goal) and..."
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 2:50 PM: Mukiele assisted once to go with one..."
    },
    "070ci": {
     "fx": "2026-12-04 07:16",
@@ -304,6 +316,10 @@
    "076qg": {
     "fx": "2026-11-26 03:07",
     "what": "Nov 25, 3:48 PM: Munoz was forced off with a knee knock..."
+   },
+   "078j4": {
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 2:12 PM: Diomande recorded one shot (zero on..."
    },
    "078qg": {
     "fx": "2026-11-22 16:25",
@@ -344,31 +360,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "552306",
-    "552307",
-    "552308",
-    "552309",
-    "552310",
-    "552311",
-    "552312",
-    "552313",
-    "552314",
-    "552315",
-    "552316",
-    "552317",
-    "552318",
-    "552319",
-    "552320",
-    "552321",
-    "552322",
-    "552323",
-    "552324",
-    "552325",
-    "552326",
-    "552327",
-    "552328",
-    "552329",
-    "552330",
     "552454",
     "552455",
     "552456",
@@ -543,7 +534,32 @@
     "553180",
     "553181",
     "553182",
-    "553183"
+    "553183",
+    "553408",
+    "553409",
+    "553410",
+    "553411",
+    "553412",
+    "553413",
+    "553414",
+    "553415",
+    "553416",
+    "553417",
+    "553418",
+    "553419",
+    "553420",
+    "553421",
+    "553422",
+    "553423",
+    "553424",
+    "553425",
+    "553426",
+    "553427",
+    "553428",
+    "553429",
+    "553430",
+    "553431",
+    "553432"
    ]
   },
   "rwSent": {
@@ -560,7 +576,7 @@
    "05u1m": 1792241759.671321,
    "0639x": 1796584215.348399,
    "06clt": 1796584215.34841,
-   "06r5b": 1794960093.927297,
+   "06r5b": 1797225295.067631,
    "06v21": 1794875181.138413,
    "06y26": 1795976223.785586,
    "06yb7": 1794060668.925411,
@@ -606,6 +622,11 @@
     "news": "",
     "status": "a"
    },
+   "05ylx": {
+    "chance": 100,
+    "news": "",
+    "status": "a"
+   },
    "068n8": {
     "chance": 100,
     "news": "",
@@ -616,12 +637,7 @@
     "news": "",
     "status": "a"
    },
-   "06p4k": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
-   },
-   "06v0c": {
+   "06pe1": {
     "chance": null,
     "news": "",
     "status": "a"
@@ -663,7 +679,9 @@
     "status": []
    },
    "03rxs": {
-    "news": [],
+    "news": [
+     "Dec 13, 11:24 AM: Wilson registered three shots (zero on..."
+    ],
     "status": []
    },
    "04fk1": {
@@ -671,18 +689,30 @@
     "status": []
    },
    "04gpx": {
-    "news": [],
+    "news": [
+     "Dec 13, 1:25 PM: O'Shea generated an own goal, one shot..."
+    ],
     "status": []
    },
    "05a6e": {
-    "news": [],
+    "news": [
+     "Dec 13, 2:17 PM: Williams generated five crosses (two..."
+    ],
     "status": []
    },
    "05oz3": {
-    "news": [],
+    "news": [
+     "Dec 13, 12:00 PM: Trafford made six saves and secured a..."
+    ],
     "status": []
    },
    "05y9n": {
+    "news": [
+     "Dec 13, 1:22 PM: Hall had two shots (zero on goal),..."
+    ],
+    "status": []
+   },
+   "05ylx": {
     "news": [],
     "status": []
    },
@@ -691,14 +721,12 @@
     "status": []
    },
    "06cmm": {
-    "news": [],
+    "news": [
+     "Dec 13, 12:06 PM: Szoboszlai registered one shot (one on..."
+    ],
     "status": []
    },
-   "06p4k": {
-    "news": [],
-    "status": []
-   },
-   "06v0c": {
+   "06pe1": {
     "news": [],
     "status": []
    },
@@ -707,9 +735,7 @@
     "status": []
    },
    "06zbx": {
-    "news": [
-     "Dec 12, 7:44 PM: Stach was an unused substitute in..."
-    ],
+    "news": [],
     "status": [
      "Hip - Late fitness test (Game-time decision) - Expected return Dec 19"
     ]
@@ -719,7 +745,9 @@
     "status": []
    },
    "078wo": {
-    "news": [],
+    "news": [
+     "Dec 13, 11:59 AM: Elvedi had three clearances in..."
+    ],
     "status": []
    },
    "0793x": {
@@ -753,6 +781,7 @@
    "05oz3": 385,
    "05tr1": 91,
    "05y9n": 449,
+   "05ylx": 521,
    "06195": 245,
    "061vp": 337,
    "061ya": 209,
@@ -812,13 +841,17 @@
     "fx": "2026-11-28 20:49",
     "what": "Nov 28, 11:22 AM: Wilson (foot) picked up a knock early..."
    },
+   "03rxs": {
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 11:24 AM: Wilson registered three shots (zero on..."
+   },
    "04fk1": {
     "fx": "2026-12-07 23:42",
     "what": "Dec 7, 10:16 AM: Gross generated two shots (zero on..."
    },
    "04gpx": {
-    "fx": "2026-12-06 10:57",
-    "what": "Dec 6, 3:37 AM: O'Shea had one shot (zero on goal), one..."
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 1:25 PM: O'Shea generated an own goal, one shot..."
    },
    "04hk9": {
     "fx": "2026-10-24 18:23",
@@ -838,21 +871,20 @@
     "what": "Nov 7, 10:16 AM: Longstaff generated one shot (one on..."
    },
    "05a6e": {
-    "fx": "2026-11-29 01:44",
-    "what": "Nov 28, 4:02 PM: Williams registered one cross (zero..."
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 2:17 PM: Williams generated five crosses (two..."
    },
    "05oz3": {
-    "fx": "2026-12-06 10:57",
-    "rw": "2026-12-06 10:57",
-    "what": "Concedes once without making save"
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 12:00 PM: Trafford made six saves and secured a..."
    },
    "05tr1": {
     "fx": "2026-11-22 16:24",
     "what": "Nov 22, 3:34 AM: Pinnock recorded one shot (zero on..."
    },
    "05y9n": {
-    "fx": "2026-12-07 09:56",
-    "what": "Dec 7, 1:49 AM: Hall recorded two shots (one on goal),..."
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 1:22 PM: Hall had two shots (zero on goal),..."
    },
    "06195": {
     "fx": "2026-11-07 18:51",
@@ -871,8 +903,8 @@
     "what": "Oct 26, 12:33 PM: Ayari registered three shots (zero on..."
    },
    "06cmm": {
-    "fx": "2026-12-05 21:34",
-    "what": "Dec 5, 10:36 AM: Szoboszlai recorded four shots (one on..."
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 12:06 PM: Szoboszlai registered one shot (one on..."
    },
    "06do4": {
     "fx": "2026-10-14 23:46",
@@ -941,9 +973,8 @@
     "what": "Nov 29, 5:14 PM: Gonzalo Garcia generated one cross..."
    },
    "078wo": {
-    "fx": "2026-12-06 10:57",
-    "rw": "2026-12-06 10:57",
-    "what": "Sets up early opener in victory"
+    "fx": "2026-12-14 05:14",
+    "what": "Dec 13, 11:59 AM: Elvedi had three clearances in..."
    },
    "0794e": {
     "fx": "2026-12-06 19:10",
@@ -982,31 +1013,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "552306",
-    "552307",
-    "552308",
-    "552309",
-    "552310",
-    "552311",
-    "552312",
-    "552313",
-    "552314",
-    "552315",
-    "552316",
-    "552317",
-    "552318",
-    "552319",
-    "552320",
-    "552321",
-    "552322",
-    "552323",
-    "552324",
-    "552325",
-    "552326",
-    "552327",
-    "552328",
-    "552329",
-    "552330",
     "552454",
     "552455",
     "552456",
@@ -1181,7 +1187,32 @@
     "553180",
     "553181",
     "553182",
-    "553183"
+    "553183",
+    "553408",
+    "553409",
+    "553410",
+    "553411",
+    "553412",
+    "553413",
+    "553414",
+    "553415",
+    "553416",
+    "553417",
+    "553418",
+    "553419",
+    "553420",
+    "553421",
+    "553422",
+    "553423",
+    "553424",
+    "553425",
+    "553426",
+    "553427",
+    "553428",
+    "553429",
+    "553430",
+    "553431",
+    "553432"
    ]
   },
   "rwSent": {
@@ -1294,49 +1325,67 @@
   },
   "fx": {
    "02lsa": {
-    "news": [],
-    "status": []
-   },
-   "032f9": {
-    "news": [],
-    "status": []
-   },
-   "03rxs": {
-    "news": [],
-    "status": []
-   },
-   "04gpx": {
-    "news": [],
-    "status": []
-   },
-   "04qr9": {
-    "news": [],
-    "status": []
-   },
-   "05uht": {
     "news": [
-     "Dec 12, 5:55 PM: Rogers scored one goal to go with two..."
+     "Dec 13, 1:19 PM: Burn had one shot (zero on goal) in..."
     ],
     "status": []
    },
-   "068y0": {
+   "032f9": {
+    "news": [
+     "Dec 13, 7:04 PM: Pickford registered four saves and..."
+    ],
+    "status": []
+   },
+   "03rxs": {
+    "news": [
+     "Dec 13, 11:24 AM: Wilson registered three shots (zero on..."
+    ],
+    "status": []
+   },
+   "04gpx": {
+    "news": [
+     "Dec 13, 1:25 PM: O'Shea generated an own goal, one shot..."
+    ],
+    "status": []
+   },
+   "04qr9": {
+    "news": [
+     "Dec 13, 2:01 PM: Gibbs-White generated five shots (one..."
+    ],
+    "status": []
+   },
+   "05uht": {
     "news": [],
+    "status": []
+   },
+   "068y0": {
+    "news": [
+     "Dec 13, 7:13 PM: Semenyo generated one shot (zero on..."
+    ],
     "status": []
    },
    "06jgi": {
-    "news": [],
+    "news": [
+     "Dec 13, 2:33 PM: Munoz registered two tackles (one won)..."
+    ],
     "status": []
    },
    "06r5b": {
-    "news": [],
+    "news": [
+     "Dec 13, 11:50 PM: Gomez assisted twice to go with two..."
+    ],
     "status": []
    },
    "06v07": {
-    "news": [],
+    "news": [
+     "Dec 13, 7:21 PM: Cherki recorded no stats in Saturday's..."
+    ],
     "status": []
    },
    "06ybp": {
-    "news": [],
+    "news": [
+     "Dec 13, 6:54 PM: Barry recorded no stats in Sunday's 2-1..."
+    ],
     "status": []
    },
    "070hj": {
@@ -1348,13 +1397,13 @@
     "status": []
    },
    "078j4": {
-    "news": [],
+    "news": [
+     "Dec 13, 2:12 PM: Diomande recorded one shot (zero on..."
+    ],
     "status": []
    },
    "0793q": {
-    "news": [
-     "Dec 12, 12:31 PM: Barcola has served his one-match..."
-    ],
+    "news": [],
     "status": []
    },
    "0794e": {
@@ -1409,12 +1458,16 @@
   },
   "lag": {
    "02lsa": {
-    "fx": "2026-12-07 09:56",
-    "what": "Dec 7, 1:49 AM: Burn had one shot (zero on goal) and..."
+    "fx": "2026-12-14 05:15",
+    "what": "Dec 13, 1:19 PM: Burn had one shot (zero on goal) in..."
    },
    "032f9": {
-    "fx": "2026-12-07 23:42",
-    "what": "Dec 7, 10:25 AM: Pickford made four saves and allowed..."
+    "fx": "2026-12-14 05:15",
+    "what": "Dec 13, 7:04 PM: Pickford registered four saves and..."
+   },
+   "03rxs": {
+    "fx": "2026-12-14 05:15",
+    "what": "Dec 13, 11:24 AM: Wilson registered three shots (zero on..."
    },
    "0477b": {
     "fx": "2026-12-05 21:34",
@@ -1430,16 +1483,16 @@
     "what": "Rotating in right-back spot"
    },
    "04gpx": {
-    "fx": "2026-12-06 10:57",
-    "what": "Dec 6, 3:37 AM: O'Shea had one shot (zero on goal), one..."
+    "fx": "2026-12-14 05:15",
+    "what": "Dec 13, 1:25 PM: O'Shea generated an own goal, one shot..."
    },
    "04qfm": {
     "fx": "2026-12-06 19:10",
     "what": "Dec 6, 9:19 AM: Sessegnon was forced off in the 13th..."
    },
    "04qr9": {
-    "fx": "2026-12-07 23:42",
-    "what": "Dec 7, 11:42 AM: Gibbs-White registered three shots (one..."
+    "fx": "2026-12-14 05:15",
+    "what": "Dec 13, 2:01 PM: Gibbs-White generated five shots (one..."
    },
    "04tig": {
     "fx": "2026-11-03 11:24",
@@ -1477,16 +1530,16 @@
     "what": "Nov 7, 11:48 AM: Dibling registered one shot (zero on..."
    },
    "068y0": {
-    "fx": "2026-12-10 08:23",
-    "what": "Dec 9, 3:45 PM: Semenyo had three crosses (one..."
+    "fx": "2026-12-14 05:15",
+    "what": "Dec 13, 7:13 PM: Semenyo generated one shot (zero on..."
    },
    "068yc": {
     "fx": "2026-10-26 19:31",
     "what": "Oct 26, 12:33 PM: Ayari registered three shots (zero on..."
    },
    "06jgi": {
-    "fx": "2026-11-28 12:56",
-    "what": "Nov 28, 1:33 AM: Munoz assisted once to go with one..."
+    "fx": "2026-12-14 05:15",
+    "what": "Dec 13, 2:33 PM: Munoz registered two tackles (one won)..."
    },
    "06mn0": {
     "fx": "2026-12-06 02:44",
@@ -1498,12 +1551,13 @@
     "what": "Nov 1, 11:53 AM: Mfuni had one shot (zero on goal) in..."
    },
    "06r5b": {
-    "fx": "2026-12-07 23:42",
-    "what": "Dec 7, 10:22 AM: Gomez had two shots (zero on goal), two..."
+    "fx": "2026-12-14 05:15",
+    "rw": "2026-12-14 05:15",
+    "what": "Shines with two assists in win"
    },
    "06v07": {
-    "fx": "2026-12-10 08:23",
-    "what": "Dec 9, 3:27 PM: Cherki registered two shots (one on..."
+    "fx": "2026-12-14 05:15",
+    "what": "Dec 13, 7:21 PM: Cherki recorded no stats in Saturday's..."
    },
    "06v0g": {
     "fx": "2026-11-01 09:37",
@@ -1519,8 +1573,8 @@
     "what": "Nov 7, 10:36 AM: Gudmundsson was replaced at halftime of..."
    },
    "06ybp": {
-    "fx": "2026-12-07 09:56",
-    "what": "Dec 6, 10:13 PM: Barry scored one goal to go with four..."
+    "fx": "2026-12-14 05:15",
+    "what": "Dec 13, 6:54 PM: Barry recorded no stats in Sunday's 2-1..."
    },
    "0700p": {
     "fx": "2026-11-07 18:51",
@@ -1530,6 +1584,10 @@
    "076db": {
     "fx": "2026-12-07 23:42",
     "what": "Dec 7, 8:40 AM: Thomas-Asante generated two shots (two..."
+   },
+   "078j4": {
+    "fx": "2026-12-14 05:15",
+    "what": "Dec 13, 2:12 PM: Diomande recorded one shot (zero on..."
    },
    "078ud": {
     "fx": "2026-10-12 22:55",
@@ -1572,31 +1630,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "552306",
-    "552307",
-    "552308",
-    "552309",
-    "552310",
-    "552311",
-    "552312",
-    "552313",
-    "552314",
-    "552315",
-    "552316",
-    "552317",
-    "552318",
-    "552319",
-    "552320",
-    "552321",
-    "552322",
-    "552323",
-    "552324",
-    "552325",
-    "552326",
-    "552327",
-    "552328",
-    "552329",
-    "552330",
     "552454",
     "552455",
     "552456",
@@ -1771,7 +1804,32 @@
     "553180",
     "553181",
     "553182",
-    "553183"
+    "553183",
+    "553408",
+    "553409",
+    "553410",
+    "553411",
+    "553412",
+    "553413",
+    "553414",
+    "553415",
+    "553416",
+    "553417",
+    "553418",
+    "553419",
+    "553420",
+    "553421",
+    "553422",
+    "553423",
+    "553424",
+    "553425",
+    "553426",
+    "553427",
+    "553428",
+    "553429",
+    "553430",
+    "553431",
+    "553432"
    ]
   },
   "rwSent": {
@@ -1790,7 +1848,7 @@
    "068yc": 1792351346.661933,
    "06jgi": 1792084949.488748,
    "06mn0": 1796525062.639132,
-   "06r5b": 1794960094.807683,
+   "06r5b": 1797225301.286311,
    "06v07": 1796763222.998685,
    "06v0g": 1793525848.615731,
    "06xzd": 1792351346.661948,
