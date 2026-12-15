@@ -8,8 +8,10 @@ Rules:
 - Read-only against Fantrax. Never set a line-up, make a claim, change a roster or a league setting.
 - No Fantrax login: it works because the league is publicly viewable. If Fantrax starts
   answering with a pageError, that is the first thing to check (ask Totti, don't change it).
-- The Telegram token lives only in GitHub secrets. Never write it to a file or print it.
-  Totti sets it with `python setup_telegram.py` in his own terminal.
+- The Telegram token lives only in GitHub secrets and, when the bot runs on the server, in
+  `/etc/rylahk-live.env` there (mode 600, typed in by Totti during `deploy/setup.sh`). Never
+  write it to any other file, commit it or print it. Totti sets it with
+  `python setup_telegram.py` in his own terminal.
 - The repo is public: nothing private (e-mails, recipients) goes in it.
 - Join Fantrax and FPL players on ids (`state/injuries.json` idmap, `idmap_manual.json`), never
   on names at alert time.

@@ -31,6 +31,20 @@ Every Fantrax call is a read, with no login: the league must stay publicly viewa
 `/list` and `/remove` work in any chat. Only the owner's commands are obeyed. The league must
 be publicly viewable on Fantrax. Answers take up to ~10 minutes (GitHub runs `bot.py` every 5).
 
+## Running on a server (fixed IP)
+GitHub's runners change IP every run. To run from one fixed address (Fantrax API keys are
+tied to listed IPs), rent a small Ubuntu 24.04 server and, logged in as root, run once:
+
+    bash <(curl -fsSL https://raw.githubusercontent.com/tottiandor/rylahk-live/main/deploy/setup.sh)
+
+It asks you to add a deploy key on GitHub (write access to this repo only) and to type the
+Telegram token, which goes in `/etc/rylahk-live.env`, readable only by the server's `rylahk` user.
+Then it starts the live feed (always on), injuries (every 10 min) and bot commands (every
+minute), each in its own copy of the repo, committing state and ledger as before. Last, set
+the repository variable `ON_SERVER` to `1` (Settings > Secrets and variables > Actions >
+Variables) so the GitHub timers stop; delete it to go back to GitHub. Manual runs (the replay
+test) still work on GitHub. Logs on the server: `journalctl -u rylahk-live -f`.
+
 ## Test
 Actions tab → **live** → Run workflow → replay `2` (tick *send* to get it in Telegram, marked TEST).
 
