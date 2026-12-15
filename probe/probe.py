@@ -1,9 +1,10 @@
-"""One-off probe: which line-up sources answer from a GitHub Actions runner. Reads only."""
-import json, urllib.request, urllib.error
+"""One-off probe, round 2: RotoWire's line-up markup, ESPN before kickoff, ESPN cup slugs. Reads only."""
+import json, re, urllib.request, urllib.error
+from datetime import datetime, timezone
 UA = 'Mozilla/5.0 (rylahk-live; read-only)'
 
-def get(url, headers=None):
-    req = urllib.request.Request(url, headers=dict({'User-Agent': UA}, **(headers or {})))
+def get(url):
+    req = urllib.request.Request(url, headers={'User-Agent': UA})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             return r.status, r.read()
@@ -12,38 +13,31 @@ def get(url, headers=None):
     except Exception as e:
         return 'ERR', str(e).encode()
 
-def show(name, url, headers=None):
-    code, body = get(url, headers)
-    print('==', name, code, len(body))
-    return code, body
+B = 'https://site.api.espn.com/apis/site/v2/sports/soccer/'
+for slug in ['eng.1', 'eng.league_cup', 'eng.fa', 'uefa.champions', 'uefa.europa', 'uefa.europa.conf',
+             'fifa.friendly', 'fifa.worldq.uefa', 'uefa.nations', 'fifa.world', 'uefa.euroq']:
+    c, b = get(B + slug + '/scoreboard?dates=20261215-20261221')
+    evs = json.loads(b).get('events', []) if c == 200 else []
+    print('==', slug, c, [(e['id'], e['shortName'], e['date'], e['status']['type']['name']) for e in evs][:12])
+    for e in evs:
+        k = datetime.fromisoformat(e['date'].replace('Z', '+00:00'))
+        mins = (k - datetime.now(timezone.utc)).total_seconds() / 60
+        if mins < 48 * 60:
+            c2, s = get(B + slug + '/summary?event=' + e['id'])
+            if c2 != 200:
+                print('   summary', e['id'], c2); continue
+            s = json.loads(s)
+            rs = s.get('rosters') or []
+            print('   pre/in-match', e['shortName'], 'kickoff in %d min' % mins, 'status', e['status']['type']['name'],
+                  'rosters', [(r.get('team', {}).get('displayName'), len(r.get('roster') or []),
+                               sum(1 for a in r.get('roster') or [] if a.get('starter')), sorted(k for k in r.keys() if k != 'roster')) for r in rs])
 
-code, b = show('espn scoreboard', 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213')
-code2, b2 = show('espn scoreboard 14th', 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261214')
-evs = (json.loads(b).get('events', []) if code == 200 else []) + (json.loads(b2).get('events', []) if code2 == 200 else [])
-print('events', [(e['id'], e['name'], e.get('date')) for e in evs])
-for e in evs:
-    c, s = show('espn summary ' + e['id'], 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=' + e['id'])
-    if c != 200:
-        continue
-    s = json.loads(s)
-    print('  keys', sorted(s.keys()))
-    for r in s.get('rosters', []):
-        ath = r.get('roster', [])
-        print('  ', r.get('team', {}).get('abbreviation'), r.get('formation'), 'roster', len(ath), 'starters', sum(1 for a in ath if a.get('starter')))
-        if ath:
-            print('     player keys', sorted(ath[0].keys()))
-            print('     sample', [(a['athlete'].get('displayName'), a['athlete'].get('id'), a.get('starter'), a.get('subbedIn'), a.get('subbedOut')) for a in ath[:3]])
-    for k in s.get('keyEvents', []):
-        if 'sub' in (k.get('type', {}).get('text') or '').lower():
-            print('   sub', k.get('clock', {}).get('displayValue'), (k.get('text') or '')[:200])
-    for k in s.get('commentary') or []:
-        t = k.get('text') or ''
-        if 'injur' in t.lower() or 'substitution' in t.lower():
-            print('   commentary', k.get('time', {}).get('displayValue'), t[:200])
-show('espn site.web.api', 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard')
-c, b = show('rotowire lineups', 'https://www.rotowire.com/soccer/lineups.php')
-if c == 200:
-    t = b.decode('utf-8', 'ignore')
-    import re
-    print('  confirmed markers', len(re.findall(r'(?i)confirmed', t)), 'predicted/expected', len(re.findall(r'(?i)(predicted|expected) lineup', t)))
-    print('  lineup classes', sorted(set(re.findall(r'class="(lineup__[a-z_-]+)', t)))[:40])
+c, b = get('https://www.rotowire.com/soccer/lineups.php')
+t = b.decode('utf-8', 'ignore')
+print('== rotowire', c, len(t))
+i = t.find('class="lineup is-soccer')
+if i < 0:
+    i = t.find('lineup__box')
+print(t[i - 300:i + 9000])
+print('== status lines', sorted(set(re.findall(r'lineup__status[^>]*>\s*([^<]{0,60})', t))))
+print('== status classes', sorted(set(re.findall(r'class="(lineup__status[^"]*)"', t))))
