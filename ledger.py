@@ -13,10 +13,14 @@ It sends nothing anywhere; it only writes files under ledger/.
 
 Lines in r<round>.jsonl (t = poll time, UTC):
   {"t", "labels": {statId: name}}               first line of a file
-  {"t", "baseline": {teamId: {playerId: {statId: [count, points]}}}}
-        what was already there when logging started or restarted with no file
-  {"t", "team", "p", "s", "n": [old, new], "f": [old, new]}   one stat of one player changed
-  {"t", "g": gameId, "st": status}               Fantrax's game status changed (score, minute, F)
+  {"t", "base": {playerId: {statId: [count, points]}}}
+        what was already there when logging started with no file (older files: "baseline",
+        per fantasy team)
+  {"t", "p", "s", "n": [old, new], "f": [old, new]}   one stat of one player changed; a player
+        is logged once per league (older files also carry "team"). Minutes played ticks
+        every minute he is on the pitch, which shows when he came on or went off.
+  {"t", "g": gameId, "st": status}               Fantrax's game status changed: it carries the
+        live score and match minute, e.g. "EVE 0 @ BHA 1 36'|06m9d|2"
 
 Only Fantrax's live feed is used, which lists each fantasy team's 11 active players: bench
 and unowned players are not in it. Every call is a read. Nothing here may stop the
@@ -74,45 +78,58 @@ class Round:
         self.prev, self.games = {}, {}
         rows = read_rows(self.path)
         for r in rows:
-            if 'baseline' in r:
-                for tid, pl in r['baseline'].items():
+            if 'base' in r:
+                for pid, stats in r['base'].items():
+                    self.prev[pid] = {k: list(v) for k, v in stats.items()}
+            elif 'baseline' in r:           # first format: per fantasy team
+                for pl in r['baseline'].values():
                     for pid, stats in pl.items():
-                        self.prev.setdefault(tid, {})[pid] = {k: list(v) for k, v in stats.items()}
+                        self.prev[pid] = {k: list(v) for k, v in stats.items()}
             elif 'p' in r:
-                self.prev.setdefault(r['team'], {}).setdefault(r['p'], {})[r['s']] = [r['n'][1], r['f'][1]]
+                self.prev.setdefault(r['p'], {})[r['s']] = [r['n'][1], r['f'][1]]
             elif 'g' in r:
-                self.games[r['g']] = r['st']
+                self.games[game_key(r['g'], r['st'])] = r['st']
         self.fresh = not rows
         if self.fresh:
             append(self.path, [{'t': iso(now().timestamp()), 'labels': labels}])
 
     def record(self, snap, clock):
+        """A player is logged once per league, however many fantasy teams start him
+        (leagues split into divisions have him on one team per division)."""
         t = iso(clock)
         rows = []
+        players, games = {}, {}
+        for v in snap.values():
+            players.update(v['players'])
+            games.update(v.get('games') or {})
         if self.fresh:
             self.fresh = False
-            base = {tid: v['players'] for tid, v in snap.items()}
-            if any(abs(x[1]) > 1e-9 for pl in base.values() for st in pl.values() for x in st.values()):
+            if any(abs(x[1]) > 1e-9 for st in players.values() for x in st.values()):
                 # joined mid-round: what is there already has no time; keep it as a baseline
-                rows.append({'t': t, 'baseline': base})
-                self.prev = {tid: {pid: dict(st) for pid, st in pl.items()} for tid, pl in base.items()}
-        for tid, v in snap.items():
-            prev = self.prev.setdefault(tid, {})
-            for pid, stats in v['players'].items():
-                old = prev.setdefault(pid, {})
-                for scip, (av, fp) in stats.items():
-                    oav, ofp = old.get(scip, [0, 0])
-                    if abs(av - oav) > 1e-9 or abs(fp - ofp) > 1e-9:
-                        rows.append({'t': t, 'team': tid, 'p': pid, 's': scip,
-                                     'n': [oav, av], 'f': [ofp, fp]})
-                        old[scip] = [av, fp]
-            for pid, g in (v.get('games') or {}).items():
-                gid = g.split('|')[1] if '|' in g else g.split('|')[0].strip()
-                if self.games.get(gid) != g:
-                    self.games[gid] = g
-                    rows.append({'t': t, 'g': gid, 'st': g})
+                rows.append({'t': t, 'base': players})
+                self.prev = {pid: {k: list(x) for k, x in st.items()} for pid, st in players.items()}
+        for pid, stats in players.items():
+            old = self.prev.setdefault(pid, {})
+            for scip, (av, fp) in stats.items():
+                oav, ofp = old.get(scip, [0, 0])
+                if abs(av - oav) > 1e-9 or abs(fp - ofp) > 1e-9:
+                    rows.append({'t': t, 'p': pid, 's': scip, 'n': [oav, av], 'f': [ofp, fp]})
+                    old[scip] = [av, fp]
+        for g in games.values():
+            gid = g.split('|')[1] if '|' in g else g.split('|')[0].strip()
+            k = game_key(gid, g)
+            if self.games.get(k) != g:
+                self.games[k] = g
+                rows.append({'t': t, 'g': gid, 'st': g})
         append(self.path, rows)
         return len(rows)
+
+
+def game_key(gid, status):
+    """Before kick-off Fantrax shows a game differently for each side ('TOT~...' and
+    '@HUL~...'): keep one last status per side, or the two would be logged every poll."""
+    head = status.split('|')[0].strip()
+    return '%s|%s' % (gid, head.lstrip('@')[:3] if '~' in head else '')
 
 
 class Ledger:
@@ -128,7 +145,7 @@ class Ledger:
             r = self.rounds[key] = Round(m.lg, m.st['period'], m.st.get('labels') or {})
         return r.record(snap, clock)
 
-    # ----- FotMob: the match clock at every poll, the events once a match is over -----
+    # ----- FotMob: its clock and, once a match is over, its events (every 2 minutes) -----
     def clock(self, clock):
         t = datetime.fromtimestamp(clock, timezone.utc)
         days = sorted({(t - timedelta(hours=4)).strftime('%Y%m%d'), t.strftime('%Y%m%d')})
