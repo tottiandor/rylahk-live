@@ -1,0 +1,15 @@
+name: probe
+# One-off read-only check of line-up sources from a GitHub runner. No secrets. Removed after use.
+on:
+  push:
+    branches: [claude/project-thread-tshpc0]
+    paths: [probe/**, .github/workflows/probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 probe/probe.py
