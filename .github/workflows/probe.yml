@@ -3,7 +3,7 @@ name: probe
 on:
   push:
     branches: [claude/project-thread-tshpc0]
-    paths: [probe/**, .github/workflows/probe.yml]
+    paths: [probe/**, .github/workflows/probe.yml, "*.py"]
 permissions:
   contents: read
 jobs:
@@ -12,4 +12,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 probe/probe.py
+      - run: python3 probe/test_espn.py
+        env:
+          PYTHONUTF8: "1"

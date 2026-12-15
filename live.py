@@ -17,7 +17,7 @@ Every Fantrax call is a read.
 """
 import argparse, random, sys, time
 from datetime import datetime, timedelta, timezone
-import fotmob, ledger
+import espn, ledger
 from common import (CFG, fantrax, fpl, roster, live_scores, telegram, esc, log, now,
                     local_hm, load_state, save_state, commit_state, leagues)
 
@@ -296,7 +296,7 @@ def watch():
     book = ledger.Ledger()      # the points ledger: records, never sends
     t0 = START          # from the start of the run, waiting included: the job has a hard limit
     last_commit = time.time()
-    last_fotmob = 0
+    last_espn = 0
     last_fx = time.time()
     while True:
         for m in ms:
@@ -311,16 +311,17 @@ def watch():
                 book.record(m, snap, clock)
             except Exception as e:
                 log(m.lg['name'], 'ledger failed:', e)
-        if time.time() - last_fotmob > 120:        # line-ups and injury substitutions
+        if time.time() - last_espn > 120:          # line-ups and injury substitutions
+            read = {}
             try:
-                fotmob.run()
+                read = espn.run()
             except Exception as e:
-                log('FotMob check failed:', e)
+                log('ESPN check failed:', e)
             try:
-                book.clock(time.time())
+                book.matches(read)
             except Exception as e:
-                log('ledger FotMob clock failed:', e)
-            last_fotmob = time.time()
+                log('ledger ESPN save failed:', e)
+            last_espn = time.time()
         save_state('live.json', state)
         if time.time() - last_commit > 600:
             commit_state('live state')
