@@ -6,10 +6,11 @@ It sends nothing anywhere; it only writes files under ledger/.
   ledger/<league key>/<seasonId>/r<round>.jsonl        one line per change, written live
   ledger/<league key>/<seasonId>/r<round>-final.json   every team's stats, read once ~36h
                                                        after the round, after Fantrax's corrections
-  ledger/fotmob/clock-<YYYYMMDD>.jsonl                 FotMob's live minute and score per
-                                                       Premier League match, at every poll
-  ledger/fotmob/<YYYYMMDD>-<matchId>.json              FotMob's events and line-ups, once a
-                                                       match is over
+  ledger/espn/<YYYYMMDD>-<matchId>.json                ESPN's events (with wall-clock times),
+                                                       line-ups and commentary, once a Premier
+                                                       League match is over
+  ledger/fotmob/...                                    the same from FotMob, until it shut the
+                                                       bot out in December 2026 (kept, not written)
 
 Lines in r<round>.jsonl (t = poll time, UTC):
   {"t", "labels": {statId: name}}               first line of a file
@@ -31,10 +32,8 @@ Telegram feed: live.py calls it inside try/except.
 import glob, json, os, sys
 from datetime import datetime, timedelta, timezone
 from common import HERE, live_scores, log, now, load_state, save_state, leagues
-import fotmob
 
 ROOT = os.path.join(HERE, 'ledger')
-PL = 47                                  # FotMob's Premier League id
 FINAL_AFTER = timedelta(hours=36)        # Fantrax corrects stats for about a day
 
 
@@ -135,7 +134,7 @@ def game_key(gid, status):
 class Ledger:
     def __init__(self):
         self.rounds = {}
-        self.st = load_state('ledger.json', {'fotmobSaved': [], 'clock': {}})
+        self.st = load_state('ledger.json', {'espnSaved': []})
 
     def record(self, m, snap, clock):
         """After each Fantrax poll of a league (m: live.Matchup)."""
@@ -145,52 +144,40 @@ class Ledger:
             r = self.rounds[key] = Round(m.lg, m.st['period'], m.st.get('labels') or {})
         return r.record(snap, clock)
 
-    # ----- FotMob: its clock and, once a match is over, its events (every 2 minutes) -----
-    def clock(self, clock):
-        t = datetime.fromtimestamp(clock, timezone.utc)
-        days = sorted({(t - timedelta(hours=4)).strftime('%Y%m%d'), t.strftime('%Y%m%d')})
-        seen = self.st.setdefault('clock', {})
-        saved = set(self.st.get('fotmobSaved', []))
-        rows, finished = [], []
-        for day in days:
-            for lg in fotmob.get('data/matches?date=' + day).get('leagues', []):
-                if lg.get('primaryId') != PL:
-                    continue
-                for mt in lg.get('matches', []):
-                    st = mt.get('status') or {}
-                    if not st.get('started') and not st.get('ongoing'):
-                        continue
-                    h, a = mt.get('home') or {}, mt.get('away') or {}
-                    cur = {'status': st, 'hs': h.get('score'), 'as': a.get('score')}
-                    mid = str(mt.get('id'))
-                    if st.get('finished') and mid not in saved:
-                        finished.append((day, mid))
-                    if (seen.get(mid) or {}).get('v') != cur:
-                        seen[mid] = {'v': cur, 'day': day}
-                        rows.append(dict({'t': iso(clock), 'm': mid, 'h': h.get('name'),
-                                          'a': a.get('name')}, **cur))
-        append(os.path.join(ROOT, 'fotmob', 'clock-%s.jsonl' % t.strftime('%Y%m%d')), rows)
-        for day, mid in finished:
-            try:
-                self.save_match(day, mid)
-                saved.add(mid)
-            except Exception as e:
-                log('ledger: FotMob events for match', mid, 'not saved yet:', e)
-        self.st['fotmobSaved'] = sorted(saved)[-500:]
-        # only the days still being looked at are worth remembering
-        self.st['clock'] = {k: v for k, v in seen.items() if v.get('day') in days}
+    # ----- ESPN: a Premier League match's events and line-ups, once it is over -----
+    def matches(self, read):
+        """read: {ESPN match id: (match, summary)}, as espn.run() returns it - no extra calls.
+        Fantrax's game status already carries the score and minute, so no clock is kept."""
+        self.st.pop('clock', None)
+        saved = set(self.st.get('espnSaved', []))
+        for mid, (m, summary) in read.items():
+            if m.get('slug') != 'eng.1' or mid in saved:
+                continue
+            status = (((summary.get('header') or {}).get('competitions') or [{}])[0].get('status') or {})
+            if not (status.get('type') or {}).get('completed'):
+                continue
+            keep = {'matchId': mid, 'savedAt': iso(now().timestamp()), 'home': m.get('home'),
+                    'away': m.get('away'), 'kickoff': m.get('kickoff'), 'status': status,
+                    'keyEvents': summary.get('keyEvents') or [],
+                    'commentary': summary.get('commentary') or [],
+                    'rosters': [{'team': (r.get('team') or {}).get('displayName'), 'formation': r.get('formation'),
+                                 'players': [{'id': (a.get('athlete') or {}).get('id'),
+                                              'name': (a.get('athlete') or {}).get('displayName'),
+                                              'starter': a.get('starter'), 'subbedIn': a.get('subbedIn'),
+                                              'subbedOut': a.get('subbedOut'),
+                                              'pos': (a.get('position') or {}).get('abbreviation'),
+                                              'place': a.get('formationPlace')}
+                                             for a in r.get('roster') or []]}
+                                for r in summary.get('rosters') or []]}
+            day = m.get('kickoff', '')[:10].replace('-', '')
+            path = os.path.join(ROOT, 'espn', '%s-%s.json' % (day, mid))
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'w', encoding='utf-8') as f:
+                json.dump(keep, f, ensure_ascii=False, separators=(',', ':'))
+            saved.add(mid)
+            log('ledger: saved ESPN events for match', mid)
+        self.st['espnSaved'] = sorted(saved)[-500:]
         save_state('ledger.json', self.st)
-
-    def save_match(self, day, mid):
-        content = fotmob.get('data/matchDetails?matchId=%s' % mid).get('content') or {}
-        keep = {'matchId': mid, 'savedAt': iso(now().timestamp()),
-                'events': ((content.get('matchFacts') or {}).get('events') or {}).get('events') or [],
-                'lineup': content.get('lineup') or {}}
-        path = os.path.join(ROOT, 'fotmob', '%s-%s.json' % (day, mid))
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, 'w', encoding='utf-8') as f:
-            json.dump(keep, f, ensure_ascii=False, separators=(',', ':'))
-        log('ledger: saved FotMob events for match', mid)
 
 
 # ---------- end-of-round re-read, after Fantrax's corrections ----------
