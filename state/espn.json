@@ -2,10 +2,52 @@
  "ids": {},
  "sched": {
   "days": [
-   "20261218"
+   "20261218",
+   "20261219"
   ],
-  "matches": [],
-  "t": 1797633835.390811
+  "matches": [
+   {
+    "away": "Newcastle United",
+    "club": true,
+    "home": "Brentford",
+    "id": "401879203",
+    "kickoff": "2026-12-19T12:30Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Coventry City",
+    "club": true,
+    "home": "AFC Bournemouth",
+    "id": "401878740",
+    "kickoff": "2026-12-19T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Fulham",
+    "club": true,
+    "home": "Leeds United",
+    "id": "401879201",
+    "kickoff": "2026-12-19T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Hull City",
+    "club": true,
+    "home": "Manchester City",
+    "id": "401879199",
+    "kickoff": "2026-12-19T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Tottenham Hotspur",
+    "club": true,
+    "home": "Liverpool",
+    "id": "401879200",
+    "kickoff": "2026-12-19T17:30Z",
+    "slug": "eng.1"
+   }
+  ],
+  "t": 1797644653.095396
  },
  "sent": []
 }
