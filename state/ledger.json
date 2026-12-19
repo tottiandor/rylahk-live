@@ -1,31 +1,4 @@
 {
- "clock": {
-  "5795560": {
-   "day": "20261214",
-   "v": {
-    "as": 0,
-    "hs": 2,
-    "status": {
-     "awarded": false,
-     "cancelled": false,
-     "finished": true,
-     "halfs": {
-      "firstHalfStarted": "14.12.2026 21:00:49",
-      "secondHalfStarted": "14.12.2026 22:05:34"
-     },
-     "periodLength": 45,
-     "reason": {
-      "long": "Full-Time",
-      "longKey": "finished",
-      "short": "FT",
-      "shortKey": "fulltime_short"
-     },
-     "scoreStr": "2 - 0",
-     "started": true,
-     "utcTime": "2026-12-14T20:00:00.000Z"
-    }
-   }
-  }
- },
+ "espnSaved": [],
  "fotmobSaved": []
 }

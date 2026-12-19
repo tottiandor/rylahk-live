@@ -552,15 +552,15 @@
     "pos": "M",
     "short": "J. King"
    },
+   "06l4i": {
+    "club": "EVE",
+    "pos": "F",
+    "short": "T. George"
+   },
    "06nu7": {
     "club": "ARS",
     "pos": "D",
     "short": "R. Calafiori"
-   },
-   "06pe1": {
-    "club": "TOT",
-    "pos": "M",
-    "short": "Mateus Fernandes"
    },
    "06v0y": {
     "club": "BHA",
@@ -582,10 +582,10 @@
     "pos": "F",
     "short": "N. Okafor"
    },
-   "076db": {
-    "club": "COV",
-    "pos": "F",
-    "short": "B. Thomas-Asante"
+   "07877": {
+    "club": "BRF",
+    "pos": "M",
+    "short": "M. Sangaré"
    },
    "078wo": {
     "club": "LEE",
@@ -756,6 +756,11 @@
     "pos": "M",
     "short": "Bruno Guimaraes"
    },
+   "06195": {
+    "club": "EVE",
+    "pos": "M",
+    "short": "T. Dibling"
+   },
    "068y0": {
     "club": "MCI",
     "pos": "F",
@@ -786,6 +791,11 @@
     "pos": "M",
     "short": "R. Cherki"
    },
+   "06v0m": {
+    "club": "SUN",
+    "pos": "D",
+    "short": "L. O'Nien"
+   },
    "06xza": {
     "club": "BOU",
     "pos": "F",
@@ -800,11 +810,6 @@
     "club": "FUL",
     "pos": "F",
     "short": "Kevin"
-   },
-   "072zs": {
-    "club": "SUN",
-    "pos": "M",
-    "short": "N. Angulo"
    },
    "076d4": {
     "club": "COV",
@@ -830,11 +835,6 @@
     "club": "NOT",
     "pos": "D",
     "short": "O. Diomande"
-   },
-   "0792s": {
-    "club": "MCI",
-    "pos": "M",
-    "short": "A. Bouaddi"
    },
    "0793q": {
     "club": "LIV",
