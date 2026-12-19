@@ -22,7 +22,8 @@
  },
  "sched": {
   "days": [
-   "20261219"
+   "20261219",
+   "20261220"
   ],
   "matches": [
    {
@@ -64,9 +65,41 @@
     "id": "401879200",
     "kickoff": "2026-12-19T17:30Z",
     "slug": "eng.1"
+   },
+   {
+    "away": "Ipswich Town",
+    "club": true,
+    "home": "Brighton & Hove Albion",
+    "id": "401878739",
+    "kickoff": "2026-12-20T14:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Everton",
+    "club": true,
+    "home": "Nottingham Forest",
+    "id": "401879198",
+    "kickoff": "2026-12-20T14:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Crystal Palace",
+    "club": true,
+    "home": "Sunderland",
+    "id": "401878738",
+    "kickoff": "2026-12-20T14:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Manchester United",
+    "club": true,
+    "home": "Arsenal",
+    "id": "401879204",
+    "kickoff": "2026-12-20T16:30Z",
+    "slug": "eng.1"
    }
   ],
-  "t": 1797711417.264036
+  "t": 1797723026.618657
  },
  "sent": [
   "401878740|5cfv4rkwmrcniqha|lineup",
