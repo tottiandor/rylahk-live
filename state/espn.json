@@ -1,5 +1,8 @@
 {
- "ids": {},
+ "ids": {
+  "106139": "05y9n",
+  "198138": "02lsa"
+ },
  "sched": {
   "days": [
    "20261219"
@@ -46,7 +49,11 @@
     "slug": "eng.1"
    }
   ],
-  "t": 1797678009.221814
+  "t": 1797679895.928429
  },
- "sent": []
+ "sent": [
+  "401879203|5cfv4rkwmrcniqha|lineup",
+  "401879203|x52o8lphmrsux37h|lineup",
+  "401879203|yb5sb5camrzcbh8e|lineup"
+ ]
 }
