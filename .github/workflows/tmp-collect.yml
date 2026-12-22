@@ -1,5 +1,5 @@
 name: tmp-wiki
-# temporary: gathers real positions once on this branch, then gets removed
+# temporary: gathers real positions once on this branch, then gets removed (slower run)
 on:
   push:
     branches: [claude/project-thread-9eipis]
