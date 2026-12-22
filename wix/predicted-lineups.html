@@ -49,7 +49,7 @@ button.on{background:var(--gold)!important;border-color:var(--gold)!important;co
 .all>button:hover h3{color:var(--gold)}
 @media(max-width:760px){.team{grid-template-columns:1fr;gap:4px}.info{margin-top:16px}.clubs{grid-template-columns:repeat(5,1fr)}h1,.club h2{font-size:34px}
 .team .p{transform:translate(-50%,-22px)}.team .face{width:44px;height:44px}.team .p>span{font-size:11px;margin-top:1px}.team .fx{font-size:9px;line-height:14px;width:14px;height:14px}}
-@media(max-width:600px){.all{grid-template-columns:1fr}}
+@media(max-width:600px){.all{grid-template-columns:1fr}.pitch{aspect-ratio:3/4}.team .p,.all .p{transform:translate(-50%,-20px)}.team .face,.all .face{width:40px;height:40px}.team .p>span,.all .p>span{font-size:10.5px;margin-top:0}}
 </style>
 </head>
 <body>
@@ -142,7 +142,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const NICK={'gabriel magalhaes':'Gabriel','alisson becker':'Alisson','joao pedro':'João Pedro','abdul fatawu':'Fatawu'};
 const short=n=>{if(NICK[norm(n)])return NICK[norm(n)];const w=n.split(/\s+/);let i=w.length-1;while(i>1&&/^(van|de|der|den|da|dos|di|le|el|mac)$/i.test(w[i-1]))i--;return w.slice(i).join(' ')};
 let extra={},teams={},codes=[],club='',view='team';
-const MARKS='<svg viewBox="0 0 1032 990" fill="none" stroke="#2f774d" stroke-width="11" aria-hidden="true"><path d="M86 990V165H946V990M228 165V435H804V165M378 165V250H654V165M388 435a150 150 0 0 0 256 0M364 990a158 158 0 0 1 304 0"/></svg>';
+const MARKS='<svg viewBox="0 0 1032 990" preserveAspectRatio="none" fill="none" stroke="#2f774d" stroke-width="11" aria-hidden="true"><path d="M86 990V165H946V990M228 165V435H804V165M378 165V250H654V165M388 435a150 150 0 0 0 256 0M364 990a158 158 0 0 1 304 0"/></svg>';
 const shirt=(c,gk)=>{const b=gk?'#d0a732':CLUB[c][1],s=gk?'#d0a732':CLUB[c][2];
  return `<svg viewBox="0 0 40 36" stroke="#000" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path fill="${s}" d="M12 2 5 5 1 15 8 18 11 12ZM28 2 35 5 39 15 32 18 29 12Z"/><path fill="${b}" d="M12 2Q20 9 28 2L30 7V34H10V7Z"/></svg>`};
 const tag=p=>/^[GDMF]$/.test(p.pos)?`<i class="fx" title="Fantrax position">${p.pos}</i>`:'';
