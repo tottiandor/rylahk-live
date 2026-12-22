@@ -1,21 +1,5 @@
 {
- "added": [
-  [
-   "BOU",
-   "Ryan Christie",
-   "DM"
-  ],
-  [
-   "HUL",
-   "Ryan Giles",
-   "LWB"
-  ],
-  [
-   "HUL",
-   "Sorba Thomas",
-   "LW"
-  ]
- ],
+ "added": [],
  "last": {
   "ARS": {
    "ben white": [
@@ -5520,6 +5504,28 @@
     ],
     "side": 0
    },
+   "habeeb ogunneye": {
+    "from": "Wikipedia",
+    "name": "Habeeb Ogunneye",
+    "roles": [
+     [
+      "RB",
+      1
+     ]
+    ],
+    "side": 0
+   },
+   "ife ibrahim": {
+    "from": "online, exact spot not given",
+    "name": "Ife Ibrahim",
+    "roles": [
+     [
+      "CM",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "illan meslier": {
     "from": "keeper",
     "name": "Illan Meslier",
@@ -5537,6 +5543,36 @@
     "roles": [
      [
       "GK",
+      1
+     ]
+    ],
+    "side": 0
+   },
+   "james scanlon": {
+    "from": "Wikipedia",
+    "name": "James Scanlon",
+    "roles": [
+     [
+      "AM",
+      1
+     ],
+     [
+      "LW",
+      0.3
+     ],
+     [
+      "RW",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
+   "josh ogunnaike": {
+    "from": "player profile page",
+    "name": "Josh Ogunnaike",
+    "roles": [
+     [
+      "LB",
       1
      ]
     ],
@@ -5575,6 +5611,32 @@
     "roles": [
      [
       "GK",
+      1
+     ]
+    ],
+    "side": 0
+   },
+   "maalik hashi": {
+    "from": "player profile page",
+    "name": "Maalik Hashi",
+    "roles": [
+     [
+      "AM",
+      1
+     ],
+     [
+      "CM",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
+   "marcell washington": {
+    "from": "player profile page",
+    "name": "Marcell Washington",
+    "roles": [
+     [
+      "LB",
       1
      ]
     ],
@@ -5726,6 +5788,21 @@
     ],
     "side": -0.33
    },
+   "theo julienne": {
+    "from": "player profile page",
+    "name": "Theo Julienne",
+    "roles": [
+     [
+      "CM",
+      1
+     ],
+     [
+      "RB",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
    "tommy setford": {
     "from": "keeper",
     "name": "Tommy Setford",
@@ -5823,6 +5900,17 @@
      ]
     ],
     "side": 0.72
+   },
+   "bradley burrowes": {
+    "from": "online, exact spot not given",
+    "name": "Bradley Burrowes",
+    "roles": [
+     [
+      "CM",
+      1
+     ]
+    ],
+    "side": 0
    },
    "brian madjo": {
     "from": "1 starts this season, 2 last",
@@ -5996,6 +6084,21 @@
     ],
     "side": -0.65
    },
+   "luka lynch": {
+    "from": "Wikipedia",
+    "name": "Luka Lynch",
+    "roles": [
+     [
+      "RW",
+      1
+     ],
+     [
+      "LW",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
    "marco bizot": {
     "from": "keeper",
     "name": "Marco Bizot",
@@ -6025,6 +6128,21 @@
      [
       "RB",
       1.0
+     ]
+    ],
+    "side": 0
+   },
+   "modou cisse": {
+    "from": "Wikipedia",
+    "name": "Modou Cisse",
+    "roles": [
+     [
+      "CB",
+      1
+     ],
+     [
+      "DM",
+      0.3
      ]
     ],
     "side": 0
@@ -6202,6 +6320,17 @@
     ],
     "side": 0.0
    },
+   "charlie tasker": {
+    "from": "Wikipedia",
+    "name": "Charlie Tasker",
+    "roles": [
+     [
+      "RB",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "chema andres": {
     "from": "15 starts this season, 19 last",
     "name": "Chema Andres",
@@ -6311,6 +6440,17 @@
     ],
     "side": 0
    },
+   "freddie simmonds": {
+    "from": "online, exact spot not given",
+    "name": "Freddie Simmonds",
+    "roles": [
+     [
+      "CB",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "georginio rutter": {
     "from": "10 starts this season, 20 last",
     "name": "Georginio Rutter",
@@ -6397,6 +6537,36 @@
     ],
     "side": 0
    },
+   "jesse middleton": {
+    "from": "player profile page",
+    "name": "Jesse Middleton",
+    "roles": [
+     [
+      "DM",
+      1
+     ],
+     [
+      "CM",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
+   "josh robertson": {
+    "from": "player profile page",
+    "name": "Josh Robertson",
+    "roles": [
+     [
+      "DM",
+      1
+     ],
+     [
+      "CM",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
    "kaoru mitoma": {
     "from": "0 starts this season, 19 last",
     "name": "Kaoru Mitoma",
@@ -6452,6 +6622,17 @@
      ]
     ],
     "side": -0.15
+   },
+   "matias orozco": {
+    "from": "Wikipedia",
+    "name": "Matias Orozco",
+    "roles": [
+     [
+      "DM",
+      1
+     ]
+    ],
+    "side": 0
    },
    "mats wieffer": {
     "from": "3 starts this season, 23 last",
@@ -6517,6 +6698,25 @@
     ],
     "side": 0.14
    },
+   "nehemiah oriola": {
+    "from": "Wikipedia",
+    "name": "Nehemiah Oriola",
+    "roles": [
+     [
+      "LW",
+      1
+     ],
+     [
+      "RW",
+      0.3
+     ],
+     [
+      "AM",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
    "olivier boscagli": {
     "from": "21 starts this season, 9 last",
     "name": "Olivier Boscagli",
@@ -6573,6 +6773,25 @@
     ],
     "side": -0.41
    },
+   "shane nti": {
+    "from": "player profile page",
+    "name": "Shane Nti",
+    "roles": [
+     [
+      "DM",
+      1
+     ],
+     [
+      "CM",
+      0.3
+     ],
+     [
+      "AM",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
    "stefanos tzimas": {
     "from": "0 starts this season, 1 last",
     "name": "Stefanos Tzimas",
@@ -6590,6 +6809,17 @@
     "roles": [
      [
       "GK",
+      1
+     ]
+    ],
+    "side": 0
+   },
+   "tate ferdinand": {
+    "from": "player profile page",
+    "name": "Tate Ferdinand",
+    "roles": [
+     [
+      "CB",
       1
      ]
     ],
@@ -6644,6 +6874,17 @@
      ]
     ],
     "side": -0.23
+   },
+   "younes ibrahim": {
+    "from": "Wikipedia",
+    "name": "Younes Ibrahim",
+    "roles": [
+     [
+      "AM",
+      1
+     ]
+    ],
+    "side": 0
    },
    "zadok yohanna": {
     "from": "by hand",
@@ -6786,6 +7027,25 @@
      [
       "LW",
       0.18
+     ]
+    ],
+    "side": 0
+   },
+   "charlie stevens": {
+    "from": "player profile page",
+    "name": "Charlie Stevens",
+    "roles": [
+     [
+      "CM",
+      1
+     ],
+     [
+      "RW",
+      0.3
+     ],
+     [
+      "AM",
+      0.15
      ]
     ],
     "side": 0
@@ -6978,6 +7238,17 @@
     ],
     "side": 0
    },
+   "malcom dacosta": {
+    "from": "online, exact spot not given",
+    "name": "Malcom DaCosta",
+    "roles": [
+     [
+      "CM",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "marcus tavernier": {
     "from": "20 starts this season, 31 last",
     "name": "Marcus Tavernier",
@@ -7049,8 +7320,23 @@
     ],
     "side": 0.0
    },
+   "remy rees dottin": {
+    "from": "Wikipedia",
+    "name": "Remy Rees-Dottin",
+    "roles": [
+     [
+      "RW",
+      1
+     ],
+     [
+      "LW",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
    "ryan christie": {
-    "from": "new, 7 starts",
+    "from": "7 starts this season this season",
     "name": "Ryan Christie",
     "roles": [
      [
@@ -7155,6 +7441,17 @@
      ]
     ],
     "side": 0.17
+   },
+   "caelan avenell": {
+    "from": "player profile page",
+    "name": "Caelan Avenell",
+    "roles": [
+     [
+      "CB",
+      1
+     ]
+    ],
+    "side": 0
    },
    "callum wilson": {
     "from": "5 starts this season, 10 last",
@@ -7336,7 +7633,7 @@
     "side": 0
    },
    "kaye furo": {
-    "from": "by hand",
+    "from": "Wikipedia",
     "name": "Kaye Furo",
     "roles": [
      [
@@ -7502,6 +7799,17 @@
      ]
     ],
     "side": -0.11
+   },
+   "theo mawene": {
+    "from": "Wikipedia",
+    "name": "Theo Mawene",
+    "roles": [
+     [
+      "AM",
+      1
+     ]
+    ],
+    "side": 0
    },
    "vitaly janelt": {
     "from": "17 starts this season, 15 last",
@@ -7886,6 +8194,17 @@
      ]
     ],
     "side": -0.25
+   },
+   "olutayo subuloye": {
+    "from": "online, exact spot not given",
+    "name": "Olutayo Subuloye",
+    "roles": [
+     [
+      "CB",
+      1
+     ]
+    ],
+    "side": 0
    },
    "pedro neto": {
     "from": "15 starts this season, 43 last",
@@ -8396,11 +8715,11 @@
     "name": "Raphael Borges Rodrigues",
     "roles": [
      [
-      "RW",
+      "LW",
       1
      ],
      [
-      "LW",
+      "RW",
       0.3
      ]
     ],
@@ -8505,6 +8824,28 @@
     ],
     "side": 0.13
    },
+   "adler nascimento": {
+    "from": "Wikipedia",
+    "name": "Adler Nascimento",
+    "roles": [
+     [
+      "ST",
+      1
+     ]
+    ],
+    "side": 0
+   },
+   "amaari sealey": {
+    "from": "player profile page",
+    "name": "Amaari Sealey",
+    "roles": [
+     [
+      "AM",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "anan khalaili": {
     "from": "14 starts this season, 42 last",
     "name": "Anan Khalaili",
@@ -8587,6 +8928,21 @@
     ],
     "side": -0.79
    },
+   "charlie walker smith": {
+    "from": "player profile page",
+    "name": "Charlie Walker-Smith",
+    "roles": [
+     [
+      "CB",
+      1
+     ],
+     [
+      "RB",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
    "cheick doucoure": {
     "from": "1 starts this season, 0 last",
     "name": "Cheick Doucoure",
@@ -8608,6 +8964,17 @@
      ]
     ],
     "side": 0.56
+   },
+   "chuks okoli": {
+    "from": "online, exact spot not given",
+    "name": "Chuks Okoli",
+    "roles": [
+     [
+      "CM",
+      1
+     ]
+    ],
+    "side": 0
    },
    "daichi kamada": {
     "from": "20 starts this season, 26 last",
@@ -8661,6 +9028,21 @@
      ]
     ],
     "side": -0.14
+   },
+   "dean benamar": {
+    "from": "Wikipedia",
+    "name": "Dean Benamar",
+    "roles": [
+     [
+      "LB",
+      1
+     ],
+     [
+      "LWB",
+      0.3
+     ]
+    ],
+    "side": 0
    },
    "dean henderson": {
     "from": "keeper",
@@ -8729,6 +9111,21 @@
      ]
     ],
     "side": -0.33
+   },
+   "george king": {
+    "from": "player profile page",
+    "name": "George King",
+    "roles": [
+     [
+      "CB",
+      1
+     ],
+     [
+      "DM",
+      0.3
+     ]
+    ],
+    "side": 0
    },
    "harry lee": {
     "from": "keeper",
@@ -8966,6 +9363,25 @@
     ],
     "side": 0
    },
+   "sebastian williams": {
+    "from": "player profile page",
+    "name": "Sebastian Williams",
+    "roles": [
+     [
+      "DM",
+      1
+     ],
+     [
+      "CM",
+      0.3
+     ],
+     [
+      "AM",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
    "takehiro tomiyasu": {
     "from": "4 starts this season, 4 last",
     "name": "Takehiro Tomiyasu",
@@ -9087,6 +9503,17 @@
     ],
     "side": 0.0
    },
+   "braiden graham": {
+    "from": "online, exact spot not given",
+    "name": "Braiden Graham",
+    "roles": [
+     [
+      "ST",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "brennan johnson": {
     "from": "5 starts this season, 21 last",
     "name": "Brennan Johnson",
@@ -9166,6 +9593,17 @@
      ]
     ],
     "side": 0.58
+   },
+   "harvey foster": {
+    "from": "player profile page",
+    "name": "Harvey Foster",
+    "roles": [
+     [
+      "DM",
+      1
+     ]
+    ],
+    "side": 0
    },
    "hayden hackney": {
     "from": "8 starts this season, 38 last",
@@ -9270,6 +9708,17 @@
      ]
     ],
     "side": -0.07
+   },
+   "malik olayiwola": {
+    "from": "player profile page",
+    "name": "Malik Olayiwola",
+    "roles": [
+     [
+      "AM",
+      1
+     ]
+    ],
+    "side": 0
    },
    "mark travers": {
     "from": "keeper",
@@ -9444,6 +9893,21 @@
     ],
     "side": 0
    },
+   "bradley slade": {
+    "from": "player profile page",
+    "name": "Bradley Slade",
+    "roles": [
+     [
+      "LB",
+      1
+     ],
+     [
+      "CB",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
    "calvin bassey": {
     "from": "16 starts this season, 28 last",
     "name": "Calvin Bassey",
@@ -9469,6 +9933,33 @@
      ]
     ],
     "side": 0.0
+   },
+   "chibby nwoko": {
+    "espn": "chibuzo nwoko",
+    "from": "online, exact spot not given",
+    "name": "Chibby Nwoko",
+    "roles": [
+     [
+      "CM",
+      1
+     ]
+    ],
+    "side": 0
+   },
+   "dan casey": {
+    "from": "player profile page",
+    "name": "Dan Casey",
+    "roles": [
+     [
+      "LW",
+      1
+     ],
+     [
+      "AM",
+      0.3
+     ]
+    ],
+    "side": 0
    },
    "david affengruber": {
     "from": "13 starts this season, 33 last",
@@ -9868,6 +10359,21 @@
     ],
     "side": -0.14
    },
+   "david akintola": {
+    "from": "Wikipedia",
+    "name": "David Akintola",
+    "roles": [
+     [
+      "RW",
+      1
+     ],
+     [
+      "LW",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
    "dillon phillips": {
     "from": "keeper",
     "name": "Dillon Phillips",
@@ -10179,16 +10685,12 @@
     "side": 0.0
    },
    "oscar zambrano": {
-    "from": "by hand",
+    "from": "Wikipedia",
     "name": "Oscar Zambrano",
     "roles": [
      [
       "DM",
       1
-     ],
-     [
-      "CM",
-      0.3
      ]
     ],
     "side": 0
@@ -10235,7 +10737,7 @@
     "side": 0.17
    },
    "ryan giles": {
-    "from": "new, 10 starts",
+    "from": "10 starts this season this season",
     "name": "Ryan Giles",
     "roles": [
      [
@@ -10257,16 +10759,16 @@
     "side": 0.47
    },
    "sorba thomas": {
-    "from": "new, 8 starts",
+    "from": "14 starts this season, 45 last",
     "name": "Sorba Thomas",
     "roles": [
      [
       "LW",
-      0.75
+      0.86
      ],
      [
       "ST",
-      0.25
+      0.07
      ]
     ],
     "side": -1.0
@@ -10285,6 +10787,17 @@
      ]
     ],
     "side": 0.45
+   },
+   "tyrell sellars fleming": {
+    "from": "online, exact spot not given",
+    "name": "Tyrell Sellars-Fleming",
+    "roles": [
+     [
+      "ST",
+      1
+     ]
+    ],
+    "side": 0
    }
   },
   "IPS": {
@@ -10397,6 +10910,22 @@
      ]
     ],
     "side": -0.27
+   },
+   "charlie compton": {
+    "espn": "matthew charles compton",
+    "from": "player profile page",
+    "name": "Charlie Compton",
+    "roles": [
+     [
+      "DM",
+      1
+     ],
+     [
+      "AM",
+      0.3
+     ]
+    ],
+    "side": 0
    },
    "chiedozie ogbene": {
     "from": "6 starts this season, 9 last",
@@ -10615,6 +11144,17 @@
     ],
     "side": 0
    },
+   "jorja fox": {
+    "from": "Wikipedia",
+    "name": "Jorja Fox",
+    "roles": [
+     [
+      "RB",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "julio enciso": {
     "from": "16 starts this season, 26 last",
     "name": "Julio Enciso",
@@ -10728,6 +11268,17 @@
     ],
     "side": -1.0
    },
+   "tudor mendel idowu": {
+    "from": "online, exact spot not given",
+    "name": "Tudor Mendel-Idowu",
+    "roles": [
+     [
+      "CM",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "zian flemming": {
     "from": "6 starts this season, 21 last",
     "name": "Zian Flemming",
@@ -10748,6 +11299,25 @@
      [
       "GK",
       1
+     ]
+    ],
+    "side": 0
+   },
+   "alfie cresswell": {
+    "from": "player profile page",
+    "name": "Alfie Cresswell",
+    "roles": [
+     [
+      "DM",
+      1
+     ],
+     [
+      "CB",
+      0.3
+     ],
+     [
+      "CM",
+      0.15
      ]
     ],
     "side": 0
@@ -10800,6 +11370,21 @@
      ]
     ],
     "side": -0.1
+   },
+   "callum mills": {
+    "from": "player profile page",
+    "name": "Callum Mills",
+    "roles": [
+     [
+      "ST",
+      1
+     ],
+     [
+      "AM",
+      0.3
+     ]
+    ],
+    "side": 0
    },
    "daniel james": {
     "from": "3 starts this season, 6 last",
@@ -10970,6 +11555,17 @@
     ],
     "side": 0
    },
+   "jayden lienou": {
+    "from": "online, exact spot not given",
+    "name": "Jayden Lienou",
+    "roles": [
+     [
+      "CB",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "jean matteo bahoya": {
     "from": "0 starts this season, 17 last",
     "name": "Jean-Matteo Bahoya",
@@ -11086,6 +11682,25 @@
     ],
     "side": -1.0
    },
+   "rhys chadwick": {
+    "from": "player profile page",
+    "name": "Rhys Chadwick",
+    "roles": [
+     [
+      "AM",
+      1
+     ],
+     [
+      "CM",
+      0.3
+     ],
+     [
+      "RW",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
    "rory mahady": {
     "from": "keeper",
     "name": "Rory Mahady",
@@ -11108,6 +11723,17 @@
      [
       "RB",
       0.25
+     ]
+    ],
+    "side": 0
+   },
+   "sam chambers": {
+    "from": "online, exact spot not given",
+    "name": "Sam Chambers",
+    "roles": [
+     [
+      "CM",
+      1
      ]
     ],
     "side": 0
@@ -11390,6 +12016,17 @@
     ],
     "side": -0.19
    },
+   "ifeanyi ndukwe": {
+    "from": "Wikipedia",
+    "name": "Ifeanyi Ndukwe",
+    "roles": [
+     [
+      "CB",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "james mcconnell": {
     "from": "3 starts this season, 2 last",
     "name": "James McConnell",
@@ -11462,6 +12099,18 @@
     ],
     "side": -0.2
    },
+   "joshua sonni lambie": {
+    "espn": "joshua lambie",
+    "from": "player profile page",
+    "name": "Joshua Sonni-Lambie",
+    "roles": [
+     [
+      "ST",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "konstantinos tsimikas": {
     "espn": "kostas tsimikas",
     "from": "8 starts this season, 11 last",
@@ -11502,6 +12151,17 @@
     ],
     "side": -0.11
    },
+   "lucas pitt": {
+    "from": "player profile page",
+    "name": "Lucas Pitt",
+    "roles": [
+     [
+      "LB",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "lucca brughmans": {
     "from": "keeper",
     "name": "Lucca Brughmans",
@@ -11524,6 +12184,25 @@
     ],
     "side": 0
    },
+   "michael laffey": {
+    "from": "player profile page",
+    "name": "Michael Laffey",
+    "roles": [
+     [
+      "DM",
+      1
+     ],
+     [
+      "CM",
+      0.3
+     ],
+     [
+      "AM",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
    "milos kerkez": {
     "from": "17 starts this season, 34 last",
     "name": "Milos Kerkez",
@@ -11531,6 +12210,21 @@
      [
       "LB",
       0.99
+     ]
+    ],
+    "side": 0
+   },
+   "natalia ramos": {
+    "from": "Wikipedia",
+    "name": "Natalia Ramos",
+    "roles": [
+     [
+      "DM",
+      1
+     ],
+     [
+      "CM",
+      0.3
      ]
     ],
     "side": 0
@@ -11575,6 +12269,21 @@
      ]
     ],
     "side": 0.67
+   },
+   "stefan bajcetic": {
+    "from": "by hand",
+    "name": "Stefan Bajcetic",
+    "roles": [
+     [
+      "DM",
+      1
+     ],
+     [
+      "CM",
+      0.3
+     ]
+    ],
+    "side": 0
    },
    "talla ndiaye": {
     "from": "by hand",
@@ -11651,6 +12360,17 @@
      [
       "RB",
       1.0
+     ]
+    ],
+    "side": 0
+   },
+   "wellity lucky": {
+    "from": "Wikipedia",
+    "name": "Wellity Lucky",
+    "roles": [
+     [
+      "CB",
+      1
      ]
     ],
     "side": 0
@@ -11744,6 +12464,17 @@
      ]
     ],
     "side": 0.14
+   },
+   "dexter oliver": {
+    "from": "online, exact spot not given",
+    "name": "Dexter Oliver",
+    "roles": [
+     [
+      "CM",
+      1
+     ]
+    ],
+    "side": 0
    },
    "elliot anderson": {
     "from": "20 starts this season, 51 last",
@@ -11897,6 +12628,17 @@
      ]
     ],
     "side": -0.36
+   },
+   "kaden braithwaite": {
+    "from": "online, exact spot not given",
+    "name": "Kaden Braithwaite",
+    "roles": [
+     [
+      "CB",
+      1
+     ]
+    ],
+    "side": 0
    },
    "marc guehi": {
     "from": "21 starts this season, 43 last",
@@ -12192,6 +12934,17 @@
     ],
     "side": 0.24
    },
+   "daniel armer": {
+    "from": "Wikipedia",
+    "name": "Daniel Armer",
+    "roles": [
+     [
+      "CB",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "dermot mee": {
     "from": "keeper",
     "name": "Dermot Mee",
@@ -12270,6 +13023,32 @@
      [
       "AM",
       0.3
+     ]
+    ],
+    "side": 0
+   },
+   "jaydan kamason": {
+    "from": "online, exact spot not given",
+    "name": "Jaydan Kamason",
+    "roles": [
+     [
+      "RB",
+      1
+     ],
+     [
+      "CB",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
+   "jim thwaites": {
+    "from": "online, exact spot not given",
+    "name": "Jim Thwaites",
+    "roles": [
+     [
+      "CM",
+      1
      ]
     ],
     "side": 0
@@ -12477,6 +13256,17 @@
     ],
     "side": 1.0
    },
+   "reece munro": {
+    "from": "player profile page",
+    "name": "Reece Munro",
+    "roles": [
+     [
+      "CB",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "senne lammens": {
     "from": "keeper",
     "name": "Senne Lammens",
@@ -12546,6 +13336,21 @@
      ],
      [
       "CM",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
+   "tynan thompson": {
+    "from": "Wikipedia",
+    "name": "Tynan Thompson",
+    "roles": [
+     [
+      "RW",
+      1
+     ],
+     [
+      "LW",
       0.3
      ]
     ],
@@ -12759,6 +13564,40 @@
     ],
     "side": -0.49
    },
+   "kyran thompson": {
+    "from": "Wikipedia",
+    "name": "Kyran Thompson",
+    "roles": [
+     [
+      "RW",
+      1
+     ],
+     [
+      "LW",
+      0.3
+     ],
+     [
+      "ST",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
+   "leo shahar": {
+    "from": "Wikipedia",
+    "name": "Leo Shahar",
+    "roles": [
+     [
+      "RB",
+      1
+     ],
+     [
+      "CM",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
    "lewis hall": {
     "from": "19 starts this season, 30 last",
     "name": "Lewis Hall",
@@ -12822,6 +13661,25 @@
     ],
     "side": 0
    },
+   "mason miley": {
+    "from": "player profile page",
+    "name": "Mason Miley",
+    "roles": [
+     [
+      "RB",
+      1
+     ],
+     [
+      "DM",
+      0.3
+     ],
+     [
+      "CM",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
    "matias fernandez pardo": {
     "from": "6 starts this season, 31 last",
     "name": "Matias Fernandez-Pardo",
@@ -12845,13 +13703,36 @@
     ],
     "side": 0.06
    },
+   "michael mills": {
+    "from": "Wikipedia",
+    "name": "Michael Mills",
+    "roles": [
+     [
+      "LW",
+      1
+     ],
+     [
+      "RW",
+      0.3
+     ],
+     [
+      "ST",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
    "miodrag pivas": {
-    "from": "by hand",
+    "from": "Wikipedia",
     "name": "Miodrag Pivas",
     "roles": [
      [
       "CB",
       1
+     ],
+     [
+      "DM",
+      0.3
      ]
     ],
     "side": 0
@@ -12937,6 +13818,18 @@
      ]
     ],
     "side": -0.28
+   },
+   "vakhtang salia": {
+    "espn": "vakho salia",
+    "from": "Wikipedia",
+    "name": "Vakhtang Salia",
+    "roles": [
+     [
+      "ST",
+      1
+     ]
+    ],
+    "side": 0
    },
    "valentino livramento": {
     "espn": "tino livramento",
@@ -13079,6 +13972,28 @@
      ]
     ],
     "side": 1.0
+   },
+   "eric da silva moreira": {
+    "from": "Wikipedia",
+    "name": "Eric da Silva Moreira",
+    "roles": [
+     [
+      "RB",
+      1
+     ]
+    ],
+    "side": 0
+   },
+   "grady mcdonnell": {
+    "from": "online, exact spot not given",
+    "name": "Grady McDonnell",
+    "roles": [
+     [
+      "CM",
+      1
+     ]
+    ],
+    "side": 0
    },
    "ibrahim sangare": {
     "from": "2 starts this season, 35 last",
@@ -13449,6 +14364,17 @@
     ],
     "side": 0
    },
+   "ajibola alese": {
+    "from": "Wikipedia",
+    "name": "Ajibola Alese",
+    "roles": [
+     [
+      "CB",
+      1
+     ]
+    ],
+    "side": 0
+   },
    "alan browne": {
     "from": "1 starts this season, 27 last",
     "name": "Alan Browne",
@@ -13471,6 +14397,17 @@
      ]
     ],
     "side": 0.57
+   },
+   "archie lightfoot": {
+    "from": "player profile page",
+    "name": "Archie Lightfoot",
+    "roles": [
+     [
+      "LB",
+      1
+     ]
+    ],
+    "side": 0
    },
    "brian brobbey": {
     "from": "8 starts this season, 25 last",
@@ -13570,6 +14507,21 @@
     ],
     "side": -0.04
    },
+   "felix scott": {
+    "from": "Wikipedia",
+    "name": "Felix Scott",
+    "roles": [
+     [
+      "RW",
+      1
+     ],
+     [
+      "LW",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
    "granit xhaka": {
     "from": "13 starts this season, 37 last",
     "name": "Granit Xhaka",
@@ -13599,6 +14551,45 @@
      ]
     ],
     "side": 0.28
+   },
+   "jack whittaker": {
+    "from": "player profile page",
+    "name": "Jack Whittaker",
+    "roles": [
+     [
+      "DM",
+      1
+     ],
+     [
+      "CM",
+      0.3
+     ],
+     [
+      "RW",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
+   "jenson jones": {
+    "espn": "jenson arron jones",
+    "from": "player profile page",
+    "name": "Jenson Jones",
+    "roles": [
+     [
+      "RB",
+      1
+     ],
+     [
+      "LB",
+      0.3
+     ],
+     [
+      "CM",
+      0.15
+     ]
+    ],
+    "side": 0
    },
    "jenson seelt": {
     "from": "3 starts this season, 9 last",
@@ -13633,6 +14624,17 @@
     "roles": [
      [
       "GK",
+      1
+     ]
+    ],
+    "side": 0
+   },
+   "juan angulo": {
+    "from": "Wikipedia",
+    "name": "Juan Angulo",
+    "roles": [
+     [
+      "ST",
       1
      ]
     ],
@@ -13855,6 +14857,17 @@
      [
       "RWB",
       0.11
+     ]
+    ],
+    "side": 0
+   },
+   "tom proctor": {
+    "from": "Wikipedia",
+    "name": "Tom Proctor",
+    "roles": [
+     [
+      "AM",
+      1
      ]
     ],
     "side": 0
@@ -14250,6 +15263,21 @@
     ],
     "side": -1.0
    },
+   "miracle adewole": {
+    "from": "Wikipedia",
+    "name": "Miracle Adewole",
+    "roles": [
+     [
+      "RB",
+      1
+     ],
+     [
+      "RW",
+      0.3
+     ]
+    ],
+    "side": 0
+   },
    "mohammed kudus": {
     "from": "11 starts this season, 22 last",
     "name": "Mohammed Kudus",
@@ -14326,6 +15354,25 @@
     ],
     "side": 1.0
    },
+   "reiss elliot parris": {
+    "from": "player profile page",
+    "name": "Reiss Elliot-Parris",
+    "roles": [
+     [
+      "ST",
+      1
+     ],
+     [
+      "RW",
+      0.3
+     ],
+     [
+      "LW",
+      0.15
+     ]
+    ],
+    "side": 0
+   },
    "richarlison": {
     "from": "1 starts this season, 26 last",
     "name": "Richarlison",
@@ -14385,6 +15432,21 @@
      ]
     ],
     "side": -0.33
+   },
+   "souza": {
+    "from": "by hand",
+    "name": "Souza",
+    "roles": [
+     [
+      "LB",
+      1
+     ],
+     [
+      "LWB",
+      0.3
+     ]
+    ],
+    "side": 0
    },
    "tosin adarabioyo": {
     "from": "3 starts this season, 11 last",

@@ -20,9 +20,11 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   (`r<round>-final.json`) once Fantrax's corrections are in. Bench and unowned players are
   not in Fantrax's live feed, so they are not logged.
 
-- **Slots** (`slots.py`, run by the injury check): each club's latest formation and where every
-  starter stood, from the saved line-ups, in `state/slots.json`. The predicted line-ups page on
-  thedraftsociety.com reads it to place its picks on the pitch.
+- **Slots** (`slots.py`, run by the injury check): what each Premier League player really plays,
+  for the predicted line-ups page on thedraftsociety.com. `positions.json` is the locked book: real
+  roles with side, from line-ups or entered by hand, never from Fantrax. Edit it by hand to correct
+  someone; the bot never changes it. `state/slots.json` is the book plus anyone new who has
+  started, each club's recent formations, and `moved`: men whose last starts disagree with it.
 
 Every Fantrax call is a read, with no login: the league must stay publicly viewable on Fantrax.
 
