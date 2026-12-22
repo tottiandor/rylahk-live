@@ -44,20 +44,10 @@
  },
  "sched": {
   "days": [
-   "20261221",
    "20261222"
   ],
-  "matches": [
-   {
-    "away": "Aston Villa",
-    "club": true,
-    "home": "Chelsea",
-    "id": "401879202",
-    "kickoff": "2026-12-21T20:00Z",
-    "slug": "eng.1"
-   }
-  ],
-  "t": 1797896438.733392
+  "matches": [],
+  "t": 1797913371.985644
  },
  "sent": [
   "401878738|5cfv4rkwmrcniqha|lineup",
