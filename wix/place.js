@@ -1,7 +1,7 @@
 // Wix backend file: backend/place.js. Same rules as the pitch embed: copied from place.js, change both together.
 /* Turns 11 picked names into a formation and places on the pitch.
    Everything is decided from each man's real roles (book), never from his Fantrax position.
-   picks: [{name, pos (Fantrax, shown only), slot?}]   club: 'ARS'   fixed: a formation typed in by the editor
+   picks: [{name, pos (Fantrax, shown only), role? (typed in Airtable), slot?}]   club: 'ARS'   fixed: a formation typed in by the editor
    book: {players:{ARS:{"declan rice":{name, roles:[["DM",0.8],["CM",0.2]], side:0.4}}}, shapes:{ARS:["4-2-3-1"]}}
    Returns {formation, xi:[pick in slot order], roles:[slot role], unknown:[names not in the book]} */
 const SHAPES=['4-2-3-1','4-3-3','4-4-2','4-1-4-1','4-1-2-1-2','3-4-2-1','3-4-3','3-4-1-2','3-5-2','3-1-4-2','5-3-2','5-4-1'];
@@ -35,14 +35,20 @@ function findMan(name,men){const n=norm(name),keys=Object.keys(men||{});if(!keys
   if(inside.length===1)return inside[0];
   const last=keys.filter(k=>k.split(' ').pop()===w[w.length-1]);
   return last.length===1?last[0]:null}
+/* a position typed in by the editor (LB, RCB, CDM, "right wing"...): [roles, side] or null when it is empty or not understood */
+const TYPED={LB:'LB',RB:'RB',LWB:'LWB',RWB:'RWB',CB:'CB',DM:'DM',CM:'CM',AM:'AM',LW:'LW',RW:'RW',ST:'ST',LCB:'CB',RCB:'CB',LDM:'DM',RDM:'DM',LCM:'CM',RCM:'CM',LAM:'AM',RAM:'AM',LST:'ST',RST:'ST',CDM:'DM',CAM:'AM',CF:'ST',FW:'ST',SS:'AM',
+  LM:'LW LWB',RM:'RW RWB',LF:'LW',RF:'RW',LEFTBACK:'LB',RIGHTBACK:'RB',LEFTWINGBACK:'LWB',RIGHTWINGBACK:'RWB',CENTREBACK:'CB',CENTERBACK:'CB',LEFTWING:'LW',RIGHTWING:'RW',LEFTWINGER:'LW',RIGHTWINGER:'RW',STRIKER:'ST',DEFENSIVEMIDFIELDER:'DM',CENTRALMIDFIELDER:'CM',ATTACKINGMIDFIELDER:'AM'};
+function typed(p){const k=String(p.role||'').split(/[\/,;&+(]/)[0].toUpperCase().replace(/[^A-Z]/g,''),r=TYPED[k];
+  return r?[r.split(' '),/^L/.test(k)?-.6:/^R/.test(k)?.6:null]:null}
 function cost(p,man,s,last,f){
   if(p.slot)return p.slot===s.i+1?0:1e4;
   if((p.pos==='G')!==s.gk)return 1e4;
   if(s.gk)return 0;
   if(!man)return 25;                                          // not in the book: takes whatever is left
+  const t=typed(p),off=t&&(Math.min(...t[0].map(r=>apart(r,s.roles[0])))>=7||t[0][1]&&/^[LR]B$/.test(s.roles[0]))?60:0;   // what the editor typed outweighs everything else
   const top=man.roles[0][1],at=(r,w)=>7*(1-w/top)+Math.min(...s.roles.map((q,i)=>apart(r,q)+i));
   const done=man.roles.some(([r])=>s.roles.some(q=>apart(r,q)<=4));   // a job he has really done beats one he never has
-  return(done?0:10)+Math.min(...man.roles.map(([r,w])=>at(r,w)))+2.5*Math.abs((man.side||0)-s.side)-tie(last,s,f)}
+  return off+(done?0:10)+Math.min(...man.roles.map(([r,w])=>at(r,w)))+2.5*Math.abs((man.side||0)-s.side)-tie(last,s,f)}
 /* his locked roles, plus whatever he played in his last three starts */
 function withRecent(man,last){if(!man||!last)return man;const roles=man.roles.map(x=>[...x]);
   last.forEach(([f,n],i)=>{const s=spotsOf(f)[n-1];if(!s||s.gk)return;const r=s.roles[0],w=[.15,.1,.07][i],h=roles.find(x=>x[0]===r);h?h[1]+=w:roles.push([r,w])});
@@ -60,7 +66,7 @@ function place(picks,book,club,fixed){
   const men=book.players[club]||{},rest=Object.values(book.players),used=(book.shapes||{})[club]||[];
   const who=picks.map(p=>men[findMan(p.name,men)]||(rest.find(m=>m[norm(p.name)])||{})[norm(p.name)]);   // or he has just changed clubs
   const L=(book.last||{})[club]||{},lasts=picks.map(p=>{const k=findMan(p.name,men);return k&&L[k]||null});
-  who.forEach((m,a)=>{who[a]=withRecent(m,lasts[a])});
+  who.forEach((m,a)=>{const t=typed(picks[a]);if(t){who[a]={roles:t[0].map(r=>[r,1]),side:t[1]??(m&&m.side||0)};lasts[a]=null}else who[a]=withRecent(m,lasts[a])});
   let win=null;
   for(const f of fixed?[fixed]:[...new Set([...used,...SHAPES])]){
     const S=spotsOf(f).map((s,i)=>({...s,i}));if(S.length!==11)continue;

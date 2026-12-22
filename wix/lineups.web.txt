@@ -32,8 +32,13 @@ async function gameweeks() {
   return tables;
 }
 
+// Evan's own position column, whatever he calls it ("Pos" is the Fantrax one and never decides anything)
+const ROLE = /^(positions?|roles?|(real|actual|pitch|line-?up|predicted|projected|proj) ?(pos|positions?|roles?))$/i;
+const roleField = t => t.fields.find(f => ROLE.test(f.trim()));
+
 async function starters(t) {
-  const want = ["Player", "Pos", "Team", "Last Updated", "Slot", "Formation"].filter(f => t.fields.includes(f));
+  const role = roleField(t);
+  const want = ["Player", "Pos", "Team", "Last Updated", "Slot", "Formation", role].filter(f => f && t.fields.includes(f));
   const query = "pageSize=100&filterByFormula=" + encodeURIComponent("{ProjGS}&''='1'") +
     want.map(f => "&fields%5B%5D=" + encodeURIComponent(f)).join("");
   let rows = [], offset = "";
@@ -90,7 +95,7 @@ async function latest() {
       cache = {
         type: "tds-lineups", gameweek: t.gw, book: await getSlots(), ...(await matchday(t.gw)),
         updated: rows.map(r => r["Last Updated"]).filter(Boolean).sort().pop() || null,
-        rows: rows.map(r => ({ name: r.Player, pos: r.Pos, team: r.Team, slot: r.Slot || null, formation: r.Formation || null }))
+        rows: rows.map(r => ({ name: r.Player, pos: r.Pos, team: r.Team, role: String(r[roleField(t)] || "") || null, slot: r.Slot || null, formation: r.Formation || null }))
       };
       cacheAt = Date.now();
       return cache;
