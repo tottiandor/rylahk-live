@@ -1,0 +1,25 @@
+name: tmp-backfill
+# temporary: reads this season's earlier line-ups once on this branch, then gets removed
+on:
+  push:
+    branches: [claude/project-thread-9eipis]
+    paths: ['.github/workflows/tmp-backfill.yml']
+permissions:
+  contents: write
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - env:
+          PYTHONUTF8: '1'
+        run: |
+          python slots.py --backfill
+          git config user.name "rylahk-live bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/slots.json state/slots_history.json
+          git commit -m "season's earlier line-ups" && git push

@@ -1,0 +1,1748 @@
+{
+ "clubs": {
+  "ARS": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "David Raya",
+    "Piero Hincapié",
+    "Gabriel Magalhães",
+    "Ezri Konsa",
+    "Ben White",
+    "Bruno Guimarães",
+    "Declan Rice",
+    "Christos Tzolis",
+    "Martin Ødegaard",
+    "Noni Madueke",
+    "Kai Havertz"
+   ]
+  },
+  "AVL": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Zion Suzuki",
+    "Ian Maatsen",
+    "Pau Torres",
+    "Taylor Harwood-Bellis",
+    "Matty Cash",
+    "João Gomes",
+    "Boubacar Kamara",
+    "Johan Manzambi",
+    "John McGinn",
+    "Alysson",
+    "Nicolas Jackson"
+   ]
+  },
+  "BHA": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Bart Verbruggen",
+    "Olivier Boscagli",
+    "Pascal Struijk",
+    "Luka Vuskovic",
+    "Ferdi Kadioglu",
+    "Chema Andrés",
+    "Pascal Gross",
+    "Maxim De Cuyper",
+    "Jack Hinshelwood",
+    "Diego Gómez",
+    "Charalambos Kostoulas"
+   ]
+  },
+  "BOU": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Djordje Petrovic",
+    "Adrien Truffert",
+    "António Silva",
+    "James Hill",
+    "Adam Smith",
+    "Alex Scott",
+    "Tyler Adams",
+    "Marcus Tavernier",
+    "Justin Kluivert",
+    "Amine Adli",
+    "Evanilson"
+   ]
+  },
+  "BRF": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Caoimhín Kelleher",
+    "Keane Lewis-Potter",
+    "Sepp van den Berg",
+    "Kristoffer Ajer",
+    "Michael Kayode",
+    "Vitaly Janelt",
+    "Mamadou Sangare",
+    "Jaidon Anthony",
+    "Mikkel Damsgaard",
+    "Dango Ouattara",
+    "Igor Thiago"
+   ]
+  },
+  "CHE": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Emiliano Martínez",
+    "Pep Chavarría",
+    "Levi Colwill",
+    "Josh Acheampong",
+    "Malo Gusto",
+    "Romeo Lavia",
+    "Moisés Caicedo",
+    "Pedro Neto",
+    "Morgan Rogers",
+    "Estêvão",
+    "Danny Welbeck"
+   ]
+  },
+  "COV": {
+   "formation": "3-4-2-1",
+   "xi": [
+    "Carl Rushworth",
+    "Ethan Pinnock",
+    "Bobby Thomas",
+    "Aurèle Amenda",
+    "Stephen Mfuni",
+    "Gustavo Hamer",
+    "Victor Torp",
+    "Milan van Ewijk",
+    "Jack Rudoni",
+    "Caleb Yirenkyi",
+    "Brandon Thomas-Asante"
+   ]
+  },
+  "CRY": {
+   "formation": "3-4-2-1",
+   "xi": [
+    "Dean Henderson",
+    "Jefferson Lerma",
+    "Axel Disasi",
+    "Chris Richards",
+    "Ben Chilwell",
+    "Daichi Kamada",
+    "Adam Wharton",
+    "Óscar Mingueza",
+    "Yéremy Pino",
+    "Darío Osorio",
+    "Jean-Philippe Mateta"
+   ]
+  },
+  "EVE": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Jordan Pickford",
+    "Vitaliy Mykolenko",
+    "Jarrad Branthwaite",
+    "James Tarkowski",
+    "Merlin Röhl",
+    "Hayden Hackney",
+    "James Garner",
+    "Tyrique George",
+    "Kiernan Dewsbury-Hall",
+    "Tyler Dibling",
+    "Thierno Barry"
+   ]
+  },
+  "FUL": {
+   "formation": "3-4-2-1",
+   "xi": [
+    "Bernd Leno",
+    "Calvin Bassey",
+    "David Affengruber",
+    "Kenny Tete",
+    "Antonee Robinson",
+    "Shea Charles",
+    "Sander Berge",
+    "Timothy Castagne",
+    "Alex Iwobi",
+    "Tom Cairney",
+    "Rodrigo Muniz"
+   ]
+  },
+  "HUL": {
+   "formation": "5-3-2",
+   "xi": [
+    "Konstantinos Tzolakis",
+    "Lewie Coyle",
+    "Nobel Mendy",
+    "John Egan",
+    "Semi Ajayi",
+    "Brooke Norton-Cuffy",
+    "Regan Slater",
+    "Lucas Gourna-Douath",
+    "Matt Crooks",
+    "Sorba Thomas",
+    "Mohamed Belloumi"
+   ]
+  },
+  "IPS": {
+   "formation": "3-4-2-1",
+   "xi": [
+    "Christian Walton",
+    "Jacob Greaves",
+    "Issa Diop",
+    "Dara O'Shea",
+    "Leif Davis",
+    "Azor Matusiwa",
+    "Florentino",
+    "Abdoul Ouattara",
+    "Julio Enciso",
+    "Daizen Maeda",
+    "Zian Flemming"
+   ]
+  },
+  "LEE": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "James Trafford",
+    "Gabriel Gudmundsson",
+    "Tarik Muharemovic",
+    "Nico Elvedi",
+    "James Justin",
+    "Ao Tanaka",
+    "Ethan Ampadu",
+    "Harry Wilson",
+    "Sean Longstaff",
+    "Jayden Bogle",
+    "Dominic Calvert-Lewin"
+   ]
+  },
+  "LIV": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Alisson Becker",
+    "Milos Kerkez",
+    "Jérémy Jacquet",
+    "Ronald Araujo",
+    "Dominik Szoboszlai",
+    "Trey Nyoni",
+    "Alexis Mac Allister",
+    "Cody Gakpo",
+    "Florian Wirtz",
+    "Bradley Barcola",
+    "Alexander Isak"
+   ]
+  },
+  "MCI": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Gianluigi Donnarumma",
+    "Josko Gvardiol",
+    "Marc Guéhi",
+    "Rúben Dias",
+    "Abdukodir Khusanov",
+    "Elliot Anderson",
+    "Enzo Fernández",
+    "Jérémy Doku",
+    "Rayan Cherki",
+    "Iliman Ndiaye",
+    "Erling Haaland"
+   ]
+  },
+  "MUN": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Senne Lammens",
+    "Diogo Dalot",
+    "Luke Shaw",
+    "Harry Maguire",
+    "Noussair Mazraoui",
+    "Andrey Santos",
+    "Kobbie Mainoo",
+    "Mason Mount",
+    "Bruno Fernandes",
+    "Bryan Mbeumo",
+    "Marcus Rashford"
+   ]
+  },
+  "NEW": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Lukás Hornícek",
+    "Lewis Hall",
+    "Dan Burn",
+    "Malick Thiaw",
+    "Lewis Miley",
+    "Jacob Ramsey",
+    "Nico González",
+    "Harvey Barnes",
+    "Joelinton",
+    "Jacob Murphy",
+    "Matias Fernandez-Pardo"
+   ]
+  },
+  "NOT": {
+   "formation": "3-4-2-1",
+   "xi": [
+    "Matz Sels",
+    "Ousmane Diomande",
+    "Nikola Milenkovic",
+    "Jair Cunha",
+    "Luca Netz",
+    "Ibrahim Sangaré",
+    "Xaver Schlager",
+    "Daniel Muñoz",
+    "Morgan Gibbs-White",
+    "Dan Ndoye",
+    "Liam Delap"
+   ]
+  },
+  "SUN": {
+   "formation": "3-1-4-2",
+   "xi": [
+    "Robin Roefs",
+    "Nordi Mukiele",
+    "Luke O'Nien",
+    "Kevin Danso",
+    "Jules Ahoka",
+    "Reinildo Mandava",
+    "Habib Diarra",
+    "Trai Hume",
+    "Thomas Meunier",
+    "Nilson Angulo",
+    "Tymur Tutierov"
+   ]
+  },
+  "TOT": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "Antonín Kinsky",
+    "Andy Robertson",
+    "Micky van de Ven",
+    "Jan Paul van Hecke",
+    "Pedro Porro",
+    "Mateus Fernandes",
+    "Sandro Tonali",
+    "Mathys Tel",
+    "James Maddison",
+    "Mohammed Kudus",
+    "Dominic Solanke"
+   ]
+  }
+ },
+ "seen": {
+  "ARS": {
+   "ben white": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "bruno guimaraes": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ],
+   "christos tzolis": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "david raya": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "declan rice": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ],
+   "ezri konsa": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "gabriel magalhaes": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "kai havertz": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "martin odegaard": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "noni madueke": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "piero hincapie": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ]
+  },
+  "AVL": {
+   "alysson": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "boubacar kamara": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ],
+   "ian maatsen": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "joao gomes": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ],
+   "johan manzambi": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "john mcginn": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "matty cash": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "nicolas jackson": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "pau torres": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "taylor harwood bellis": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "zion suzuki": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ]
+  },
+  "BHA": {
+   "bart verbruggen": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "charalambos kostoulas": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "chema andres": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ],
+   "diego gomez": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "ferdi kadioglu": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "jack hinshelwood": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "luka vuskovic": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "maxim de cuyper": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "olivier boscagli": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "pascal gross": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ],
+   "pascal struijk": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ]
+  },
+  "BOU": {
+   "adam smith": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "adrien truffert": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "alex scott": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ],
+   "amine adli": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "antonio silva": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "djordje petrovic": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "evanilson": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "james hill": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "justin kluivert": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "marcus tavernier": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "tyler adams": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ]
+  },
+  "BRF": {
+   "caoimhin kelleher": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "dango ouattara": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "igor thiago": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "jaidon anthony": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "keane lewis potter": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "kristoffer ajer": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "mamadou sangare": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ],
+   "michael kayode": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "mikkel damsgaard": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "sepp van den berg": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "vitaly janelt": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ]
+  },
+  "CHE": {
+   "danny welbeck": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "emiliano martinez": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "estevao": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "josh acheampong": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "levi colwill": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "malo gusto": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "moises caicedo": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ],
+   "morgan rogers": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "pedro neto": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "pep chavarria": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "romeo lavia": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ]
+  },
+  "COV": {
+   "aurele amenda": [
+    [
+     "3-4-2-1",
+     4
+    ]
+   ],
+   "bobby thomas": [
+    [
+     "3-4-2-1",
+     3
+    ]
+   ],
+   "brandon thomas asante": [
+    [
+     "3-4-2-1",
+     11
+    ]
+   ],
+   "caleb yirenkyi": [
+    [
+     "3-4-2-1",
+     10
+    ]
+   ],
+   "carl rushworth": [
+    [
+     "3-4-2-1",
+     1
+    ]
+   ],
+   "ethan pinnock": [
+    [
+     "3-4-2-1",
+     2
+    ]
+   ],
+   "gustavo hamer": [
+    [
+     "3-4-2-1",
+     6
+    ]
+   ],
+   "jack rudoni": [
+    [
+     "3-4-2-1",
+     9
+    ]
+   ],
+   "milan van ewijk": [
+    [
+     "3-4-2-1",
+     8
+    ]
+   ],
+   "stephen mfuni": [
+    [
+     "3-4-2-1",
+     5
+    ]
+   ],
+   "victor torp": [
+    [
+     "3-4-2-1",
+     7
+    ]
+   ]
+  },
+  "CRY": {
+   "adam wharton": [
+    [
+     "3-4-2-1",
+     7
+    ]
+   ],
+   "axel disasi": [
+    [
+     "3-4-2-1",
+     3
+    ]
+   ],
+   "ben chilwell": [
+    [
+     "3-4-2-1",
+     5
+    ]
+   ],
+   "chris richards": [
+    [
+     "3-4-2-1",
+     4
+    ]
+   ],
+   "daichi kamada": [
+    [
+     "3-4-2-1",
+     6
+    ]
+   ],
+   "dario osorio": [
+    [
+     "3-4-2-1",
+     10
+    ]
+   ],
+   "dean henderson": [
+    [
+     "3-4-2-1",
+     1
+    ]
+   ],
+   "jean philippe mateta": [
+    [
+     "3-4-2-1",
+     11
+    ]
+   ],
+   "jefferson lerma": [
+    [
+     "3-4-2-1",
+     2
+    ]
+   ],
+   "oscar mingueza": [
+    [
+     "3-4-2-1",
+     8
+    ]
+   ],
+   "yeremy pino": [
+    [
+     "3-4-2-1",
+     9
+    ]
+   ]
+  },
+  "EVE": {
+   "hayden hackney": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ],
+   "james garner": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ],
+   "james tarkowski": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "jarrad branthwaite": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "jordan pickford": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "kiernan dewsbury hall": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "merlin rohl": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "thierno barry": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "tyler dibling": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "tyrique george": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "vitaliy mykolenko": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ]
+  },
+  "FUL": {
+   "alex iwobi": [
+    [
+     "3-4-2-1",
+     9
+    ]
+   ],
+   "antonee robinson": [
+    [
+     "3-4-2-1",
+     5
+    ]
+   ],
+   "bernd leno": [
+    [
+     "3-4-2-1",
+     1
+    ]
+   ],
+   "calvin bassey": [
+    [
+     "3-4-2-1",
+     2
+    ]
+   ],
+   "david affengruber": [
+    [
+     "3-4-2-1",
+     3
+    ]
+   ],
+   "kenny tete": [
+    [
+     "3-4-2-1",
+     4
+    ]
+   ],
+   "rodrigo muniz": [
+    [
+     "3-4-2-1",
+     11
+    ]
+   ],
+   "sander berge": [
+    [
+     "3-4-2-1",
+     7
+    ]
+   ],
+   "shea charles": [
+    [
+     "3-4-2-1",
+     6
+    ]
+   ],
+   "timothy castagne": [
+    [
+     "3-4-2-1",
+     8
+    ]
+   ],
+   "tom cairney": [
+    [
+     "3-4-2-1",
+     10
+    ]
+   ]
+  },
+  "HUL": {
+   "brooke norton cuffy": [
+    [
+     "5-3-2",
+     6
+    ]
+   ],
+   "john egan": [
+    [
+     "5-3-2",
+     4
+    ]
+   ],
+   "konstantinos tzolakis": [
+    [
+     "5-3-2",
+     1
+    ]
+   ],
+   "lewie coyle": [
+    [
+     "5-3-2",
+     2
+    ]
+   ],
+   "lucas gourna douath": [
+    [
+     "5-3-2",
+     8
+    ]
+   ],
+   "matt crooks": [
+    [
+     "5-3-2",
+     9
+    ]
+   ],
+   "mohamed belloumi": [
+    [
+     "5-3-2",
+     11
+    ]
+   ],
+   "nobel mendy": [
+    [
+     "5-3-2",
+     3
+    ]
+   ],
+   "regan slater": [
+    [
+     "5-3-2",
+     7
+    ]
+   ],
+   "semi ajayi": [
+    [
+     "5-3-2",
+     5
+    ]
+   ],
+   "sorba thomas": [
+    [
+     "5-3-2",
+     10
+    ]
+   ]
+  },
+  "IPS": {
+   "abdoul ouattara": [
+    [
+     "3-4-2-1",
+     8
+    ]
+   ],
+   "azor matusiwa": [
+    [
+     "3-4-2-1",
+     6
+    ]
+   ],
+   "christian walton": [
+    [
+     "3-4-2-1",
+     1
+    ]
+   ],
+   "daizen maeda": [
+    [
+     "3-4-2-1",
+     10
+    ]
+   ],
+   "dara oshea": [
+    [
+     "3-4-2-1",
+     4
+    ]
+   ],
+   "florentino": [
+    [
+     "3-4-2-1",
+     7
+    ]
+   ],
+   "issa diop": [
+    [
+     "3-4-2-1",
+     3
+    ]
+   ],
+   "jacob greaves": [
+    [
+     "3-4-2-1",
+     2
+    ]
+   ],
+   "julio enciso": [
+    [
+     "3-4-2-1",
+     9
+    ]
+   ],
+   "leif davis": [
+    [
+     "3-4-2-1",
+     5
+    ]
+   ],
+   "zian flemming": [
+    [
+     "3-4-2-1",
+     11
+    ]
+   ]
+  },
+  "LEE": {
+   "ao tanaka": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ],
+   "dominic calvert lewin": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "ethan ampadu": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ],
+   "gabriel gudmundsson": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "harry wilson": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "james justin": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "james trafford": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "jayden bogle": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "nico elvedi": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "sean longstaff": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "tarik muharemovic": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ]
+  },
+  "LIV": {
+   "alexander isak": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "alexis mac allister": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ],
+   "alisson becker": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "bradley barcola": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "cody gakpo": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "dominik szoboszlai": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "florian wirtz": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "jeremy jacquet": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "milos kerkez": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "ronald araujo": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "trey nyoni": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ]
+  },
+  "MCI": {
+   "abdukodir khusanov": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "elliot anderson": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ],
+   "enzo fernandez": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ],
+   "erling haaland": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "gianluigi donnarumma": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "iliman ndiaye": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "jeremy doku": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "josko gvardiol": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "marc guehi": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "rayan cherki": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "ruben dias": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ]
+  },
+  "MUN": {
+   "andrey santos": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ],
+   "bruno fernandes": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "bryan mbeumo": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "diogo dalot": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "harry maguire": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "kobbie mainoo": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ],
+   "luke shaw": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "marcus rashford": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "mason mount": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "noussair mazraoui": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "senne lammens": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ]
+  },
+  "NEW": {
+   "dan burn": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "harvey barnes": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "jacob murphy": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "jacob ramsey": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ],
+   "joelinton": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "lewis hall": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "lewis miley": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "lukas hornicek": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "malick thiaw": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "matias fernandez pardo": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "nico gonzalez": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ]
+  },
+  "NOT": {
+   "dan ndoye": [
+    [
+     "3-4-2-1",
+     10
+    ]
+   ],
+   "daniel munoz": [
+    [
+     "3-4-2-1",
+     8
+    ]
+   ],
+   "ibrahim sangare": [
+    [
+     "3-4-2-1",
+     6
+    ]
+   ],
+   "jair cunha": [
+    [
+     "3-4-2-1",
+     4
+    ]
+   ],
+   "liam delap": [
+    [
+     "3-4-2-1",
+     11
+    ]
+   ],
+   "luca netz": [
+    [
+     "3-4-2-1",
+     5
+    ]
+   ],
+   "matz sels": [
+    [
+     "3-4-2-1",
+     1
+    ]
+   ],
+   "morgan gibbs white": [
+    [
+     "3-4-2-1",
+     9
+    ]
+   ],
+   "nikola milenkovic": [
+    [
+     "3-4-2-1",
+     3
+    ]
+   ],
+   "ousmane diomande": [
+    [
+     "3-4-2-1",
+     2
+    ]
+   ],
+   "xaver schlager": [
+    [
+     "3-4-2-1",
+     7
+    ]
+   ]
+  },
+  "SUN": {
+   "habib diarra": [
+    [
+     "3-1-4-2",
+     7
+    ]
+   ],
+   "jules ahoka": [
+    [
+     "3-1-4-2",
+     5
+    ]
+   ],
+   "kevin danso": [
+    [
+     "3-1-4-2",
+     4
+    ]
+   ],
+   "luke onien": [
+    [
+     "3-1-4-2",
+     3
+    ]
+   ],
+   "nilson angulo": [
+    [
+     "3-1-4-2",
+     10
+    ]
+   ],
+   "nordi mukiele": [
+    [
+     "3-1-4-2",
+     2
+    ]
+   ],
+   "reinildo mandava": [
+    [
+     "3-1-4-2",
+     6
+    ]
+   ],
+   "robin roefs": [
+    [
+     "3-1-4-2",
+     1
+    ]
+   ],
+   "thomas meunier": [
+    [
+     "3-1-4-2",
+     9
+    ]
+   ],
+   "trai hume": [
+    [
+     "3-1-4-2",
+     8
+    ]
+   ],
+   "tymur tutierov": [
+    [
+     "3-1-4-2",
+     11
+    ]
+   ]
+  },
+  "TOT": {
+   "andy robertson": [
+    [
+     "4-2-3-1",
+     2
+    ]
+   ],
+   "antonin kinsky": [
+    [
+     "4-2-3-1",
+     1
+    ]
+   ],
+   "dominic solanke": [
+    [
+     "4-2-3-1",
+     11
+    ]
+   ],
+   "james maddison": [
+    [
+     "4-2-3-1",
+     9
+    ]
+   ],
+   "jan paul van hecke": [
+    [
+     "4-2-3-1",
+     4
+    ]
+   ],
+   "mateus fernandes": [
+    [
+     "4-2-3-1",
+     6
+    ]
+   ],
+   "mathys tel": [
+    [
+     "4-2-3-1",
+     8
+    ]
+   ],
+   "micky van de ven": [
+    [
+     "4-2-3-1",
+     3
+    ]
+   ],
+   "mohammed kudus": [
+    [
+     "4-2-3-1",
+     10
+    ]
+   ],
+   "pedro porro": [
+    [
+     "4-2-3-1",
+     5
+    ]
+   ],
+   "sandro tonali": [
+    [
+     "4-2-3-1",
+     7
+    ]
+   ]
+  }
+ },
+ "shapes": {
+  "ARS": [
+   "4-2-3-1"
+  ],
+  "AVL": [
+   "4-2-3-1"
+  ],
+  "BHA": [
+   "4-2-3-1"
+  ],
+  "BOU": [
+   "4-2-3-1"
+  ],
+  "BRF": [
+   "4-2-3-1"
+  ],
+  "CHE": [
+   "4-2-3-1"
+  ],
+  "COV": [
+   "3-4-2-1"
+  ],
+  "CRY": [
+   "3-4-2-1"
+  ],
+  "EVE": [
+   "4-2-3-1"
+  ],
+  "FUL": [
+   "3-4-2-1"
+  ],
+  "HUL": [
+   "5-3-2"
+  ],
+  "IPS": [
+   "3-4-2-1"
+  ],
+  "LEE": [
+   "4-2-3-1"
+  ],
+  "LIV": [
+   "4-2-3-1"
+  ],
+  "MCI": [
+   "4-2-3-1"
+  ],
+  "MUN": [
+   "4-2-3-1"
+  ],
+  "NEW": [
+   "4-2-3-1"
+  ],
+  "NOT": [
+   "3-4-2-1"
+  ],
+  "SUN": [
+   "3-1-4-2"
+  ],
+  "TOT": [
+   "4-2-3-1"
+  ]
+ }
+}
