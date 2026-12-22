@@ -1,5 +1,5 @@
 name: tmp-backfill
-# temporary: reads this season's earlier line-ups once on this branch, then gets removed
+# temporary, run 2: reads this season's earlier line-ups once on this branch, then gets removed
 on:
   push:
     branches: [claude/project-thread-9eipis]

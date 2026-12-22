@@ -32,7 +32,7 @@ def depth(pos):
         return 3
     if pos.startswith('AM'):
         return 4
-    if pos.startswith('CF-'):
+    if pos.startswith('CF-') or pos in ('LF', 'RF'):
         return 5
     if pos == 'F':
         return 6
@@ -40,9 +40,9 @@ def depth(pos):
 
 
 def side(pos):
-    if pos in ('LB', 'LM'):
+    if pos in ('LB', 'LM', 'LF'):
         return -2
-    if pos in ('RB', 'RM'):
+    if pos in ('RB', 'RM', 'RF'):
         return 2
     return -1 if pos.endswith('-L') else 1 if pos.endswith('-R') else 0
 
@@ -112,7 +112,7 @@ def backfill():
     for day in days:
         for e in espn.get('eng.1/scoreboard?dates=' + day).get('events', []):
             done = ((e.get('status') or {}).get('type') or {}).get('completed')
-            if not done or e['id'] in have:
+            if not done or len(have.get(e['id'], [0, []])[1]) == 2:
                 continue
             s = espn.get('eng.1/summary?event=' + e['id'])
             rosters = [{'team': (r.get('team') or {}).get('displayName'), 'formation': r.get('formation'),
