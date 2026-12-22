@@ -207,6 +207,12 @@ def main(dry):
             ledger.finals()
         except Exception as e:
             log('ledger final read failed:', e)
+        # where each starter lines up, for the predicted line-ups page (no calls)
+        try:
+            import slots
+            slots.update()
+        except Exception as e:
+            log('slots failed:', e)
     commit_state('injury state')
 
 
