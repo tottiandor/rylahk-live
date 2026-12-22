@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicted XIs</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141414;--panel:#1f1f1f;--line:#383838;--gold:#d0a732;--ink:#f6f4ee;--mute:#b3afa5;--grass:#3e8f60;--mark:#2f774d;
+--head:Anton,Impact,sans-serif;--body:'Open Sans',Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+.wrap{max-width:940px;margin:0 auto;padding:22px 16px 32px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.1}
+header{display:flex;justify-content:space-between;align-items:end;gap:8px 20px;flex-wrap:wrap;border-bottom:2px solid var(--gold);padding-bottom:12px}
+h1{font-size:40px}
+header p{color:var(--mute);font-size:14px}
+button{font:600 14px var(--body);color:var(--ink);cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.views{display:flex;gap:8px;margin:16px 0 10px}
+.views button,.clubs button{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:44px}
+.views button{padding:0 18px}
+.clubs{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:22px}
+.clubs img{width:26px;height:26px;object-fit:contain;display:block;margin:auto}
+button.on{background:var(--gold)!important;border-color:var(--gold)!important;color:#000}
+.views button:hover,.clubs button:hover{border-color:var(--gold)}
+.club{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.club img{width:52px;height:52px;object-fit:contain}
+.club h2{font-size:40px}
+.team{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:4px 28px;align-items:start}
+.team>.club,.team>.next{grid-column:1/-1}
+.next{font-size:19px;margin-bottom:8px}
+.info p{margin-bottom:16px}.info b,.next b{font-weight:700}
+.info small{display:block;font-size:14px;color:var(--mute)}
+.key{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.fx{font:700 11px/18px var(--body);width:18px;height:18px;border-radius:50%;text-align:center;color:#111;background:var(--gold);display:inline-block}
+.pitch{position:relative;aspect-ratio:1032/990;overflow:hidden;border-radius:14px;background:var(--grass)}
+.pitch>svg{position:absolute;inset:0;width:100%;height:100%}
+.p{position:absolute;transform:translate(-50%,-31px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.face{position:relative;width:62px;height:62px;border-radius:50%;border:2px solid #8cc3a3;background:#57a277}
+.face img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block}
+.face svg{width:62%;display:block;position:absolute;left:19%;top:22%}
+.face .fx{position:absolute;right:-6px;bottom:-3px}
+.p>span{margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:700;line-height:1.35;text-transform:uppercase}
+.all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.all>button{background:none;border:0;padding:0;text-align:left}
+.all h3{font-size:21px;display:flex;align-items:center;gap:8px;margin-bottom:8px}.all h3 img{width:26px;height:26px;object-fit:contain}
+.all .p{transform:translate(-50%,-22px)}.all .face{width:44px;height:44px}.all .face .fx{display:none}.all .p>span{font-size:11px;margin-top:1px}
+.all>button:hover h3{color:var(--gold)}
+@media(max-width:760px){.team{grid-template-columns:1fr;gap:4px}.info{margin-top:16px}.clubs{grid-template-columns:repeat(5,1fr)}h1,.club h2{font-size:34px}
+.team .p{transform:translate(-50%,-22px)}.team .face{width:44px;height:44px}.team .p>span{font-size:11px;margin-top:1px}.team .fx{font-size:9px;line-height:14px;width:14px;height:14px}}
+@media(max-width:600px){.all{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Predicted XIs</h1><p id="stamp">Loading the line-ups</p></header>
+<div class="views"><button data-v="team">One club</button><button data-v="all">All 20 clubs</button></div>
+<div class="clubs" id="clubs"></div>
+<main id="view"></main>
+
+</div>
+<script>
+{
+// name, shirt, sleeves
+const CLUB={ARS:['Arsenal','#d9141e','#fff'],AVL:['Aston Villa','#7a1539','#8fc3ea'],BHA:['Brighton','#1158b5','#fff'],BOU:['Bournemouth','#c4161c','#111'],
+BRF:['Brentford','#e02128','#fff'],CHE:['Chelsea','#1a3fa8','#1a3fa8'],COV:['Coventry City','#6db8e8','#6db8e8'],CRY:['Crystal Palace','#1b458f','#c4122e'],
+EVE:['Everton','#1d4bb5','#1d4bb5'],FUL:['Fulham','#f5f5f5','#1a1a1a'],HUL:['Hull City','#f2971b','#1a1a1a'],IPS:['Ipswich Town','#2257c5','#fff'],
+LEE:['Leeds United','#f7f7f7','#f7f7f7'],LIV:['Liverpool','#b80f22','#b80f22'],MCI:['Man City','#7fc0ec','#7fc0ec'],MUN:['Man United','#d81e26','#d81e26'],
+NEW:['Newcastle','#111','#f5f5f5'],NOT:["Nott'm Forest",'#dd0f22','#dd0f22'],SUN:['Sunderland','#e2202c','#f5f5f5'],TOT:['Tottenham','#f7f7f7','#152450']};
+/* Turns 11 picked names into a formation and places on the pitch.
+   Everything is decided from each man's real roles (book), never from his Fantrax position.
+   picks: [{name, pos (Fantrax, shown only), slot?}]   club: 'ARS'   fixed: a formation typed in by the editor
+   book: {players:{ARS:{"declan rice":{name, roles:[["DM",0.8],["CM",0.2]], side:0.4}}}, shapes:{ARS:["4-2-3-1"]}}
+   Returns {formation, xi:[pick in slot order], roles:[slot role], unknown:[names not in the book]} */
+const SHAPES=['4-2-3-1','4-3-3','4-4-2','4-1-4-1','4-1-2-1-2','3-4-2-1','3-4-3','3-4-1-2','3-5-2','3-1-4-2','5-3-2','5-4-1'];
+const FOLD={'ß':'ss','ø':'o','Ø':'O','æ':'ae','Æ':'AE','œ':'oe','ł':'l','Ł':'L','đ':'d','Đ':'D','ı':'i','þ':'th','ð':'d'};
+const norm=s=>String(s||'').replace(/[ßøØæÆœłŁđĐıþð]/g,c=>FOLD[c]).normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/-/g,' ').replace(/['.]/g,'').trim().split(/\s+/).join(' ');
+const linesOf=f=>[1,...String(f).split('-').map(Number)];
+/* roles a slot suits, the natural one first */
+function rolesAt(L,r,k){const n=L[r],last=L.length-1,back=L[1],end=k===0?'L':k===n-1?'R':'';
+  if(!r)return['GK'];
+  if(r===1)return n===3||!end?['CB']:[end+(n===5?'WB':'B')];
+  if(r===last)return n===3&&end?[end+'W']:['ST'];
+  if(n===1)return r===2?['DM']:['AM'];
+  if(n===2)return r===2?['DM','CM']:r===last-1?['AM',(k?'R':'L')+'W']:['CM','DM'];
+  if(n===3)return r===2?(k===1?['DM','CM']:['CM','DM']):end?[end+'W']:['AM'];
+  if(n===4)return end?[back===3?end+'WB':end+'W']:r===3?['CM','AM']:['CM','DM'];
+  return end?[end+(back===3?'WB':'W')]:k===2?['DM','CM']:['CM','AM']}
+/* x: 0 left to 100 right, y: 0 opponent's goal to 100 own goal */
+function spotsOf(f){const L=linesOf(f),out=[];
+  L.forEach((n,r)=>{const y=r?75-(r-1)*(63/(L.length-2)):91,gap=n>1?Math.min(27,78/(n-1)):0;
+    for(let k=0;k<n;k++)out.push({x:50+(k-(n-1)/2)*gap,y:y-(r&&n>3&&(k===0||k===n-1)?3:0),row:r,gk:!r,side:n>1?(k/(n-1))*2-1:0,roles:rolesAt(L,r,k)})});
+  return out}
+/* how far apart two roles are; mirrored pairs are read both ways, anything unlisted is 45 */
+const APART={'LB LWB':3,'LB CB':14,'LB RB':14,'LB LW':20,'LB RWB':17,'LWB LW':10,'LWB CB':22,'LWB RWB':12,'LWB RW':20,'CB DM':20,'CB CM':28,
+  'DM CM':4,'DM AM':18,'CM AM':9,'CM LW':18,'DM LB':24,'CM LB':26,'CM LWB':22,'AM LW':9,'AM ST':13,'LW RW':7,'LW ST':13,'CM ST':28,'DM LW':28};
+const GAP={};for(const k in APART){const[a,b]=k.split(' '),m=s=>s.replace(/^[LR](?=W|B)/,c=>c==='L'?'R':'L');for(const[x,y]of[[a,b],[m(a),m(b)]])GAP[x+' '+y]=GAP[y+' '+x]=APART[k]}
+const apart=(a,b)=>a===b?0:GAP[a+' '+b]??45;
+/* the same man under two spellings: full name, one name inside the other, or a surname only he has */
+function findMan(name,men){const n=norm(name),keys=Object.keys(men||{});if(!keys.length)return null;
+  if(men[n])return n;
+  const w=n.split(' '),inside=keys.filter(k=>{const v=k.split(' ');return w.every(x=>v.includes(x))||v.every(x=>w.includes(x))});
+  if(inside.length===1)return inside[0];
+  const last=keys.filter(k=>k.split(' ').pop()===w[w.length-1]);
+  return last.length===1?last[0]:null}
+function cost(p,man,s,last,f){
+  if(p.slot)return p.slot===s.i+1?0:1e4;
+  if((p.pos==='G')!==s.gk)return 1e4;
+  if(s.gk)return 0;
+  if(!man)return 25;                                          // not in the book: takes whatever is left
+  const top=man.roles[0][1];
+  return Math.min(...man.roles.map(([r,w])=>7*(1-w/top)+Math.min(...s.roles.map((q,i)=>apart(r,q)+i))))+2.5*Math.abs((man.side||0)-s.side)-tie(last,s,f)}
+/* where he stood lately settles near-ties only */
+function tie(last,s,f){let t=0;(last||[]).forEach(([g,n],i)=>{const o=g===f?s.i===n-1:(q=>q&&q.roles[0]===s.roles[0]&&Math.sign(q.side)===Math.sign(s.side))(spotsOf(g)[n-1]);if(o)t+=[3,1.5,1][i]});return t}
+/* cheapest way to hand 11 players 11 slots (exact, over subsets) */
+function assign(C){const N=C.length,best=new Float64Array(1<<N).fill(Infinity),from=new Int8Array(1<<N);best[0]=0;
+  for(let m=0;m<1<<N;m++){if(best[m]===Infinity)continue;let i=0;for(let b=m;b;b&=b-1)i++;
+    if(i<N)for(let j=0;j<N;j++)if(!(m>>j&1)&&best[m]+C[i][j]<best[m|1<<j]){best[m|1<<j]=best[m]+C[i][j];from[m|1<<j]=j}}
+  const at=[];for(let m=(1<<N)-1,i=N-1;i>=0;i--){at[i]=from[m];m^=1<<from[m]}
+  return{total:best[(1<<N)-1],at}}
+function place(picks,book,club,fixed){
+  if(picks.length!==11)return null;
+  const men=book.players[club]||{},rest=Object.values(book.players),used=(book.shapes||{})[club]||[];
+  const who=picks.map(p=>men[findMan(p.name,men)]||(rest.find(m=>m[norm(p.name)])||{})[norm(p.name)]);   // or he has just changed clubs
+  const L=(book.last||{})[club]||{},lasts=picks.map(p=>{const k=findMan(p.name,men),m=k&&men[k];return m?L[k]:null});
+  let win=null;
+  for(const f of fixed?[fixed]:[...new Set([...used,...SHAPES])]){
+    const S=spotsOf(f).map((s,i)=>({...s,i}));if(S.length!==11)continue;
+    const r=assign(picks.map((p,a)=>S.map(s=>cost(p,who[a],s,lasts[a],f)))),n=used.indexOf(f);
+    const total=r.total+(n<0?16:Math.min(n,3)*4);             // between equal fits, the shape the club has used
+    if(!win||total<win.total)win={total,f,S,at:r.at}}
+  if(!win||win.total>=1e4)return null;
+  const xi=[],roles=[];picks.forEach((p,a)=>{xi[win.at[a]]=p;roles[win.at[a]]=win.S[win.at[a]].roles[0]});
+  const odd=picks.filter((p,a)=>who[a]&&!win.S[win.at[a]].gk&&Math.min(...who[a].roles.flatMap(([r])=>win.S[win.at[a]].roles.map(q=>apart(r,q))))>=13).map(p=>p.name);
+  return{formation:win.f,total:win.total,xi,roles,odd,unknown:picks.filter((p,a)=>!who[a]).map(p=>p.name)}}
+const CREST={ARS:9825,AVL:10252,BHA:10204,BOU:8678,BRF:9937,CHE:8455,COV:8669,CRY:9826,EVE:8668,FUL:9879,HUL:8667,IPS:9902,LEE:8463,LIV:8650,MCI:8456,MUN:10260,NEW:10261,NOT:10203,SUN:8472,TOT:8586};
+// each man's picture, matched beforehand by club and name (photos/match_photos.py); anyone missing gets a club shirt
+const PHOTO={"ARS":{"ben white":776151,"bruno guimaraes":850354,"bukayo saka":961995,"christos tzolis":1157237,"cristhian mosquera":1298907,"david raya":562727,"declan rice":654096,"eberechi eze":818975,"ezri konsa":710159,"gabriel magalhaes":795179,"illan meslier":952029,"jurrien timber":942381,"kai havertz":749736,"kepa":317564,"martin odegaard":534670,"martin zubimendi":1031325,"max dowman":1635773,"mikel merino":574645,"myles lewis skelly":1406436,"noni madueke":1084981,"piero hincapie":1137667,"riccardo calafiori":1105912,"viktor gyokeres":664500,"william saliba":955406},"AVL":{"aaron wan bissaka":760320,"alejandro garnacho":1203665,"alysson":1656860,"amadou onana":1185748,"boubacar kamara":816325,"brian madjo":1729841,"emiliano buendia":610184,"george hemmings":1607333,"ian maatsen":966026,"ibrahim mbaye":1593857,"joao gomes":1174672,"johan manzambi":1520063,"john mcginn":356406,"lamare bogarde":1190033,"leon goretzka":343748,"marco bizot":195782,"matteo ruggeri":1051097,"matty cash":729731,"modou cisse":1714552,"nicolas jackson":1197347,"pau torres":792645,"ross barkley":215384,"tammy abraham":749661,"taylor harwood bellis":966021,"tyrone mings":419664,"victor lindelof":258269,"zion suzuki":1053679},"BHA":{"bart verbruggen":1131987,"charalampos kostoulas":1561249,"chema andres":1586552,"costinha":1079456,"diego gomez":1354561,"evan ferguson":1068482,"femi azeez":1083185,"ferdi kadioglu":774448,"georginio rutter":956925,"ibrahim osman":1215410,"jack hinshelwood":1251334,"jaouen hadjam":1178324,"jason steele":107917,"kaoru mitoma":862608,"lewis dunk":201690,"luka vuskovic":1413996,"malick yalcouye":1602352,"mats wieffer":970243,"matt oriley":866686,"maxim de cuyper":1134871,"michael svoboda":951921,"olivier boscagli":613715,"pascal gross":167008,"pascal struijk":796974,"promise david":1252132,"stefanos tzimas":1423616,"tate ferdinand":1727943,"yankuba minteh":1400227,"yasin ayari":1168311,"zadok yohanna":1782648},"BOU":{"adam smith":160447,"adrien truffert":1177358,"alex scott":1233655,"alex toth":1449690,"alvaro rodriguez":1327406,"amine adli":1079557,"antonio silva":1292092,"bafode diakite":979752,"ben doak":1324871,"daniel jebbison":1253827,"david brooks":674014,"djordje petrovic":1067256,"eli kroupi":1460534,"evanilson":1098096,"fraser forster":95336,"james hill":959407,"juanlu sanchez":1158512,"julian araujo":1027447,"julio soler":1358655,"justin kluivert":794253,"lewis cook":562724,"mack allan":2251528,"marcus tavernier":789630,"max aarons":956621,"michele di gregorio":766062,"rayan":1478295,"ryan christie":439369,"tyler adams":729769,"veljko milosavljevic":1666977},"BRF":{"aaron hickey":1002039,"antoni milambo":1276312,"benjamin fredrick":1478706,"callum wilson":184321,"caoimhin kelleher":776689,"dango ouattara":1250253,"ehor yarmolyuk":1157236,"el hadji malick diouf":1451265,"ellery balcombe":806579,"fabio carvalho":963965,"gustavo nunes":1516030,"hakon valdimarsson":850962,"igor thiago":1302005,"jaidon anthony":1171140,"jannik schuster":1572340,"josh dasilva":759566,"keane lewis potter":1010426,"kevin schade":1083796,"kim ji soo":1341538,"kristoffer ajer":552718,"mamadou sangare":1185211,"mathias jensen":650616,"michael kayode":1429912,"mikkel damsgaard":888912,"nathan collins":961306,"rico henry":562892,"sepp van den berg":919435,"vitaly janelt":688273},"CHE":{"aaron anselmino":1494947,"cole palmer":1096353,"danny welbeck":113836,"emiliano martinez":268375,"emmanuel emegha":1183148,"estevao":1580774,"gabriel slonina":1031220,"geovany quenda":1530314,"jamie gittens":1113692,"joao pedro":1021382,"jordan henderson":156008,"jorrel hato":1413846,"josh acheampong":1400216,"levi colwill":1096400,"malo gusto":1197250,"marco palestra":1473806,"maxence lacroix":950485,"mike penders":1319972,"moises caicedo":1137668,"morgan rogers":883080,"pedro neto":843040,"pep chavarria":988805,"reece james":807729,"romeo lavia":1190867,"teddy sharman lowe":1117871,"valentin barco":1272440,"wesley fofana":917802},"COV":{"aurele amenda":1257648,"ben wilson":302783,"bobby thomas":1161885,"brandon thomas asante":776184,"caleb yirenkyi":1615927,"carl rushworth":1187236,"daniel bentley":189103,"ellis simms":982284,"ephron mason clark":798654,"ethan pinnock":711357,"frank onyeka":856685,"gustavo hamer":775355,"haji wright":848268,"jack rudoni":1030830,"jake bidwell":191174,"jay da silva":759814,"joel latibeaudiere":863822,"josh eccles":962000,"kaine hayden":1089686,"loum tchaouna":1283034,"luke woolfenden":866688,"matt grimes":478357,"milan van ewijk":1074750,"sidiki cherif":1524069,"stephen mfuni":1613300,"taiwo awoniyi":643717,"tatsuhiro sakamoto":1025603,"victor torp":845985,"yann gboho":955411},"CRY":{"adam wharton":1296650,"anan khalaili":1477878,"axel disasi":696646,"ben chilwell":672469,"chadi riad":1187506,"cheick doucoure":951954,"chris richards":950829,"daichi kamada":621515,"dario osorio":1329007,"dean henderson":719330,"dwight mcneil":939542,"eddie nketiah":860920,"evann guessand":1087966,"honest ahanor":1669629,"ismaila sarr":771294,"jaydee canvot":1664722,"jean philippe mateta":706297,"jefferson lerma":466672,"jorgen strand larsen":821100,"oscar mingueza":952095,"quinten timber":970563,"remi matthews":562726,"takehiro tomiyasu":664444,"tyrick mitchell":1120224,"walter benitez":448897,"will hughes":295067,"yeremy pino":1047676,"zavier gozo":1455818},"EVE":{"ainsley maitland niles":604089,"brennan johnson":1076756,"carlos alcaraz":1128965,"christian norgaard":266520,"harrison armstrong":1559637,"hayden hackney":982394,"jack grealish":312765,"jake obrien":1098607,"james garner":950474,"james tarkowski":243138,"jarrad branthwaite":1030829,"jordan pickford":303919,"kiernan dewsbury hall":886016,"mark travers":731855,"merlin rohl":1210384,"michael keane":290410,"thierno barry":1398392,"tom king":581530,"tyler dibling":1292833,"tyrique george":1424875,"vitalii mykolenko":874025},"FUL":{"alex iwobi":604785,"antonee robinson":662428,"benjamin lecomte":210114,"bernd leno":215168,"calvin bassey":877401,"cesar palacios":1403691,"david affengruber":1073980,"emile smith rowe":889534,"gonzalo garcia":1413847,"harrison reed":502420,"hugo larsson":1339269,"joachim andersen":503659,"jonah kusi asare":1532672,"jorge cuenca":821728,"joshua king":1422593,"kenny tete":469804,"kevin":1318400,"manuel angel":1508427,"oscar bobb":1113790,"rodrigo muniz":1128945,"ryan sessegnon":773991,"sander berge":540963,"shea charles":1281452,"timothy castagne":465750,"tom cairney":182962},"HUL":{"abdulkadir omur":704138,"brooke norton cuffy":1214915,"charlie hughes":1331703,"christos mouzakitis":1574198,"darko gyabi":1125874,"dillon phillips":518500,"eliot matazo":1178514,"elliot stroud":1272349,"hidemasa morita":915102,"ilyas ansah":1515977,"jack butland":288880,"jens hjerto dahl":1377949,"joe gelhardt":956161,"john egan":295062,"kieran dowell":605262,"konstantinos tzolakis":1072068,"lewie coyle":709148,"lucas gourna douath":1137106,"lucas herrington":1686118,"matt crooks":280507,"matt targett":538112,"mohamed ali cho":1180718,"mohamed belloumi":1231090,"nobel mendy":1428427,"oliver mcburnie":509151,"oscar zambrano":1356264,"paddy mcnair":575780,"regan slater":807930,"robinio vaz":1705134,"ryan giles":933635,"semi ajayi":410836,"sorba thomas":812982,"tim iroegbunam":1203512},"IPS":{"abdoul ouattara":1343053,"abdul fatawu":1265626,"alex palmer":643228,"anis mehmeti":1198007,"azor matusiwa":797594,"cedric kipre":760398,"christian walton":512013,"chuba akpom":413158,"daizen maeda":728765,"dara oshea":789578,"darnell furlong":609733,"david button":111027,"emersonn":1320949,"exequiel palacios":693599,"florentino":793255,"issa diop":696443,"jack clarke":914402,"jack taylor":789507,"jacob greaves":1079103,"jaden philogene":1089645,"julio enciso":1073742,"kasey mcateer":1113915,"kjell scherpen":796398,"leif davis":980381,"marcelino nunez":1129081,"sasa lukic":556972,"sindre egeli":1307961,"zian flemming":873559},"LEE":{"alex cairns":279481,"anton stach":881735,"ao tanaka":935728,"brenden aaronson":952322,"daniel james":717176,"dominic calvert lewin":612150,"ethan ampadu":780432,"gabriel gudmundsson":744494,"harry wilson":494417,"ilia gruev":1080983,"jaka bijol":861805,"james justin":710158,"james trafford":1187213,"jayden bogle":789646,"jean matteo bahoya":1393672,"joe rodon":717174,"lukas nmecha":861197,"melvin bard":1092403,"michael zetterer":432435,"nico elvedi":517346,"noah okafor":915797,"sean longstaff":820024,"tarik muharemovic":1250485},"LIV":{"alexander isak":690107,"alexis mac allister":831489,"alisson becker":319784,"bradley barcola":1297165,"cody gakpo":806552,"conor bradley":1113690,"dominik szoboszlai":846005,"federico chiesa":784510,"florian wirtz":1152455,"freddie woodman":582276,"giorgi mamardashvili":948800,"giovanni leoni":1609209,"harvey davies":1236818,"hugo ekitike":1197030,"james mcconnell":1231075,"jeremie frimpong":966018,"jeremy jacquet":1473534,"joseph gomez":568571,"konstantinos tsimikas":671529,"louie koumas":1364042,"luke chambers":1249634,"milos kerkez":1195281,"rio ngumoha":1597668,"ronald araujo":921253,"ryan gravenberch":956683,"treymaurice nyoni":1436258,"victor munoz":1553105,"virgil van dijk":209405,"vitezslav jaros":1068920,"wataru endo":202643},"MCI":{"abdukodir khusanov":1362998,"allan":1721789,"antoine semenyo":933576,"ayyoub bouaddi":1561552,"elliot anderson":1089691,"enzo fernandez":1137705,"erling haaland":737066,"geronimo rulli":245555,"gianluigi donnarumma":618878,"iliman ndiaye":965764,"jeremy doku":942368,"joshua wilson esbrand":1187225,"josko gvardiol":1070712,"marc guehi":844425,"marcus bettinelli":363357,"mateo kovacic":239219,"matheus nunes":955529,"nico oreilly":1300526,"phil foden":815006,"rayan ait nouri":933845,"rayan cherki":1104053,"rico lewis":1288450,"ruben dias":614006,"ryan mcaidoo":1680328,"vitor reis":1580952},"MUN":{"amad diallo":1070052,"andrey santos":1372921,"ayden heaven":1559639,"benjamin sesko":1073977,"bruno fernandes":422685,"bryan mbeumo":923312,"carlos baleba":1352713,"dermot mee":1367699,"diogo dalot":751550,"harry amass":1430832,"harry maguire":255610,"jack fletcher":1575707,"joshua zirkzee":950830,"karl darlow":163604,"kobbie mainoo":1292810,"leny yoro":1358581,"lisandro martinez":847983,"luke shaw":362694,"manuel ugarte":1035614,"marcus rashford":696365,"mason mount":750032,"matheus cunha":863098,"matthijs de ligt":769895,"noussair mazraoui":775539,"patrick dorgu":1526560,"senne lammens":1178602,"shea lacey":1436260,"tom heaton":24155,"tyler fletcher":1676985,"youri tielemans":465960},"NEW":{"aladji bamba":1695681,"amar dedic":958010,"anthony elanga":1050166,"bazoumana toure":1624586,"dan burn":188058,"ewen jaouen":1438570,"fabian schar":189982,"harvey barnes":760359,"jacob murphy":521148,"jacob ramsey":1021929,"joe willock":860975,"joelinton":535936,"lewis hall":1197655,"lewis miley":1296763,"lukas hornicek":1186978,"malick thiaw":1137407,"mark gillespie":195668,"matias fernandez pardo":1444231,"nick pope":280484,"nico gonzalez":1280132,"sean steur":1643770,"sven botman":956682,"valentino livramento":1107910,"william osula":1258092,"yoane wissa":666857},"NOT":{"arnaud kalimuendo":1095445,"callum hudson odoi":846383,"chris wood":169719,"dan ndoye":1022649,"daniel munoz":859282,"ibrahim sangare":795371,"igor jesus":1082102,"jair cunha":1391209,"james mcatee":1107648,"john victor":749834,"liam delap":1113903,"luca netz":1155130,"matz sels":181069,"morgan gibbs white":789502,"murillo":1458711,"neco williams":1078788,"nicolas dominguez":827315,"nicolo savona":1622290,"nikola milenkovic":766611,"ola aina":682548,"ousmane diomande":1425182,"ryan yates":775614,"steven benda":887969,"xaver schlager":620027},"SUN":{"abdoullah ba":1239583,"ajibola alese":963940,"alan browne":434498,"brian brobbey":940446,"chemsdine talbi":1368654,"chris rigg":1327319,"danny ballard":974268,"dayann methalie":1664716,"enzo le fee":1049999,"granit xhaka":207236,"habib diarra":1285866,"jocelin ta bi":1690655,"juan angulo":1829355,"jules ahoka":1811265,"kevin danso":754126,"luke onien":480253,"malick fofana":1364069,"melker ellborg":1186615,"nilson angulo":1287010,"noah sadiki":1359649,"nordi mukiele":602304,"omar alderete":751998,"reinildo":600524,"robin roefs":1125720,"romaine mundle":1123947,"simon moore":180646,"thomas meunier":277771,"trai hume":1067763,"tymur tutierov":1421003,"wilson isidor":887703},"TOT":{"andrew robertson":357880,"antonin kinsky":1341475,"archie gray":1323305,"ben davies":276121,"brandon austin":862993,"conor gallagher":966027,"dejan kulusevski":935379,"destiny udogie":1052898,"dominic solanke":591734,"james maddison":493165,"jan paul van hecke":974618,"luca williams barnett":1636112,"lucas bergvall":1386775,"marcos senesi":785411,"martin dubravka":72241,"mateus fernandes":1356312,"mathys tel":1288111,"micky van de ven":1097466,"mohammed kudus":891743,"mykhailo mudryk":976506,"omar marmoush":839204,"pedro porro":941573,"richarlison":654908,"rodrigo bentancur":620618,"sandro tonali":867414,"savio":1174337,"tosin adarabioyo":683402,"wilson odobert":1341387,"xavi simons":1173787}};
+const PIC='https://images.fotmob.com/image_resources/';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NICK={'gabriel magalhaes':'Gabriel','alisson becker':'Alisson','joao pedro':'João Pedro','abdul fatawu':'Fatawu'};
+const short=n=>{if(NICK[norm(n)])return NICK[norm(n)];const w=n.split(/\s+/);let i=w.length-1;while(i>1&&/^(van|de|der|den|da|dos|di|le|el|mac)$/i.test(w[i-1]))i--;return w.slice(i).join(' ')};
+let extra={},teams={},codes=[],club='',view='team';
+const MARKS='<svg viewBox="0 0 1032 990" fill="none" stroke="#2f774d" stroke-width="11" aria-hidden="true"><path d="M86 990V165H946V990M228 165V435H804V165M378 165V250H654V165M388 435a150 150 0 0 0 256 0M364 990a158 158 0 0 1 304 0"/></svg>';
+const shirt=(c,gk)=>{const b=gk?'#d0a732':CLUB[c][1],s=gk?'#d0a732':CLUB[c][2];
+ return `<svg viewBox="0 0 40 36" stroke="#000" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path fill="${s}" d="M12 2 5 5 1 15 8 18 11 12ZM28 2 35 5 39 15 32 18 29 12Z"/><path fill="${b}" d="M12 2Q20 9 28 2L30 7V34H10V7Z"/></svg>`};
+const tag=p=>/^[GDMF]$/.test(p.pos)?`<i class="fx" title="Fantrax position">${p.pos}</i>`:'';
+const crest=c=>`<img src="${PIC}logo/teamlogo/${CREST[c]}.png" alt="" onerror="this.remove()">`;
+const photo=(c,p)=>{const k=findMan(p.name,extra.men[c]),n=norm(p.name);if(k)return(PHOTO[c]||{})[k];const o=Object.values(PHOTO).find(x=>x[n]);return o&&o[n]};   // or he has just changed clubs
+const face=(c,p,gk)=>{const id=photo(c,p);return shirt(c,gk)+(id?`<img src="${PIC}playerimages/${id}.png" alt="" loading="lazy" onload="this.previousElementSibling.remove()" onerror="this.remove()">`:'')};
+/* keeper at the top and the team's left on the right-hand side, as on the team sheet */
+const pitch=c=>{const t=teams[c],L=linesOf(t.formation);let i=0;
+ return `<div class="pitch">${MARKS}${L.map((n,r)=>Array.from({length:n},(_,k)=>{const p=t.xi[i++];
+  return `<div class="p" style="left:${100*(n-k-.5)/n}%;top:${14+r*73/(L.length-1)}%;width:${Math.min(32,100/n-.5)}%"><div class="face">${face(c,p,!r)}${tag(p)}</div><span title="${esc(p.name)}">${esc(short(p.name))}</span></div>`}).join('')).join('')}</div>`};
+/* Out, Doubts, Banned */
+const men=(t,l)=>`<p><b>${t}:</b> ${l&&l.length?l.map(m=>esc(m.name)+(m.why?`<small>${esc(m.why)}</small>`:'')).join(''):'None'}</p>`;
+function draw(){
+ document.querySelectorAll('.views button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ $('clubs').innerHTML=codes.map(c=>`<button data-c="${c}" aria-label="${esc(CLUB[c][0])}" title="${esc(CLUB[c][0])}" class="${view==='team'&&c===club?'on':''}">${crest(c)}</button>`).join('');
+ if(view==='team'){const f=(extra.next||{})[club],n=extra.news&&(extra.news[club]||{});
+  $('view').innerHTML=`<div class="team"><div class="club">${crest(club)}<h2>${esc(CLUB[club][0])}</h2></div>${f?`<p class="next"><b>Next match:</b> ${esc(f)}</p>`:''}${pitch(club)}<div class="info"><p><b>Formation:</b> ${esc(teams[club].formation)}</p>${n?men('Out',n.out)+men('Doubts',n.doubt)+men('Banned',n.banned):''}<p class="key"><i class="fx">M</i> shows his Fantrax position</p></div></div>`}
+ else $('view').innerHTML=`<div class="all">${codes.map(c=>`<button data-c="${c}"><h3>${crest(c)}${esc(CLUB[c][0])}</h3>${pitch(c)}</button>`).join('')}</div>`;
+ try{parent.postMessage({type:'tds-lineups-height',height:document.documentElement.scrollHeight},'*')}catch(_){}}
+/* d: {gameweek, updated, rows:[{name,pos,team,slot?,formation?}], book, next?:{ARS:"Fulham (H)"}, news?:{ARS:{out:[{name,why}],doubt,banned}}} from the Wix page */
+function load(d){
+ extra={next:d.next,news:d.news,men:d.book.players};const by={};d.rows.forEach(r=>{if(CLUB[r.team])(by[r.team]??=[]).push(r)});
+ teams={};const missing=[];
+ for(const c in CLUB){const p=by[c]||[],t=place(p,d.book,c,(p.find(r=>r.formation)||{}).formation);t?teams[c]=t:missing.push(CLUB[c][0])}
+ codes=Object.keys(teams).sort((a,b)=>CLUB[a][0].localeCompare(CLUB[b][0]));
+ if(!codes.length){$('stamp').textContent='The line-ups are being updated. Please check back soon.';$('view').innerHTML='';return}
+ if(!teams[club])club=codes[0];
+ const u=new Date(d.updated);
+ $('stamp').textContent=`Gameweek ${d.gameweek}`+(isNaN(u)?'':`, last updated ${u.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`)+(missing.length?`. Being updated: ${missing.join(', ')}`:'');
+ draw()}
+$('clubs').onclick=$('view').onclick=e=>{const b=e.target.closest('[data-c]');if(b){club=b.dataset.c;view='team';draw()}};
+document.querySelector('.views').onclick=e=>{if(e.target.dataset.v&&codes.length){view=e.target.dataset.v;draw()}};
+addEventListener('message',e=>{if(e.data&&e.data.type==='tds-lineups')load(e.data)});
+try{parent.postMessage({type:'tds-lineups-ready'},'*')}catch(_){}
+/*SAMPLE*/
+}
+</script>
+</body>
+</html>
