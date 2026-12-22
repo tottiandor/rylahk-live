@@ -119,6 +119,7 @@ export const getPublicText = webMethod(Permissions.Anyone, async () => {
     out.push(`${NAMES[c]} predicted lineup, ${gw}`);
     if (game) out.push(`Next match: ${game}`);
     const mine = d.rows.filter(r => r.team === c), t = place(mine, d.book, c, (mine.find(r => r.formation) || {}).formation);
+    if (t && t.broken.length) console.warn(`lineups: ${c}, position not kept for ${t.broken.join(", ")}`);
     if (t) {
       let i = 0;
       const rows = linesOf(t.formation).map(n => t.xi.slice(i, i += n).map(p => p.name).join(", "));

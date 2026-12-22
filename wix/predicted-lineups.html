@@ -109,15 +109,22 @@ const TYPED={LB:'LB',RB:'RB',LWB:'LWB',RWB:'RWB',CB:'CB',DM:'DM',CM:'CM',AM:'AM'
   LM:'LW LWB',RM:'RW RWB',LF:'LW',RF:'RW',LEFTBACK:'LB',RIGHTBACK:'RB',LEFTWINGBACK:'LWB',RIGHTWINGBACK:'RWB',CENTREBACK:'CB',CENTERBACK:'CB',LEFTWING:'LW',RIGHTWING:'RW',LEFTWINGER:'LW',RIGHTWINGER:'RW',STRIKER:'ST',DEFENSIVEMIDFIELDER:'DM',CENTRALMIDFIELDER:'CM',ATTACKINGMIDFIELDER:'AM'};
 function typed(p){const k=String(p.role||'').split(/[\/,;&+(]/)[0].toUpperCase().replace(/[^A-Z]/g,''),r=TYPED[k];
   return r?[r.split(' '),/^L/.test(k)?-.6:/^R/.test(k)?.6:null]:null}
+/* does this spot match what the editor typed? DM and CM count as the same job, so do full-back and wing-back */
+const fits=(t,s)=>!s.gk&&Math.min(...t[0].map(r=>apart(r,s.roles[0])))<7&&!(t[0][1]&&/^[LR]B$/.test(s.roles[0]));
 function cost(p,man,s,last,f){
   if(p.slot)return p.slot===s.i+1?0:1e4;
   if((p.pos==='G')!==s.gk)return 1e4;
   if(s.gk)return 0;
-  if(!man)return 25;                                          // not in the book: takes whatever is left
-  const t=typed(p),off=t&&(Math.min(...t[0].map(r=>apart(r,s.roles[0])))>=7||t[0][1]&&/^[LR]B$/.test(s.roles[0]))?60:0;   // what the editor typed outweighs everything else
+  /* typed positions win. One is only broken when no formation can hold them all or two men claim one spot (the less natural
+     one moves); between several CBs or CMs his usual side and role decide */
+  const t=typed(p),own=man?natural(man,s,last,f):25;
+  if(!t)return own;
+  if(!fits(t,s))return 1000+own;
+  return 2*Math.min(...t[0].map(r=>apart(r,s.roles[0])))+(t[1]===null?0:6*Math.abs(t[1]-s.side))+.3*own}
+function natural(man,s,last,f){
   const top=man.roles[0][1],at=(r,w)=>7*(1-w/top)+Math.min(...s.roles.map((q,i)=>apart(r,q)+i));
   const done=man.roles.some(([r])=>s.roles.some(q=>apart(r,q)<=4));   // a job he has really done beats one he never has
-  return off+(done?0:10)+Math.min(...man.roles.map(([r,w])=>at(r,w)))+2.5*Math.abs((man.side||0)-s.side)-tie(last,s,f)}
+  return(done?0:10)+Math.min(...man.roles.map(([r,w])=>at(r,w)))+2.5*Math.abs((man.side||0)-s.side)-tie(last,s,f)}
 /* his locked roles, plus whatever he played in his last three starts */
 function withRecent(man,last){if(!man||!last)return man;const roles=man.roles.map(x=>[...x]);
   last.forEach(([f,n],i)=>{const s=spotsOf(f)[n-1];if(!s||s.gk)return;const r=s.roles[0],w=[.15,.1,.07][i],h=roles.find(x=>x[0]===r);h?h[1]+=w:roles.push([r,w])});
@@ -135,17 +142,18 @@ function place(picks,book,club,fixed){
   const men=book.players[club]||{},rest=Object.values(book.players),used=(book.shapes||{})[club]||[];
   const who=picks.map(p=>men[findMan(p.name,men)]||(rest.find(m=>m[norm(p.name)])||{})[norm(p.name)]);   // or he has just changed clubs
   const L=(book.last||{})[club]||{},lasts=picks.map(p=>{const k=findMan(p.name,men);return k&&L[k]||null});
-  who.forEach((m,a)=>{const t=typed(picks[a]);if(t){who[a]={roles:t[0].map(r=>[r,1]),side:t[1]??(m&&m.side||0)};lasts[a]=null}else who[a]=withRecent(m,lasts[a])});
+  who.forEach((m,a)=>{who[a]=withRecent(m,lasts[a])});
   let win=null;
   for(const f of fixed?[fixed]:[...new Set([...used,...SHAPES])]){
     const S=spotsOf(f).map((s,i)=>({...s,i}));if(S.length!==11)continue;
     const r=assign(picks.map((p,a)=>S.map(s=>cost(p,who[a],s,lasts[a],f)))),n=used.indexOf(f);
     const total=r.total+(n<0?16:Math.min(n,3)*4);             // between equal fits, the shape the club has used
     if(!win||total<win.total)win={total,f,S,at:r.at}}
-  if(!win||win.total>=1e4)return null;
+  if(!win||win.total>=1e5||picks.some((p,a)=>(p.pos==='G')!==win.S[win.at[a]].gk))return null;
   const xi=[],roles=[];picks.forEach((p,a)=>{xi[win.at[a]]=p;roles[win.at[a]]=win.S[win.at[a]].roles[0]});
   const odd=picks.filter((p,a)=>who[a]&&!win.S[win.at[a]].gk&&Math.min(...who[a].roles.flatMap(([r])=>win.S[win.at[a]].roles.map(q=>apart(r,q))))>=13).map(p=>p.name);
-  return{formation:win.f,total:win.total,xi,roles,odd,unknown:picks.filter((p,a)=>!who[a]).map(p=>p.name)}}
+  const broken=picks.filter((p,a)=>{const t=typed(p);return t&&!win.S[win.at[a]].gk&&!fits(t,win.S[win.at[a]])}).map(p=>p.name);   // typed positions it could not keep
+  return{formation:win.f,broken,total:win.total,xi,roles,odd,unknown:picks.filter((p,a)=>!who[a]).map(p=>p.name)}}
 /*END PLACE*/
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const NICK={'gabriel magalhaes':'Gabriel','alisson becker':'Alisson','joao pedro':'João Pedro','abdul fatawu':'Fatawu'};
