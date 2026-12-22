@@ -59,7 +59,7 @@ async function getSlots() {
   return slots;
 }
 
-// next opponent and who is out, from the official fantasy game; the pitches still show if this fails
+// next opponent, from the official fantasy game; the pitches still show if this fails
 const FPL = "https://fantasy.premierleague.com/api/", CODE = { BRE: "BRF", NFO: "NOT" };
 async function matchday(gw) {
   try {
@@ -68,15 +68,11 @@ async function matchday(gw) {
       if (!r.ok) throw new Error("FPL answered " + r.status);
       return r.json();
     }));
-    const team = {}, next = {}, news = {};
+    const team = {}, next = {};
     boot.teams.forEach(t => { team[t.id] = { name: t.name, code: CODE[t.short_name] || t.short_name }; });
     const add = (a, b, side) => { const c = team[a].code; next[c] = (next[c] ? next[c] + ", " : "") + `${team[b].name} (${side})`; };
     games.forEach(g => { add(g.team_h, g.team_a, "H"); add(g.team_a, g.team_h, "A"); });
-    boot.elements.forEach(e => {
-      const list = { i: "out", d: "doubt", s: "banned" }[e.status];
-      if (list) ((news[team[e.team].code] ??= {})[list] ??= []).push({ name: e.web_name, why: e.news });
-    });
-    return { next, news };
+    return { next };
   } catch (e) {
     console.error("lineups, matchday:", e.message);
     return {};
@@ -113,14 +109,13 @@ export const getLineups = webMethod(Permissions.Anyone, latest);
 const NAMES = { ARS: "Arsenal", AVL: "Aston Villa", BHA: "Brighton", BOU: "Bournemouth", BRF: "Brentford", CHE: "Chelsea", COV: "Coventry City",
   CRY: "Crystal Palace", EVE: "Everton", FUL: "Fulham", HUL: "Hull City", IPS: "Ipswich Town", LEE: "Leeds United", LIV: "Liverpool", MCI: "Man City",
   MUN: "Man United", NEW: "Newcastle", NOT: "Nottingham Forest", SUN: "Sunderland", TOT: "Tottenham" };
-const people = l => l.map(m => m.name + (m.why ? ` (${m.why.replace(/\.$/, "")})` : "")).join(", ");
 
 // the same line-ups as real text, so search engines and AI assistants can read it
 export const getPublicText = webMethod(Permissions.Anyone, async () => {
   const d = await latest(), gw = "Gameweek " + d.gameweek;
   const day = d.updated && new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const clubs = Object.keys(NAMES).sort((a, b) => NAMES[a].localeCompare(NAMES[b])).map(c => {
-    const game = d.next && d.next[c], news = d.news && (d.news[c] || {}), out = [];
+    const game = d.next && d.next[c], out = [];
     out.push(`${NAMES[c]} predicted lineup, ${gw}`);
     if (game) out.push(`Next match: ${game}`);
     const mine = d.rows.filter(r => r.team === c), t = place(mine, d.book, c, (mine.find(r => r.formation) || {}).formation);
@@ -130,12 +125,10 @@ export const getPublicText = webMethod(Permissions.Anyone, async () => {
       out.push(`Formation: ${t.formation}`, `Goalkeeper: ${rows[0]}`, `Defence: ${rows[1]}`,
         `Midfield: ${rows.slice(2, -1).join(", ")}`, `Attack: ${rows[rows.length - 1]}`);
     }
-    if (news) out.push(`Out: ${people(news.out || []) || "none"}`, `Doubts: ${people(news.doubt || []) || "none"}`,
-      ...(news.banned ? [`Suspended: ${people(news.banned)}`] : []));
     return out.join("\n");
   });
   const title = `Premier League Predicted Lineups, ${gw} | The Draft Society`;
-  const description = `Predicted lineups for all 20 Premier League clubs in ${gw}, with formations, injuries, doubts and suspensions.`;
+  const description = `Predicted lineups for all 20 Premier League clubs in ${gw}, with formations and full starting XIs.`;
   return {
     title, description,
     text: `Premier League predicted lineups, ${gw}. ${description}${day ? ` Last updated ${day}.` : ""}\n\n` + clubs.join("\n\n"),

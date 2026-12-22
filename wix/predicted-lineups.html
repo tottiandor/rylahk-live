@@ -26,12 +26,9 @@ button.on{background:var(--gold)!important;border-color:var(--gold)!important;co
 .club{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .club svg{width:50px}.club svg,.all h3 svg{stroke:#8a8a8a}
 .club h2{font-size:40px}
-.team{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:4px 28px;align-items:start}
-.team>.club,.team>.next{grid-column:1/-1}
-.next{font-size:19px;margin-bottom:8px}
-.info p{margin-bottom:16px}.info b,.next b{font-weight:700}
-.info small{display:block;font-size:14px;color:var(--mute)}
-.key{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.team{max-width:670px;margin:0 auto}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;font-size:19px;margin-bottom:12px}.next b{font-weight:700}
+.key{font-size:14px;color:var(--mute);margin-top:12px}
 .fx{font:700 11px/18px var(--body);width:18px;height:18px;border-radius:50%;text-align:center;color:#111;background:var(--gold);display:inline-block}
 .pitch{position:relative;aspect-ratio:1032/990;overflow:hidden;border-radius:14px;background:var(--grass)}
 .pitch>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -48,7 +45,7 @@ button.on{background:var(--gold)!important;border-color:var(--gold)!important;co
 .all h3{font-size:21px;display:flex;align-items:center;gap:8px;margin-bottom:8px}.all h3 svg{width:26px}
 .all .p{transform:translate(-50%,-22px)}.all .face{width:44px;height:44px}.all .face .fx{display:none}.all .p>span{font-size:11px;margin-top:1px}
 .all>button:hover h3{color:var(--gold)}
-@media(max-width:760px){.team{grid-template-columns:1fr;gap:4px}.info{margin-top:16px}.clubs{grid-template-columns:repeat(5,1fr)}h1,.club h2{font-size:34px}
+@media(max-width:760px){.next{font-size:17px}.clubs{grid-template-columns:repeat(5,1fr)}h1,.club h2{font-size:34px}
 .team .p{transform:translate(-50%,-22px)}.team .face{width:44px;height:44px}.team .p>span{font-size:11px;margin-top:1px}.team .fx{font-size:9px;line-height:14px;width:14px;height:14px}}
 @media(max-width:600px){.all{grid-template-columns:1fr}.pitch{aspect-ratio:3/4}.team .p,.all .p{transform:translate(-50%,-20px)}.team .face,.all .face{width:40px;height:40px}.team .p>span,.all .p>span{font-size:10.5px;margin-top:0}}
 </style>
@@ -173,19 +170,17 @@ const checks=()=>{const all=codes.flatMap(c=>flags(c).filter(Boolean).map(f=>({.
 const pitch=c=>{const t=teams[c],L=linesOf(t.formation),F=extra.check?flags(c):[];let i=0;
  return `<div class="pitch">${MARKS}${L.map((n,r)=>Array.from({length:n},(_,k)=>{const f=F[i],p=t.xi[i++];
   return `<div class="p" style="left:${100*(n-k-.5)/n}%;top:${14+r*73/(L.length-1)}%;width:${Math.min(32,100/n-.5)}%"><div class="face${f?` f${f.lvl}`:''}">${shirt(c,!r)}${tag(p)}</div><span title="${esc(p.name)}">${esc(short(p.name))}</span></div>`}).join('')).join('')}</div>`};
-/* Out, Doubts, Banned */
-const men=(t,l)=>`<p><b>${t}:</b> ${l&&l.length?l.map(m=>esc(m.name)+(m.why?`<small>${esc(m.why)}</small>`:'')).join(''):'None'}</p>`;
 function draw(){
  document.querySelectorAll('.views button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  $('clubs').innerHTML=codes.map(c=>`<button data-c="${c}" aria-label="${esc(CLUB[c][0])}" title="${esc(CLUB[c][0])}" class="${view==='team'&&c===club?'on':''}">${c}</button>`).join('');
  $('check').innerHTML=extra.check?checks():'';
- if(view==='team'){const f=(extra.next||{})[club],n=extra.news&&(extra.news[club]||{});
-  $('view').innerHTML=`<div class="team"><div class="club">${shirt(club)}<h2>${esc(CLUB[club][0])}</h2></div>${f?`<p class="next"><b>Next match:</b> ${esc(f)}</p>`:''}${pitch(club)}<div class="info"><p><b>Formation:</b> ${esc(teams[club].formation)}</p>${n?men('Out',n.out)+men('Doubts',n.doubt)+men('Banned',n.banned):''}<p class="key"><i class="fx">M</i> shows his Fantrax position</p></div></div>`}
+ if(view==='team'){const f=(extra.next||{})[club];
+  $('view').innerHTML=`<div class="team"><div class="club">${shirt(club)}<h2>${esc(CLUB[club][0])}</h2></div><p class="next">${f?`<span><b>Next match:</b> ${esc(f)}</span>`:''}<span><b>Formation:</b> ${esc(teams[club].formation)}</span></p>${pitch(club)}<p class="key"><i class="fx">M</i> shows his Fantrax position</p></div>`}
  else $('view').innerHTML=`<div class="all">${codes.map(c=>`<button data-c="${c}"><h3>${shirt(c)}${esc(CLUB[c][0])}</h3>${pitch(c)}</button>`).join('')}</div>`;
  try{parent.postMessage({type:'tds-lineups-height',height:document.documentElement.scrollHeight},'*')}catch(_){}}
-/* d: {gameweek, updated, rows:[{name,pos,team,slot?,formation?}], book, next?:{ARS:"Fulham (H)"}, news?:{ARS:{out:[{name,why}],doubt,banned}}} from the Wix page */
+/* d: {gameweek, updated, rows:[{name,pos,team,slot?,formation?}], book, next?:{ARS:"Fulham (H)"}} from the Wix page */
 function load(d){
- extra={next:d.next,news:d.news,check:d.check,book:d.book};const by={};d.rows.forEach(r=>{if(CLUB[r.team])(by[r.team]??=[]).push(r)});
+ extra={next:d.next,check:d.check,book:d.book};const by={};d.rows.forEach(r=>{if(CLUB[r.team])(by[r.team]??=[]).push(r)});
  teams={};const missing=[];
  for(const c in CLUB){const p=by[c]||[],t=place(p,d.book,c,(p.find(r=>r.formation)||{}).formation);t?teams[c]=t:missing.push(CLUB[c][0])}
  codes=Object.keys(teams).sort((a,b)=>CLUB[a][0].localeCompare(CLUB[b][0]));
