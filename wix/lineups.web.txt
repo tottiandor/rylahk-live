@@ -1,0 +1,142 @@
+// Wix backend file: backend/lineups.web.js
+// Reads this week's predicted starters from Airtable, for the pitches and as plain text. Open to everyone (TDS, 22 Dec 2026).
+import { Permissions, webMethod } from "wix-web-module";
+import { fetch } from "wix-fetch";
+import { secrets } from "wix-secrets-backend.v2";
+import { elevate } from "wix-auth";
+import { place, linesOf } from "backend/place";
+
+const BASE = "BASE_ID";                 // The Draft Society 26/27: change each season
+const SLOTS = "https://raw.githubusercontent.com/tottiandor/rylahk-live/main/state/slots.json";
+const FRESH = 2 * 60 * 1000;                      // Evan's edits show within two minutes
+const TABLES_FRESH = 60 * 60 * 1000;              // a new GW table is noticed within the hour
+
+let cache = null, cacheAt = 0, tables = null, tablesAt = 0, slots = null, slotsAt = 0;
+
+async function airtable(path) {
+  const s = await elevate(secrets.getSecretValue)("AIRTABLE_TOKEN");
+  const token = (s && s.value) || s;             // the docs and the API disagree on the shape
+  const r = await fetch("https://api.airtable.com/v0/" + path, { headers: { Authorization: "Bearer " + token } });
+  if (!r.ok) throw new Error("Airtable answered " + r.status);
+  return r.json();
+}
+
+// the GW tables, newest first: [{ id, gw, fields }]
+async function gameweeks() {
+  if (!tables || Date.now() - tablesAt > TABLES_FRESH) {
+    const all = (await airtable(`meta/bases/${BASE}/tables`)).tables;
+    tables = all.map(t => ({ id: t.id, gw: Number((/^GW(\d+)$/.exec(t.name.trim()) || [])[1]), fields: t.fields.map(f => f.name) }))
+      .filter(t => t.gw).sort((a, b) => b.gw - a.gw);
+    tablesAt = Date.now();
+  }
+  return tables;
+}
+
+async function starters(t) {
+  const want = ["Player", "Pos", "Team", "Last Updated", "Slot", "Formation"].filter(f => t.fields.includes(f));
+  const query = "pageSize=100&filterByFormula=" + encodeURIComponent("{ProjGS}&''='1'") +
+    want.map(f => "&fields%5B%5D=" + encodeURIComponent(f)).join("");
+  let rows = [], offset = "";
+  do {
+    const page = await airtable(`${BASE}/${t.id}?${query}${offset ? "&offset=" + encodeURIComponent(offset) : ""}`);
+    rows = rows.concat(page.records.map(r => r.fields));
+    offset = page.offset || "";
+  } while (offset);
+  return rows;
+}
+
+async function getSlots() {
+  if (!slots || Date.now() - slotsAt > TABLES_FRESH) {
+    const r = await fetch(SLOTS);
+    if (r.ok) { slots = await r.json(); slotsAt = Date.now(); }
+    else if (!slots) throw new Error("slots.json answered " + r.status);
+  }
+  return slots;
+}
+
+// next opponent and who is out, from the official fantasy game; the pitches still show if this fails
+const FPL = "https://fantasy.premierleague.com/api/", CODE = { BRE: "BRF", NFO: "NOT" };
+async function matchday(gw) {
+  try {
+    const [boot, games] = await Promise.all(["bootstrap-static/", "fixtures/?event=" + gw].map(async p => {
+      const r = await fetch(FPL + p);
+      if (!r.ok) throw new Error("FPL answered " + r.status);
+      return r.json();
+    }));
+    const team = {}, next = {}, news = {};
+    boot.teams.forEach(t => { team[t.id] = { name: t.name, code: CODE[t.short_name] || t.short_name }; });
+    const add = (a, b, side) => { const c = team[a].code; next[c] = (next[c] ? next[c] + ", " : "") + `${team[b].name} (${side})`; };
+    games.forEach(g => { add(g.team_h, g.team_a, "H"); add(g.team_a, g.team_h, "A"); });
+    boot.elements.forEach(e => {
+      const list = { i: "out", d: "doubt", s: "banned" }[e.status];
+      if (list) ((news[team[e.team].code] ??= {})[list] ??= []).push({ name: e.web_name, why: e.news });
+    });
+    return { next, news };
+  } catch (e) {
+    console.error("lineups, matchday:", e.message);
+    return {};
+  }
+}
+
+async function latest() {
+  if (cache && Date.now() - cacheAt < FRESH) return cache;
+  try {
+    // next week's table can exist before its line-ups are picked: use the newest full one
+    for (const t of (await gameweeks()).slice(0, 2)) {
+      const rows = await starters(t);
+      const perTeam = {};
+      rows.forEach(r => { perTeam[r.Team] = (perTeam[r.Team] || 0) + 1; });
+      if (Object.values(perTeam).filter(n => n === 11).length < 15) continue;
+      cache = {
+        type: "tds-lineups", gameweek: t.gw, book: await getSlots(), ...(await matchday(t.gw)),
+        updated: rows.map(r => r["Last Updated"]).filter(Boolean).sort().pop() || null,
+        rows: rows.map(r => ({ name: r.Player, pos: r.Pos, team: r.Team, slot: r.Slot || null, formation: r.Formation || null }))
+      };
+      cacheAt = Date.now();
+      return cache;
+    }
+    throw new Error("no gameweek table with full line-ups");
+  } catch (e) {
+    console.error("lineups:", e.message);
+    if (cache) return cache;                      // Airtable down: keep showing the last good copy
+    throw e;
+  }
+}
+
+export const getLineups = webMethod(Permissions.Anyone, latest);
+
+const NAMES = { ARS: "Arsenal", AVL: "Aston Villa", BHA: "Brighton", BOU: "Bournemouth", BRF: "Brentford", CHE: "Chelsea", COV: "Coventry City",
+  CRY: "Crystal Palace", EVE: "Everton", FUL: "Fulham", HUL: "Hull City", IPS: "Ipswich Town", LEE: "Leeds United", LIV: "Liverpool", MCI: "Man City",
+  MUN: "Man United", NEW: "Newcastle", NOT: "Nottingham Forest", SUN: "Sunderland", TOT: "Tottenham" };
+const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
+const people = l => l.map(m => esc(m.name) + (m.why ? ` (${esc(m.why.replace(/\.$/, ""))})` : "")).join(", ");
+
+const light = h => h.replace(/<(h1|h2|p)(?=[ >])/g, "<$1 style=\"color:#f6f4ee\"");   // the page is dark
+
+// the same line-ups as real text, so search engines and AI assistants can read it
+export const getPublicText = webMethod(Permissions.Anyone, async () => {
+  const d = await latest(), gw = "Gameweek " + d.gameweek;
+  const day = d.updated && new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const clubs = Object.keys(NAMES).sort((a, b) => NAMES[a].localeCompare(NAMES[b])).map(c => {
+    const game = d.next && d.next[c], news = d.news && (d.news[c] || {}), out = [];
+    out.push(`<h2>${NAMES[c]} predicted lineup, ${gw}</h2>`);
+    if (game) out.push(`<p>Next match: ${esc(game)}</p>`);
+    const mine = d.rows.filter(r => r.team === c), t = place(mine, d.book, c, (mine.find(r => r.formation) || {}).formation);
+    if (t) {
+      let i = 0;
+      const rows = linesOf(t.formation).map(n => t.xi.slice(i, i += n).map(p => esc(p.name)).join(", "));
+      out.push(`<p>Formation: ${t.formation}</p>`, `<p>Goalkeeper: ${rows[0]}</p>`, `<p>Defence: ${rows[1]}</p>`,
+        `<p>Midfield: ${rows.slice(2, -1).join(", ")}</p>`, `<p>Attack: ${rows[rows.length - 1]}</p>`);
+    }
+    if (news) out.push(`<p>Out: ${people(news.out || []) || "none"}</p>`, `<p>Doubts: ${people(news.doubt || []) || "none"}</p>`,
+      ...(news.banned ? [`<p>Suspended: ${people(news.banned)}</p>`] : []));
+    return out.join("");
+  });
+  const title = `Premier League Predicted Lineups, ${gw} | The Draft Society`;
+  const description = `Predicted lineups for all 20 Premier League clubs in ${gw}, with formations, injuries, doubts and suspensions.`;
+  return {
+    title, description,
+    html: light(`<h1>Premier League predicted lineups, ${gw}</h1><p>${esc(description)}${day ? ` Last updated ${day}.` : ""}</p>` + clubs.join("")),
+    data: { "@context": "https://schema.org", "@type": "WebPage", name: title, description, ...(d.updated ? { dateModified: d.updated } : {}) }
+  };
+});
