@@ -36,12 +36,13 @@ function findMan(name,men){const n=norm(name),keys=Object.keys(men||{});if(!keys
   const last=keys.filter(k=>k.split(' ').pop()===w[w.length-1]);
   return last.length===1?last[0]:null}
 /* a position typed in by the editor (LB, RCB, CDM, "right wing"...): [roles, side] or null when it is empty or not understood */
-const TYPED={LB:'LB',RB:'RB',LWB:'LWB',RWB:'RWB',CB:'CB',DM:'DM',CM:'CM',AM:'AM',LW:'LW',RW:'RW',ST:'ST',LCB:'CB',RCB:'CB',LDM:'DM',RDM:'DM',LCM:'CM',RCM:'CM',LAM:'AM',RAM:'AM',LST:'ST',RST:'ST',CDM:'DM',CAM:'AM',CF:'ST',FW:'ST',SS:'AM',
-  LM:'LW LWB',RM:'RW RWB',LF:'LW',RF:'RW',LEFTBACK:'LB',RIGHTBACK:'RB',LEFTWINGBACK:'LWB',RIGHTWINGBACK:'RWB',CENTREBACK:'CB',CENTERBACK:'CB',LEFTWING:'LW',RIGHTWING:'RW',LEFTWINGER:'LW',RIGHTWINGER:'RW',STRIKER:'ST',DEFENSIVEMIDFIELDER:'DM',CENTRALMIDFIELDER:'CM',ATTACKINGMIDFIELDER:'AM'};
+/* Evan types LB and RB for wing-backs too: the formation decides which of the two it is */
+const TYPED={LB:'LB LWB',RB:'RB RWB',LWB:'LWB',RWB:'RWB',CB:'CB',DM:'DM',CM:'CM',AM:'AM',LW:'LW',RW:'RW',ST:'ST',LCB:'CB',RCB:'CB',LDM:'DM',RDM:'DM',LCM:'CM',RCM:'CM',LAM:'AM',RAM:'AM',LST:'ST',RST:'ST',CDM:'DM',CAM:'AM',CF:'ST',FW:'ST',SS:'AM',
+  LM:'LW LWB',RM:'RW RWB',LF:'LW',RF:'RW',LEFTBACK:'LB LWB',RIGHTBACK:'RB RWB',LEFTWINGBACK:'LWB',RIGHTWINGBACK:'RWB',CENTREBACK:'CB',CENTERBACK:'CB',LEFTWING:'LW',RIGHTWING:'RW',LEFTWINGER:'LW',RIGHTWINGER:'RW',STRIKER:'ST',DEFENSIVEMIDFIELDER:'DM',CENTRALMIDFIELDER:'CM',ATTACKINGMIDFIELDER:'AM'};
 function typed(p){const k=String(p.role||'').split(/[\/,;&+(]/)[0].toUpperCase().replace(/[^A-Z]/g,''),r=TYPED[k];
   return r?[r.split(' '),/^L/.test(k)?-.6:/^R/.test(k)?.6:null]:null}
 /* does this spot match what the editor typed? DM and CM count as the same job, so do full-back and wing-back */
-const fits=(t,s)=>!s.gk&&Math.min(...t[0].map(r=>apart(r,s.roles[0])))<7&&!(t[0][1]&&/^[LR]B$/.test(s.roles[0]));
+const fits=(t,s)=>!s.gk&&Math.min(...t[0].map(r=>apart(r,s.roles[0])))<7&&!(/W$/.test(t[0][0])&&/^[LR]B$/.test(s.roles[0]));
 function cost(p,man,s,last,f){
   if(p.slot)return p.slot===s.i+1?0:1e4;
   if((p.pos==='G')!==s.gk)return 1e4;
@@ -65,7 +66,7 @@ function tie(last,s,f){let t=0;(last||[]).forEach(([g,n],i)=>{const o=g===f?s.i=
 /* cheapest way to hand 11 players 11 slots (exact, over subsets) */
 function assign(C){const N=C.length,best=new Float64Array(1<<N).fill(Infinity),from=new Int8Array(1<<N);best[0]=0;
   for(let m=0;m<1<<N;m++){if(best[m]===Infinity)continue;let i=0;for(let b=m;b;b&=b-1)i++;
-    if(i<N)for(let j=0;j<N;j++)if(!(m>>j&1)&&best[m]+C[i][j]<best[m|1<<j]){best[m|1<<j]=best[m]+C[i][j];from[m|1<<j]=j}}
+    if(i<N)for(let j=0;j<N;j++)if(!(m>>j&1)&&best[m]+C[i][j]<best[m|1<<j]-1e-6){best[m|1<<j]=best[m]+C[i][j];from[m|1<<j]=j}}
   const at=[];for(let m=(1<<N)-1,i=N-1;i>=0;i--){at[i]=from[m];m^=1<<from[m]}
   return{total:best[(1<<N)-1],at}}
 function place(picks,book,club,fixed){
