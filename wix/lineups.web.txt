@@ -108,10 +108,7 @@ export const getLineups = webMethod(Permissions.Anyone, latest);
 const NAMES = { ARS: "Arsenal", AVL: "Aston Villa", BHA: "Brighton", BOU: "Bournemouth", BRF: "Brentford", CHE: "Chelsea", COV: "Coventry City",
   CRY: "Crystal Palace", EVE: "Everton", FUL: "Fulham", HUL: "Hull City", IPS: "Ipswich Town", LEE: "Leeds United", LIV: "Liverpool", MCI: "Man City",
   MUN: "Man United", NEW: "Newcastle", NOT: "Nottingham Forest", SUN: "Sunderland", TOT: "Tottenham" };
-const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
-const people = l => l.map(m => esc(m.name) + (m.why ? ` (${esc(m.why.replace(/\.$/, ""))})` : "")).join(", ");
-
-const light = h => h.replace(/<(h1|h2|p)(?=[ >])/g, "<$1 style=\"color:#f6f4ee\"");   // the page is dark
+const people = l => l.map(m => m.name + (m.why ? ` (${m.why.replace(/\.$/, "")})` : "")).join(", ");
 
 // the same line-ups as real text, so search engines and AI assistants can read it
 export const getPublicText = webMethod(Permissions.Anyone, async () => {
@@ -119,24 +116,24 @@ export const getPublicText = webMethod(Permissions.Anyone, async () => {
   const day = d.updated && new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const clubs = Object.keys(NAMES).sort((a, b) => NAMES[a].localeCompare(NAMES[b])).map(c => {
     const game = d.next && d.next[c], news = d.news && (d.news[c] || {}), out = [];
-    out.push(`<h2>${NAMES[c]} predicted lineup, ${gw}</h2>`);
-    if (game) out.push(`<p>Next match: ${esc(game)}</p>`);
+    out.push(`${NAMES[c]} predicted lineup, ${gw}`);
+    if (game) out.push(`Next match: ${game}`);
     const mine = d.rows.filter(r => r.team === c), t = place(mine, d.book, c, (mine.find(r => r.formation) || {}).formation);
     if (t) {
       let i = 0;
-      const rows = linesOf(t.formation).map(n => t.xi.slice(i, i += n).map(p => esc(p.name)).join(", "));
-      out.push(`<p>Formation: ${t.formation}</p>`, `<p>Goalkeeper: ${rows[0]}</p>`, `<p>Defence: ${rows[1]}</p>`,
-        `<p>Midfield: ${rows.slice(2, -1).join(", ")}</p>`, `<p>Attack: ${rows[rows.length - 1]}</p>`);
+      const rows = linesOf(t.formation).map(n => t.xi.slice(i, i += n).map(p => p.name).join(", "));
+      out.push(`Formation: ${t.formation}`, `Goalkeeper: ${rows[0]}`, `Defence: ${rows[1]}`,
+        `Midfield: ${rows.slice(2, -1).join(", ")}`, `Attack: ${rows[rows.length - 1]}`);
     }
-    if (news) out.push(`<p>Out: ${people(news.out || []) || "none"}</p>`, `<p>Doubts: ${people(news.doubt || []) || "none"}</p>`,
-      ...(news.banned ? [`<p>Suspended: ${people(news.banned)}</p>`] : []));
-    return out.join("");
+    if (news) out.push(`Out: ${people(news.out || []) || "none"}`, `Doubts: ${people(news.doubt || []) || "none"}`,
+      ...(news.banned ? [`Suspended: ${people(news.banned)}`] : []));
+    return out.join("\n");
   });
   const title = `Premier League Predicted Lineups, ${gw} | The Draft Society`;
   const description = `Predicted lineups for all 20 Premier League clubs in ${gw}, with formations, injuries, doubts and suspensions.`;
   return {
     title, description,
-    html: light(`<h1>Premier League predicted lineups, ${gw}</h1><p>${esc(description)}${day ? ` Last updated ${day}.` : ""}</p>` + clubs.join("")),
+    text: `Premier League predicted lineups, ${gw}. ${description}${day ? ` Last updated ${day}.` : ""}\n\n` + clubs.join("\n\n"),
     data: { "@context": "https://schema.org", "@type": "WebPage", name: title, description, ...(d.updated ? { dateModified: d.updated } : {}) }
   };
 });
