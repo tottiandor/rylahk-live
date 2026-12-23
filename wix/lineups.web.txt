@@ -1,5 +1,5 @@
 // Wix backend file: backend/lineups.web.js
-// Reads this week's predicted starters from Airtable, for the pitches and as plain text. Open to everyone (TDS, 22 Dec 2026).
+// Reads the predicted starters from the Master table in Airtable (the GW tables only say which gameweek it is), for the pitches and as plain text. Open to everyone (TDS, 22 Dec 2026).
 import { Permissions, webMethod } from "wix-web-module";
 import { fetch } from "wix-fetch";
 import { secrets } from "wix-secrets-backend.v2";
@@ -7,12 +7,13 @@ import { elevate } from "wix-auth";
 import { place, linesOf } from "backend/place";
 
 const BASE = "BASE_ID";                 // The Draft Society 26/27: change each season
+const PLAYERS = "Master";                         // the table the line-ups come from
 const SLOTS = "https://raw.githubusercontent.com/tottiandor/rylahk-live/main/state/slots.json";
 const FRESH = 2 * 60 * 1000;                      // Evan's edits show within two minutes
-const TABLES_FRESH = 10 * 60 * 1000;              // a new GW table or column is noticed within ten minutes
-const SLOTS_FRESH = 60 * 60 * 1000;
+const GW_FRESH = 10 * 60 * 1000;                  // a newly filled GW table changes the gameweek within ten minutes
+const TABLES_FRESH = 60 * 60 * 1000;              // a new GW table is noticed within the hour
 
-let cache = null, cacheAt = 0, tables = null, master = null, tablesAt = 0, slots = null, slotsAt = 0;
+let cache = null, cacheAt = 0, tables = null, tablesAt = 0, slots = null, slotsAt = 0, gwNow = 0, gwAt = 0;
 
 async function airtable(path) {
   const s = await elevate(secrets.getSecretValue)("AIRTABLE_TOKEN");
@@ -22,43 +23,44 @@ async function airtable(path) {
   return r.json();
 }
 
-// the GW tables, newest first: [{ id, gw, fields }]
-async function gameweeks() {
+// every table in the base: [{ id, name, gw, fields }], gw is NaN unless the table is called GW1, GW2...
+async function allTables() {
   if (!tables || Date.now() - tablesAt > TABLES_FRESH) {
     const all = (await airtable(`meta/bases/${BASE}/tables`)).tables;
-    tables = all.map(t => ({ id: t.id, gw: Number((/^GW(\d+)$/.exec(t.name.trim()) || [])[1]), fields: t.fields.map(f => f.name) }))
-      .filter(t => t.gw).sort((a, b) => b.gw - a.gw);
-    const m = all.find(t => /^master$/i.test(t.name.trim()));
-    master = m ? { id: m.id, fields: m.fields.map(f => f.name) } : null;
+    tables = all.map(t => ({ id: t.id, name: t.name.trim(), gw: Number((/^GW(\d+)$/.exec(t.name.trim()) || [])[1]), fields: t.fields.map(f => f.name) }));
     tablesAt = Date.now();
   }
   return tables;
 }
 
+// the table the line-ups come from, with a clear message in the logs if it can't be used
+async function playersTable() {
+  const t = (await allTables()).find(x => x.name === PLAYERS);
+  const missing = t ? ["Player", "Pos", "Team", "ProjGS"].filter(f => !t.fields.includes(f)) : [];
+  if (t && !missing.length) return t;
+  tablesAt = 0;                                   // look again next time, in case it has been fixed
+  throw new Error(t ? `${PLAYERS} has no column called ${missing.join(", ")}` : `no table called ${PLAYERS}`);
+}
+
+const fullClubs = rows => {
+  const perTeam = {};
+  rows.forEach(r => { perTeam[r.Team] = (perTeam[r.Team] || 0) + 1; });
+  return Object.values(perTeam).filter(n => n === 11).length;
+};
+
+// the gameweek we are on: the newest GW table with full line-ups (next week's can exist before it is filled in)
+async function gameweek() {
+  if (gwNow && Date.now() - gwAt < GW_FRESH) return gwNow;
+  const gws = (await allTables()).filter(t => t.gw).sort((a, b) => b.gw - a.gw);
+  for (const t of gws) {
+    if (fullClubs(await starters(t)) >= 15) { gwNow = t.gw; gwAt = Date.now(); return gwNow; }
+  }
+  throw new Error("no gameweek table with full line-ups");
+}
+
 // Evan's own position column, whatever he calls it ("Pos" is the Fantrax one and never decides anything)
 const ROLE = /^(positions?|roles?|(real|actual|pitch|line-?up|predicted|projected|proj) ?(pos|positions?|roles?))$/i;
 const roleField = t => t.fields.find(f => ROLE.test(f.trim()));
-
-// Evan pastes his positions into the Master table, so those come first; the GW table's own column fills the rest.
-// If Master can't be read, the pitches still show.
-const who = r => (r.Player + "|" + r.Team).toLowerCase();
-async function masterRoles() {
-  const out = {}, col = master && roleField(master);
-  if (!col) return out;
-  try {
-    const query = "pageSize=100&filterByFormula=" + encodeURIComponent(`{${col}}&''!=''`) +
-      ["Player", "Team", col].map(f => "&fields%5B%5D=" + encodeURIComponent(f)).join("");
-    let offset = "";
-    do {
-      const page = await airtable(`${BASE}/${master.id}?${query}${offset ? "&offset=" + encodeURIComponent(offset) : ""}`);
-      page.records.forEach(r => { out[who(r.fields)] = String(r.fields[col] || "").trim(); });
-      offset = page.offset || "";
-    } while (offset);
-  } catch (e) {
-    console.error("lineups, Master positions:", e.message);
-  }
-  return out;
-}
 
 async function starters(t) {
   const role = roleField(t);
@@ -75,7 +77,7 @@ async function starters(t) {
 }
 
 async function getSlots() {
-  if (!slots || Date.now() - slotsAt > SLOTS_FRESH) {
+  if (!slots || Date.now() - slotsAt > TABLES_FRESH) {
     const r = await fetch(SLOTS);
     if (r.ok) { slots = await r.json(); slotsAt = Date.now(); }
     else if (!slots) throw new Error("slots.json answered " + r.status);
@@ -106,22 +108,15 @@ async function matchday(gw) {
 async function latest() {
   if (cache && Date.now() - cacheAt < FRESH) return cache;
   try {
-    // next week's table can exist before its line-ups are picked: use the newest full one
-    for (const t of (await gameweeks()).slice(0, 2)) {
-      const rows = await starters(t);
-      const perTeam = {};
-      rows.forEach(r => { perTeam[r.Team] = (perTeam[r.Team] || 0) + 1; });
-      if (Object.values(perTeam).filter(n => n === 11).length < 15) continue;
-      const typed = await masterRoles();
-      cache = {
-        type: "tds-lineups", gameweek: t.gw, book: await getSlots(), ...(await matchday(t.gw)),
-        updated: rows.map(r => r["Last Updated"]).filter(Boolean).sort().pop() || null,
-        rows: rows.map(r => ({ name: r.Player, pos: r.Pos, team: r.Team, role: typed[who(r)] || String(r[roleField(t)] || "") || null, slot: r.Slot || null, formation: r.Formation || null }))
-      };
-      cacheAt = Date.now();
-      return cache;
-    }
-    throw new Error("no gameweek table with full line-ups");
+    const t = await playersTable(), rows = await starters(t), gw = await gameweek(), full = fullClubs(rows);
+    if (full < 20) console.warn(`lineups: only ${full} clubs have exactly 11 starters in ${PLAYERS}`);
+    cache = {
+      type: "tds-lineups", gameweek: gw, book: await getSlots(), ...(await matchday(gw)),
+      updated: rows.map(r => r["Last Updated"]).filter(Boolean).sort().pop() || null,
+      rows: rows.map(r => ({ name: r.Player, pos: r.Pos, team: r.Team, role: String(r[roleField(t)] || "") || null, slot: r.Slot || null, formation: r.Formation || null }))
+    };
+    cacheAt = Date.now();
+    return cache;
   } catch (e) {
     console.error("lineups:", e.message);
     if (cache) return cache;                      // Airtable down: keep showing the last good copy
