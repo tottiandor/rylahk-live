@@ -1,11 +1,13 @@
 // Wix backend file: backend/lineups.web.js
-// Reads the predicted starters from the Master table in Airtable (the GW tables only say which gameweek it is), for the pitches and as plain text. Open to everyone (TDS, 22 Dec 2026).
+// Reads the predicted starters from Evan's Google Sheet, through a read-only script in Andras's Google account (google-script/Code.gs),
+// for the pitches and as plain text. If the sheet can't be read, Airtable's Master table is the fallback. Open to everyone (TDS, 22 Dec 2026).
 import { Permissions, webMethod } from "wix-web-module";
 import { fetch } from "wix-fetch";
 import { secrets } from "wix-secrets-backend.v2";
 import { elevate } from "wix-auth";
 import { place, linesOf } from "backend/place";
 
+const SHEET_FEED = "FEED_URL";
 const BASE = "BASE_ID";                 // The Draft Society 26/27: change each season
 const PLAYERS = "Master";                         // the table the line-ups come from
 const SLOTS = "https://raw.githubusercontent.com/tottiandor/rylahk-live/main/state/slots.json";
@@ -13,8 +15,9 @@ const FRESH = 60 * 1000;                          // Evan's edits show within a 
 const GW_FRESH = 5 * 60 * 1000;                   // a newly filled GW table changes the gameweek within five minutes
 const TABLES_FRESH = 5 * 60 * 1000;               // a new column or GW table is noticed within five minutes
 const SLOTS_FRESH = 60 * 60 * 1000;
+const SHEET_KEEP = 60 * 60 * 1000;                // how long the last sheet copy is used before falling back to Airtable
 
-let cache = null, cacheAt = 0, tables = null, tablesAt = 0, slots = null, slotsAt = 0, gwNow = 0, gwAt = 0;
+let cache = null, cacheAt = 0, tables = null, tablesAt = 0, slots = null, slotsAt = 0, gwNow = 0, gwAt = 0, sheetAt = 0;
 
 async function airtable(path) {
   const s = await elevate(secrets.getSecretValue)("AIRTABLE_TOKEN");
@@ -86,41 +89,95 @@ async function getSlots() {
   return slots;
 }
 
-// next opponent, from the official fantasy game; the pitches still show if this fails
+// the official fantasy game: club codes and fixtures, kept for five minutes
 const FPL = "https://fantasy.premierleague.com/api/", CODE = { BRE: "BRF", NFO: "NOT" };
-async function matchday(gw) {
-  try {
-    const [boot, games] = await Promise.all(["bootstrap-static/", "fixtures/?event=" + gw].map(async p => {
-      const r = await fetch(FPL + p);
-      if (!r.ok) throw new Error("FPL answered " + r.status);
-      return r.json();
-    }));
-    const team = {}, next = {};
-    boot.teams.forEach(t => { team[t.id] = { name: t.name, code: CODE[t.short_name] || t.short_name }; });
-    const add = (a, b, side) => { const c = team[a].code; next[c] = (next[c] ? next[c] + ", " : "") + `${team[b].name} (${side})`; };
-    games.forEach(g => { add(g.team_h, g.team_a, "H"); add(g.team_a, g.team_h, "A"); });
-    return { next };
-  } catch (e) {
-    console.error("lineups, matchday:", e.message);
-    return {};
+let fpl = null, fplAt = 0;
+async function official() {
+  if (!fpl || Date.now() - fplAt > GW_FRESH) {
+    try {
+      const [boot, games] = await Promise.all(["bootstrap-static/", "fixtures/"].map(async p => {
+        const r = await fetch(FPL + p);
+        if (!r.ok) throw new Error("FPL answered " + r.status);
+        return r.json();
+      }));
+      const team = {};
+      boot.teams.forEach(t => { team[t.id] = { name: t.name, code: CODE[t.short_name] || t.short_name }; });
+      fpl = { team, events: boot.events, games: games.filter(g => g.event) };
+      fplAt = Date.now();
+    } catch (e) {
+      console.error("lineups, FPL:", e.message);
+      if (!fpl) return null;
+    }
   }
+  return fpl;
+}
+
+// next opponent; the pitches still show if this fails
+async function matchday(gw) {
+  const f = await official();
+  if (!f) return {};
+  const next = {};
+  const add = (a, b, side) => { const c = f.team[a].code; next[c] = (next[c] ? next[c] + ", " : "") + `${f.team[b].name} (${side})`; };
+  f.games.filter(g => g.event === gw).forEach(g => { add(g.team_h, g.team_a, "H"); add(g.team_a, g.team_h, "A"); });
+  return { next };
+}
+
+// the sheet has no gameweek number: take the one, around now, whose fixtures match the opponents in the sheet
+async function sheetGameweek(clubs) {
+  const f = await official();
+  if (!f) return gameweek();                      // FPL down: Airtable's GW tables know it too
+  const cur = (f.events.find(e => e.is_current) || { id: 0, finished: true });
+  let best = cur.finished ? cur.id + 1 : cur.id, top = 9;
+  for (let gw = Math.max(1, cur.id); gw <= cur.id + 2; gw++) {
+    const n = f.games.filter(g => g.event === gw).reduce((k, g) => {
+      const h = f.team[g.team_h].code, a = f.team[g.team_a].code;
+      return k + (clubs[h] && clubs[h].opp === a ? 1 : 0) + (clubs[a] && clubs[a].opp === h ? 1 : 0);
+    }, 0);
+    if (n > top) { top = n; best = gw; }
+  }
+  return Math.min(best, 38);
+}
+
+async function fromSheet() {
+  const r = await fetch(SHEET_FEED);
+  if (!r.ok) throw new Error("the sheet script answered " + r.status);
+  const d = JSON.parse(await r.text());
+  if (d.error) throw new Error("the sheet script says: " + d.error);
+  const codes = Object.keys(d.clubs || {});
+  if (codes.length < 20) throw new Error(`the sheet has only ${codes.length} full clubs`);
+  if (d.held.length) console.warn("lineups: being edited, last complete eleven kept for " + d.held.join(", "));
+  const gw = await sheetGameweek(d.clubs), rows = [];
+  codes.forEach(c => d.clubs[c].xi.forEach(([name, pos, role]) => rows.push({ name, pos, team: c, role: role || null, slot: null, formation: null })));
+  return { type: "tds-lineups", source: "sheet", gameweek: gw, book: await getSlots(), ...(await matchday(gw)), updated: d.updated, rows };
+}
+
+async function fromAirtable() {
+  const t = await playersTable(), rows = await starters(t), gw = await gameweek(), full = fullClubs(rows);
+  if (full < 20) console.warn(`lineups: only ${full} clubs have exactly 11 starters in ${PLAYERS}`);
+  return {
+    type: "tds-lineups", source: "airtable", gameweek: gw, book: await getSlots(), ...(await matchday(gw)),
+    updated: rows.map(r => r["Last Updated"]).filter(Boolean).sort().pop() || null,
+    rows: rows.map(r => ({ name: r.Player, pos: r.Pos, team: r.Team, role: String(r[roleField(t)] || "") || null, slot: r.Slot || null, formation: r.Formation || null }))
+  };
 }
 
 async function latest() {
   if (cache && Date.now() - cacheAt < FRESH) return cache;
   try {
-    const t = await playersTable(), rows = await starters(t), gw = await gameweek(), full = fullClubs(rows);
-    if (full < 20) console.warn(`lineups: only ${full} clubs have exactly 11 starters in ${PLAYERS}`);
-    cache = {
-      type: "tds-lineups", gameweek: gw, book: await getSlots(), ...(await matchday(gw)),
-      updated: rows.map(r => r["Last Updated"]).filter(Boolean).sort().pop() || null,
-      rows: rows.map(r => ({ name: r.Player, pos: r.Pos, team: r.Team, role: String(r[roleField(t)] || "") || null, slot: r.Slot || null, formation: r.Formation || null }))
-    };
+    cache = await fromSheet();
+    sheetAt = cacheAt = Date.now();
+    return cache;
+  } catch (e) {
+    console.error("lineups, sheet:", e.message);
+  }
+  if (cache && Date.now() - sheetAt < SHEET_KEEP) return cache;   // a hiccup: keep the last good copy of the sheet
+  try {
+    cache = await fromAirtable();
     cacheAt = Date.now();
     return cache;
   } catch (e) {
-    console.error("lineups:", e.message);
-    if (cache) return cache;                      // Airtable down: keep showing the last good copy
+    console.error("lineups, Airtable:", e.message);
+    if (cache) return cache;
     throw e;
   }
 }
