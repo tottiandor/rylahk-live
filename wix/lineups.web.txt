@@ -9,9 +9,10 @@ import { place, linesOf } from "backend/place";
 const BASE = "BASE_ID";                 // The Draft Society 26/27: change each season
 const SLOTS = "https://raw.githubusercontent.com/tottiandor/rylahk-live/main/state/slots.json";
 const FRESH = 2 * 60 * 1000;                      // Evan's edits show within two minutes
-const TABLES_FRESH = 60 * 60 * 1000;              // a new GW table is noticed within the hour
+const TABLES_FRESH = 10 * 60 * 1000;              // a new GW table or column is noticed within ten minutes
+const SLOTS_FRESH = 60 * 60 * 1000;
 
-let cache = null, cacheAt = 0, tables = null, tablesAt = 0, slots = null, slotsAt = 0;
+let cache = null, cacheAt = 0, tables = null, master = null, tablesAt = 0, slots = null, slotsAt = 0;
 
 async function airtable(path) {
   const s = await elevate(secrets.getSecretValue)("AIRTABLE_TOKEN");
@@ -27,6 +28,8 @@ async function gameweeks() {
     const all = (await airtable(`meta/bases/${BASE}/tables`)).tables;
     tables = all.map(t => ({ id: t.id, gw: Number((/^GW(\d+)$/.exec(t.name.trim()) || [])[1]), fields: t.fields.map(f => f.name) }))
       .filter(t => t.gw).sort((a, b) => b.gw - a.gw);
+    const m = all.find(t => /^master$/i.test(t.name.trim()));
+    master = m ? { id: m.id, fields: m.fields.map(f => f.name) } : null;
     tablesAt = Date.now();
   }
   return tables;
@@ -35,6 +38,27 @@ async function gameweeks() {
 // Evan's own position column, whatever he calls it ("Pos" is the Fantrax one and never decides anything)
 const ROLE = /^(positions?|roles?|(real|actual|pitch|line-?up|predicted|projected|proj) ?(pos|positions?|roles?))$/i;
 const roleField = t => t.fields.find(f => ROLE.test(f.trim()));
+
+// Evan pastes his positions into the Master table, so those come first; the GW table's own column fills the rest.
+// If Master can't be read, the pitches still show.
+const who = r => (r.Player + "|" + r.Team).toLowerCase();
+async function masterRoles() {
+  const out = {}, col = master && roleField(master);
+  if (!col) return out;
+  try {
+    const query = "pageSize=100&filterByFormula=" + encodeURIComponent(`{${col}}&''!=''`) +
+      ["Player", "Team", col].map(f => "&fields%5B%5D=" + encodeURIComponent(f)).join("");
+    let offset = "";
+    do {
+      const page = await airtable(`${BASE}/${master.id}?${query}${offset ? "&offset=" + encodeURIComponent(offset) : ""}`);
+      page.records.forEach(r => { out[who(r.fields)] = String(r.fields[col] || "").trim(); });
+      offset = page.offset || "";
+    } while (offset);
+  } catch (e) {
+    console.error("lineups, Master positions:", e.message);
+  }
+  return out;
+}
 
 async function starters(t) {
   const role = roleField(t);
@@ -51,7 +75,7 @@ async function starters(t) {
 }
 
 async function getSlots() {
-  if (!slots || Date.now() - slotsAt > TABLES_FRESH) {
+  if (!slots || Date.now() - slotsAt > SLOTS_FRESH) {
     const r = await fetch(SLOTS);
     if (r.ok) { slots = await r.json(); slotsAt = Date.now(); }
     else if (!slots) throw new Error("slots.json answered " + r.status);
@@ -88,10 +112,11 @@ async function latest() {
       const perTeam = {};
       rows.forEach(r => { perTeam[r.Team] = (perTeam[r.Team] || 0) + 1; });
       if (Object.values(perTeam).filter(n => n === 11).length < 15) continue;
+      const typed = await masterRoles();
       cache = {
         type: "tds-lineups", gameweek: t.gw, book: await getSlots(), ...(await matchday(t.gw)),
         updated: rows.map(r => r["Last Updated"]).filter(Boolean).sort().pop() || null,
-        rows: rows.map(r => ({ name: r.Player, pos: r.Pos, team: r.Team, role: String(r[roleField(t)] || "") || null, slot: r.Slot || null, formation: r.Formation || null }))
+        rows: rows.map(r => ({ name: r.Player, pos: r.Pos, team: r.Team, role: typed[who(r)] || String(r[roleField(t)] || "") || null, slot: r.Slot || null, formation: r.Formation || null }))
       };
       cacheAt = Date.now();
       return cache;
