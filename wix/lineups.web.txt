@@ -9,9 +9,10 @@ import { place, linesOf } from "backend/place";
 const BASE = "BASE_ID";                 // The Draft Society 26/27: change each season
 const PLAYERS = "Master";                         // the table the line-ups come from
 const SLOTS = "https://raw.githubusercontent.com/tottiandor/rylahk-live/main/state/slots.json";
-const FRESH = 2 * 60 * 1000;                      // Evan's edits show within two minutes
-const GW_FRESH = 10 * 60 * 1000;                  // a newly filled GW table changes the gameweek within ten minutes
-const TABLES_FRESH = 60 * 60 * 1000;              // a new GW table is noticed within the hour
+const FRESH = 60 * 1000;                          // Evan's edits show within a minute
+const GW_FRESH = 5 * 60 * 1000;                   // a newly filled GW table changes the gameweek within five minutes
+const TABLES_FRESH = 5 * 60 * 1000;               // a new column or GW table is noticed within five minutes
+const SLOTS_FRESH = 60 * 60 * 1000;
 
 let cache = null, cacheAt = 0, tables = null, tablesAt = 0, slots = null, slotsAt = 0, gwNow = 0, gwAt = 0;
 
@@ -77,7 +78,7 @@ async function starters(t) {
 }
 
 async function getSlots() {
-  if (!slots || Date.now() - slotsAt > TABLES_FRESH) {
+  if (!slots || Date.now() - slotsAt > SLOTS_FRESH) {
     const r = await fetch(SLOTS);
     if (r.ok) { slots = await r.json(); slotsAt = Date.now(); }
     else if (!slots) throw new Error("slots.json answered " + r.status);
