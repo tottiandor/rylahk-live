@@ -27,9 +27,9 @@ from datetime import datetime, timedelta, timezone
 from common import CFG, HERE, UA, commit_state, fpl, load_state, log, norm, now, save_state, telegram
 
 PAGE = 'https://www.thedraftsociety.com/predicted-lineups'
+SITE = 'https://www.thedraftsociety.com'
 BLOG = 'https://www.thedraftsociety.com/blog-feed.xml'
 PREP = 'https://www.thedraftsociety.com/blog/categories/gameweek-prep'
-SERIES = ('Waiver Wire', 'Ghost Point Hunters', 'Trade Advice', 'Sleepers XI')
 BUFFER = 'https://api.buffer.com'
 UPLOADS = 'https://uploads.buffer.com/uploads'
 STATE = 'lineups_thread.json'
@@ -168,29 +168,24 @@ def check(gw, page_gw, teams, feed, games):
     return pos
 
 
-def articles(gw, feed):
-    """[(series, link)] of this gameweek's published articles, from the blog's feed."""
-    found = {}
-    for item in re.findall(r'<item>(.*?)</item>', feed, re.S):
-        title, link = (html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', m[1])).strip() if m else '' for m in
-                       (re.search(r'<title>(.*?)</title>', item, re.S), re.search(r'<link>(.*?)</link>', item, re.S)))
-        for name in SERIES:
-            if name in title and re.search(r'\bGameweek %d\b' % gw, title) and link.startswith('https://www.thedraftsociety.com/post/'):
-                found.setdefault(name, link)
-    return [(n, found[n]) for n in SERIES if n in found]
-
-
 def prep(gw):
-    """The articles to link. Without the feed the thread still goes out, with the prep page only."""
+    """The page that collects this gameweek's articles, also those published after the thread. Its address is
+    read from an article, because it is not always gameweek-N (Gameweek 17 is gameweek-17-1).
+    Before the first article is out, or if the site can't be read: the Gameweek Prep page."""
     try:
-        return articles(gw, http(BLOG))
+        for item in re.findall(r'<item>(.*?)</item>', http(BLOG), re.S):
+            title, link = re.search(r'<title>(.*?)</title>', item, re.S), re.search(r'<link>(https://www\.thedraftsociety\.com/post/[^<\s]+)</link>', item)
+            if title and link and re.search(r'\bGameweek %d\b' % gw, title[1]):
+                tag = re.search(r'/blog/tags/gameweek-%d(?:-\d)?(?=["?#])' % gw, http(link[1]))
+                if tag:
+                    return SITE + tag[0]
     except RuntimeError as e:
-        log('no blog feed:', e)
-        return []
+        log('no page for the gameweek:', e)
+    return PREP
 
 
-def last_post(gw, arts):
-    return 'More for Gameweek %d:\n\n%s' % (gw, '\n'.join('%s: %s' % a for a in arts + [('All our gameweek prep', PREP)]))
+def last_post(gw, link):
+    return 'All our Gameweek %d prep in one place, with new articles added as they come out: %s' % (gw, link)
 
 
 def names(teams):
@@ -218,20 +213,18 @@ def clock(t):
     return k.strftime('%A ') + k.strftime('%H:%M') + ' UK'
 
 
-def texts(network, gw, teams, games, diff=None, t=None, arts=(), old=None):
-    """What the post says. X: the opener, one per match, then links to the
-    gameweek's articles (in an update only if there are new ones since `old`). Instagram: one caption.
+def texts(network, gw, teams, games, diff=None, t=None, more=PREP, old=None):
+    """What the post says. X: the opener, one per match, then the link to the
+    gameweek's articles (in an update only if it is not the one in `old`). Instagram: one caption.
     diff and t: an update. The time is in every text, because X refuses a post it has seen before."""
     o, n = OPTS['networks'][network], sum(len(i) for i, _ in (diff or {}).values())
     link = PAGE if network == 'x' else PAGE.split('www.')[1]
     first = o['text' if diff is None else 'update'].format(gw=gw, link=link, n=len(games), time=t and clock(t), changes='%d change%s' % (n, '' if n == 1 else 's'))
     if network == 'instagram':
         if diff:
-            more = '\n\n' + '\n'.join(swaps(c, diff) for c in sorted(diff, key=lambda c: CLUBS[c][1]))
-            first += more if len(first + more) <= 1700 else ''
-        if arts:
-            first += '\n\nAlso out for Gameweek %d: %s. Read more at thedraftsociety.com' % (gw, ', '.join(n for n, _ in arts))
-        first += '\n\n' + o['hashtags']
+            swapped = '\n\n' + '\n'.join(swaps(c, diff) for c in sorted(diff, key=lambda c: CLUBS[c][1]))
+            first += swapped if len(first + swapped) <= 1700 else ''
+        first += '\n\nAll our Gameweek %d prep articles are at thedraftsociety.com\n\n%s' % (gw, o['hashtags'])
         return [first]
     out = [first]
     for h, a, ko in games:
@@ -242,11 +235,11 @@ def texts(network, gw, teams, games, diff=None, t=None, arts=(), old=None):
         if diff is not None:
             mine = [c for c in (h, a) if c in diff]
             p += '\n\nUpdated ' + clock(t)
-            more = ''.join('\n' + swaps(c, diff) for c in mine) or '\nNo changes'
-            p += more if len(p + more) <= 280 else '\n%d changes' % sum(len(diff[c][0]) for c in mine)
+            swapped = ''.join('\n' + swaps(c, diff) for c in mine) or '\nNo changes'
+            p += swapped if len(p + swapped) <= 280 else '\n%d changes' % sum(len(diff[c][0]) for c in mine)
         out.append(p)
-    if last_post(gw, list(arts)) != old:
-        out.append(last_post(gw, list(arts)))
+    if last_post(gw, more) != old:
+        out.append(last_post(gw, more))
     return out
 
 
@@ -490,7 +483,7 @@ class Run:
             mine.update(told=text, toldAt=now().isoformat(timespec='seconds'))
             self.save()
 
-    def send(self, network, games, teams, pos, arts, at=None, update=False):
+    def send(self, network, games, teams, pos, more, at=None, update=False):
         """One network's post, start to finish; without `at` a draft. True if it went to Buffer."""
         label, mine = LABEL[network], self.week.setdefault(network, {})
         old, sent, t = dict(mine), False, now()
@@ -502,7 +495,7 @@ class Run:
             self.tell(network, 'the %s was not updated: no player has changed since the last post.' % label, True)
             return False
         try:
-            posts = texts(network, self.gw, teams, games, diff, t, arts, mine.get('links') if diff else None)
+            posts = texts(network, self.gw, teams, games, diff, t, more, mine.get('links') if diff else None)
             org, channel = find_channel(network)
             with tempfile.TemporaryDirectory() as tmp:
                 note = 'Updated %s  |  ' % clock(t) if diff else ''
@@ -513,7 +506,7 @@ class Run:
                 return True
             at = max(at, now() + timedelta(minutes=5 if update else 10))
             mine.pop('id', None)
-            mine.update(sending=at.isoformat(), xi=names(teams), links=last_post(self.gw, arts))    # written down before sending, so it can never go out twice
+            mine.update(sending=at.isoformat(), xi=names(teams), links=last_post(self.gw, more))    # written down before sending, so it can never go out twice
             self.save()
             if not pushed():
                 log('could not save the state: not sending')
@@ -577,7 +570,7 @@ def main(args):
         os.makedirs(folder, exist_ok=True)
         for n in todo:
             pictures(n, gw, games, teams, pos, folder)
-            print('\n===== %s =====\n' % LABEL[n] + '\n\n---\n\n'.join(texts(n, gw, teams, games, arts=prep(gw))))
+            print('\n===== %s =====\n' % LABEL[n] + '\n\n---\n\n'.join(texts(n, gw, teams, games, more=prep(gw))))
         return 0
     at = None if draft else t
     if not draft and not update:
@@ -587,8 +580,8 @@ def main(args):
             return 0
         if not ok:
             at = max(t, post_time(deadline))
-    arts = prep(gw)
-    return 0 if all([run.send(n, games, teams, pos, arts, at, update) for n in todo]) else 1
+    more = prep(gw)
+    return 0 if all([run.send(n, games, teams, pos, more, at, update) for n in todo]) else 1
 
 
 if __name__ == '__main__':

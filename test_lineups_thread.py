@@ -80,6 +80,9 @@ class Run(unittest.TestCase):
                 if blog is None:
                     raise RuntimeError('answered 500')
                 return blog
+            if '/post/' in url:
+                self.assertIn('ww18', url)
+                return '<a href="https://www.thedraftsociety.com/blog/tags/gameweek-18-1">'
             if url == lt.UPLOADS:
                 return json.dumps({'id': 'pic', 'status': 'ready'})
             q = json.loads(data)['query']
@@ -204,20 +207,16 @@ class Run(unittest.TestCase):
         self.go(st, t=later + timedelta(hours=3))                               # the timer never posts a second time
         self.assertEqual(self.sent, [])
 
-    def test_links_this_gameweeks_articles(self):
+    def test_links_the_gameweeks_page(self):
         st = {}
         self.go(st)
-        self.assertIn('Waiver Wire: https://www.thedraftsociety.com/post/ww18', self.sent[0])
-        self.assertNotIn('gph17', self.sent[0])
-        self.assertNotIn('post/ttt', self.sent[0])
+        self.assertIn('/blog/tags/gameweek-18-1"', self.sent[0])
         st['18']['x']['xi']['ARS'][0] = 'Old Boy'
-        later, st2 = DUE + timedelta(hours=4), copy.deepcopy(st)
-        self.go(st, args=['--update'], t=later)                                 # same links: not posted twice
-        self.assertNotIn('More for', self.sent[0])
-        self.go(st2, args=['--update'], t=later, blog=BLOG + item('Gameweek 18 Sleepers XI', 's18'))
-        self.assertIn('Sleepers XI: https://www.thedraftsociety.com/post/s18', self.sent[0])
-        self.go({}, blog=None)                                                  # no feed: the prep page only
-        self.assertIn(lt.PREP, self.sent[0])
+        self.go(st, args=['--update'], t=DUE + timedelta(hours=4))              # same link: not posted twice
+        self.assertNotIn('/blog/', self.sent[0])
+        for blog in (None, item('Gameweek 17 Waiver Wire', 'ww17')):            # no feed, or no article yet
+            self.go({}, blog=blog)
+            self.assertIn(lt.PREP + '"', self.sent[0])
 
     def test_a_long_page_is_read_quickly(self):
         import time
