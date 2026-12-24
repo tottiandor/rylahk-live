@@ -5,11 +5,13 @@ Reads the public lineups page (formation and names, in slot order), checks it ag
 editor's feed and the official fixtures, draws one picture per match and schedules the posts
 in Buffer. Nobody looks at it first, so anything that does not add up stops it.
 
-The first post of a gameweek goes out by itself:
-  early     once the editor has put the new gameweek in and left it alone for `settleHours`
-            (at least `minChangedClubs` clubs must differ from last week's lineups, because
-            the opponents can roll over before the players do), between `earlyHoursUK`
-  at latest at `hourUK` the day before the FPL deadline
+The first post of a gameweek goes out by itself once the editor is ready with all the teams:
+  - every club has 11 starters and the right opponent for the gameweek,
+  - at least `minChangedClubs` clubs differ from last week's lineups (the opponents can roll
+    over before the players do),
+  - and the sheet has been left alone for `settleHours`.
+It goes out between `postHoursUK`, when both Europe and America are awake. If the editor is
+never ready it does not go out, and Totti hears why the day before the deadline.
 After that the editor's button (google-script "TDS lineups button") starts --update: a new
 post that says who came in and who went out. Never more than one every 30 minutes.
 
@@ -71,11 +73,21 @@ def when(iso):
     return datetime.fromisoformat(iso.replace('Z', '+00:00'))
 
 
-def post_time(deadline):
-    """hourUK o'clock on the day before the deadline's UK date."""
+def day_before(deadline, hour):
+    """hour o'clock, UK time, on the day before the deadline."""
     local = london(deadline) - timedelta(days=1)
-    t = local.replace(hour=OPTS['hourUK'], minute=0, second=0, microsecond=0)
+    t = local.replace(hour=hour, minute=0, second=0, microsecond=0)
     return t - (london(t) - t)
+
+
+def slot(t):
+    """When to post if it is ready now: soon, inside postHoursUK. None: this is not the time, look again later.
+    In the hour before the window opens it is scheduled for the opening."""
+    first, last = OPTS['postHoursUK']
+    k = london(t)
+    if k.hour == first - 1:
+        return t + timedelta(minutes=60 - k.minute, seconds=-k.second, microseconds=-k.microsecond)
+    return t if first <= k.hour < last else None
 
 
 def next_gameweek(boot, t):
@@ -83,11 +95,6 @@ def next_gameweek(boot, t):
         if when(e['deadline_time']) > t:
             return e['id'], when(e['deadline_time'])
     return None, None
-
-
-def is_due(deadline, t):
-    """From 90 minutes before the post time (it is then scheduled for the exact time) to two hours before the deadline."""
-    return post_time(deadline) - timedelta(minutes=90) <= t <= deadline - timedelta(hours=2)
 
 
 # ---------- what ----------
@@ -434,19 +441,19 @@ def read():
         raise NotReady('the lineups page could not be read (%s)' % e)
 
 
-def early(st, teams, feed, t):
-    """Has the editor finished putting the new gameweek in? (yes or no, why)"""
-    if not OPTS['earlyHoursUK'][0] <= london(t).hour < OPTS['earlyHoursUK'][1]:
-        return False, 'not at this hour'
-    if not st.get('before'):
-        return False, "last week's lineups are not known"
-    n = len(changes(st['before'], teams))
+def ready(seen, gw, teams, feed, t):
+    """Has the editor finished all the teams? None if so, otherwise what is missing.
+    check() has already compared every club's opponent and eleven."""
+    before = seen.get(str(gw - 1))
+    if not before:
+        return "I don't have last week's lineups to compare with"
+    n = len(changes(before, teams))
     if n < OPTS['minChangedClubs']:
-        return False, 'only %d clubs differ from last week' % n
+        return 'only %d clubs differ from last week, so the players do not look updated yet' % n
     quiet = t - when(feed['updated'])
     if quiet < timedelta(hours=OPTS['settleHours']):
-        return False, 'the sheet changed %d minutes ago' % (quiet.total_seconds() / 60)
-    return True, '%d clubs differ from last week' % n
+        return 'the sheet changed %d minutes ago' % (quiet.total_seconds() / 60)
+    return None
 
 
 def pictures(network, gw, games, teams, pos, folder, note=''):
@@ -548,22 +555,26 @@ def main(args):
     if not todo:
         log('nothing to do for gameweek %d' % gw)
         return 0
-    last_call = is_due(deadline, t)
+    alone = not (draft or update or preview)               # nobody asked for this run
+    warn = alone and day_before(deadline, OPTS['postHoursUK'][1] - 1) <= t    # the last chance is going by
     try:
         page_gw, teams, feed = read()
-        if page_gw < gw and st.get('before') != names(teams):
-            st['before'] = names(teams)                     # last week's lineups, to see when the new ones are in
-            if not (draft or preview):
-                run.save()
+        if alone and st.get('seen', {}).get(str(page_gw)) != names(teams):
+            # what each gameweek's lineups looked like, to see when the next ones are really in
+            st['seen'] = {k: v for k, v in st.get('seen', {}).items() if int(k) == page_gw - 1}
+            st['seen'][str(page_gw)] = names(teams)
+            run.save()
         games = matches(boot, fpl('fixtures/?event=%d' % gw), gw)
         pos = check(gw, page_gw, teams, feed, games)
+        why = ready(st.get('seen', {}), gw, teams, feed, t) if alone else None
+        if why:
+            raise NotReady(why)
     except NotReady as e:
-        if update or (last_call and not (draft or preview)):
+        log('not ready:', e)
+        if update or warn:
             for n in todo:
                 run.tell(n, 'the %s was not sent: %s.' % (LABEL[n], e), update)
-        else:
-            log('not ready:', e)
-        return 1 if update or draft or preview or last_call else 0
+        return 0 if alone else 1
 
     if preview:
         folder = args[args.index('--preview') + 1]
@@ -572,14 +583,10 @@ def main(args):
             pictures(n, gw, games, teams, pos, folder)
             print('\n===== %s =====\n' % LABEL[n] + '\n\n---\n\n'.join(texts(n, gw, teams, games, more=prep(gw))))
         return 0
-    at = None if draft else t
-    if not draft and not update:
-        ok, why = early(st, teams, feed, t)
-        log('early:', ok, why)
-        if not ok and not last_call:
-            return 0
-        if not ok:
-            at = max(t, post_time(deadline))
+    at = None if draft else slot(t) if alone else t
+    if alone and not at:
+        log('ready, waiting for the posting hours')
+        return 0
     more = prep(gw)
     return 0 if all([run.send(n, games, teams, pos, more, at, update) for n in todo]) else 1
 

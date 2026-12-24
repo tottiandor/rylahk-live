@@ -28,8 +28,8 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
 
 - **Lineups posts** (`lineups_thread.py`): once a gameweek, a thread on X and a carousel on
   Instagram through Buffer, one picture per match, from the public predicted lineups page. They go
-  out once the new gameweek's lineups are in and have been left alone for `settleHours`, at latest
-  at `hourUK` the day before the FPL deadline. It posts nothing unless the page, the lineups sheet
+  out once every club has its 11 and the right opponent and the sheet has been left alone for
+  `settleHours`, between `postHoursUK`. It posts nothing unless the page, the lineups sheet
   and the official fixtures agree. A button outside this repo starts *update*: a new post with
   who came in and who went out. `enabled` in `config.json` turns each network on. Actions tab →
   **lineups thread** → Run workflow → *draft* saves drafts in Buffer instead. Secrets:

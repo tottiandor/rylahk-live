@@ -63,8 +63,7 @@
   "lineupsThread": {
     "settleHours": 2,
     "minChangedClubs": 5,
-    "earlyHoursUK": [9, 21],
-    "hourUK": 19,
+    "postHoursUK": [15, 20],
     "networks": {
       "x": {
         "enabled": false,
@@ -81,5 +80,5 @@
       }
     }
   },
-  "_lineupsThread": "The weekly predicted lineups on X and Instagram through Buffer (lineups_thread.py). enabled = it posts by itself; account = the only account it may post to; It goes out once the new gameweek has been left alone for settleHours and minChangedClubs clubs differ from last week, between earlyHoursUK; at latest at hourUK the day before the FPL deadline."
+  "_lineupsThread": "The weekly predicted lineups on X and Instagram through Buffer (lineups_thread.py). enabled = it posts by itself; account = the only account it may post to; It goes out once every club has 11 starters and the right opponent, minChangedClubs clubs differ from last week and the sheet has been left alone for settleHours; between postHoursUK (15-20 UK = 10-15 New York = 16-21 Budapest)."
 }
