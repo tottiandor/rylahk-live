@@ -18,7 +18,8 @@ Secrets, in GitHub only and never printed: BUFFER_API_KEY, LINEUPS_FEED_URL.
     python lineups_thread.py                normal run: sends if it is time, to the networks enabled in config.json
     python lineups_thread.py --update       post again with what changed, now
     python lineups_thread.py --draft        save everything as drafts in Buffer, whatever the day
-    ... --only x | instagram                just that network
+    ... --only x | instagram                just that network (with --update also when it is not enabled:
+                                            a person asked for it)
     python lineups_thread.py --preview DIR  draw the pictures and print the texts, send nothing
 """
 import base64, html, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
@@ -26,6 +27,9 @@ from datetime import datetime, timedelta, timezone
 from common import CFG, HERE, UA, commit_state, fpl, load_state, log, norm, now, save_state, telegram
 
 PAGE = 'https://www.thedraftsociety.com/predicted-lineups'
+BLOG = 'https://www.thedraftsociety.com/blog-feed.xml'
+PREP = 'https://www.thedraftsociety.com/blog/categories/gameweek-prep'
+SERIES = ('Waiver Wire', 'Ghost Point Hunters', 'Trade Advice', 'Sleepers XI')
 BUFFER = 'https://api.buffer.com'
 UPLOADS = 'https://uploads.buffer.com/uploads'
 STATE = 'lineups_thread.json'
@@ -142,7 +146,7 @@ def check(gw, page_gw, teams, feed, games):
         raise NotReady("the lineups sheet could not be read")
     if not games:
         raise NotReady('there are no fixtures for Gameweek %d' % gw)
-    if len(games) > 24:
+    if len(games) > 23:
         raise NotReady('%d matches do not fit in one thread' % len(games))
     opps = {}
     for h, a, _ in games:
@@ -162,6 +166,31 @@ def check(gw, page_gw, teams, feed, games):
             raise NotReady('the lineups page is behind the sheet for %s' % c)
         pos.update({(c, norm(p[0])): p[1] for p in f['xi']})
     return pos
+
+
+def articles(gw, feed):
+    """[(series, link)] of this gameweek's published articles, from the blog's feed."""
+    found = {}
+    for item in re.findall(r'<item>(.*?)</item>', feed, re.S):
+        title, link = (html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', m[1])).strip() if m else '' for m in
+                       (re.search(r'<title>(.*?)</title>', item, re.S), re.search(r'<link>(.*?)</link>', item, re.S)))
+        for name in SERIES:
+            if name in title and re.search(r'\bGameweek %d\b' % gw, title) and link.startswith('https://www.thedraftsociety.com/post/'):
+                found.setdefault(name, link)
+    return [(n, found[n]) for n in SERIES if n in found]
+
+
+def prep(gw):
+    """The articles to link. Without the feed the thread still goes out, with the prep page only."""
+    try:
+        return articles(gw, http(BLOG))
+    except RuntimeError as e:
+        log('no blog feed:', e)
+        return []
+
+
+def last_post(gw, arts):
+    return 'More for Gameweek %d:\n\n%s' % (gw, '\n'.join('%s: %s' % a for a in arts + [('All our gameweek prep', PREP)]))
 
 
 def names(teams):
@@ -189,8 +218,9 @@ def clock(t):
     return k.strftime('%A ') + k.strftime('%H:%M') + ' UK'
 
 
-def texts(network, gw, teams, games, diff=None, t=None):
-    """What the post says. X: the opener, then one per match. Instagram: one caption.
+def texts(network, gw, teams, games, diff=None, t=None, arts=(), old=None):
+    """What the post says. X: the opener, one per match, then links to the
+    gameweek's articles (in an update only if there are new ones since `old`). Instagram: one caption.
     diff and t: an update. The time is in every text, because X refuses a post it has seen before."""
     o, n = OPTS['networks'][network], sum(len(i) for i, _ in (diff or {}).values())
     link = PAGE if network == 'x' else PAGE.split('www.')[1]
@@ -198,7 +228,10 @@ def texts(network, gw, teams, games, diff=None, t=None):
     if network == 'instagram':
         if diff:
             more = '\n\n' + '\n'.join(swaps(c, diff) for c in sorted(diff, key=lambda c: CLUBS[c][1]))
-            first += more if len(first + more) <= 2000 else ''
+            first += more if len(first + more) <= 1700 else ''
+        if arts:
+            first += '\n\nAlso out for Gameweek %d: %s. Read more at thedraftsociety.com' % (gw, ', '.join(n for n, _ in arts))
+        first += '\n\n' + o['hashtags']
         return [first]
     out = [first]
     for h, a, ko in games:
@@ -212,6 +245,8 @@ def texts(network, gw, teams, games, diff=None, t=None):
             more = ''.join('\n' + swaps(c, diff) for c in mine) or '\nNo changes'
             p += more if len(p + more) <= 280 else '\n%d changes' % sum(len(diff[c][0]) for c in mine)
         out.append(p)
+    if last_post(gw, list(arts)) != old:
+        out.append(last_post(gw, list(arts)))
     return out
 
 
@@ -362,12 +397,13 @@ def upload(path, org):
 
 def create(network, channel, posts, ids, at=None):
     """The whole thread or carousel in one call: scheduled for `at`, or saved as a draft without it. Returns Buffer's id.
-    posts: the texts; ids: [(asset id, description)]. On X the opener has no picture, on Instagram there is one text.
+    posts: the texts; ids: [(asset id, description)]. On X the opener and the links have no picture, on Instagram there is one text.
     Sent once only: after a timeout nobody knows if it went through, and a retry could post it twice."""
     assets = [{'image': {'id': i, 'metadata': {'altText': alt}}} for i, alt in ids]
     inp = {'text': posts[0], 'channelId': channel, 'schedulingType': Enum('automatic')}
     if network == 'x':
-        inp['metadata'] = {'twitter': {'thread': [{'text': posts[0]}] + [{'text': t, 'assets': [p]} for t, p in zip(posts[1:], assets)]}}
+        inp['metadata'] = {'twitter': {'thread': [
+            {'text': t, **({'assets': [assets[i - 1]]} if 1 <= i <= len(assets) else {})} for i, t in enumerate(posts)]}}
     else:
         inp['metadata'] = {'instagram': {'type': Enum('post'), 'shouldShareToFeed': True}}
         inp['assets'] = assets
@@ -454,7 +490,7 @@ class Run:
             mine.update(told=text, toldAt=now().isoformat(timespec='seconds'))
             self.save()
 
-    def send(self, network, games, teams, pos, at=None, update=False):
+    def send(self, network, games, teams, pos, arts, at=None, update=False):
         """One network's post, start to finish; without `at` a draft. True if it went to Buffer."""
         label, mine = LABEL[network], self.week.setdefault(network, {})
         old, sent, t = dict(mine), False, now()
@@ -466,7 +502,7 @@ class Run:
             self.tell(network, 'the %s was not updated: no player has changed since the last post.' % label, True)
             return False
         try:
-            posts = texts(network, self.gw, teams, games, diff, t)
+            posts = texts(network, self.gw, teams, games, diff, t, arts, mine.get('links') if diff else None)
             org, channel = find_channel(network)
             with tempfile.TemporaryDirectory() as tmp:
                 note = 'Updated %s  |  ' % clock(t) if diff else ''
@@ -477,7 +513,7 @@ class Run:
                 return True
             at = max(at, now() + timedelta(minutes=5 if update else 10))
             mine.pop('id', None)
-            mine.update(sending=at.isoformat(), xi=names(teams))    # written down before sending, so it can never go out twice
+            mine.update(sending=at.isoformat(), xi=names(teams), links=last_post(self.gw, arts))    # written down before sending, so it can never go out twice
             self.save()
             if not pushed():
                 log('could not save the state: not sending')
@@ -513,7 +549,7 @@ def main(args):
     draft, update, preview = '--draft' in args, '--update' in args, '--preview' in args
     st = load_state(STATE, {})
     run = Run(st, gw)
-    todo = [n for n, o in OPTS['networks'].items() if draft or preview or (o['enabled'] and (update or not run.week.get(n, {}).get('sending')))]
+    todo = [n for n, o in OPTS['networks'].items() if draft or preview or (update and '--only' in args) or (o['enabled'] and (update or not run.week.get(n, {}).get('sending')))]
     if '--only' in args:
         todo = [n for n in todo if n == args[args.index('--only') + 1]]
     if not todo:
@@ -541,7 +577,7 @@ def main(args):
         os.makedirs(folder, exist_ok=True)
         for n in todo:
             pictures(n, gw, games, teams, pos, folder)
-            print('\n===== %s =====\n' % LABEL[n] + '\n\n---\n\n'.join(texts(n, gw, teams, games)))
+            print('\n===== %s =====\n' % LABEL[n] + '\n\n---\n\n'.join(texts(n, gw, teams, games, arts=prep(gw))))
         return 0
     at = None if draft else t
     if not draft and not update:
@@ -551,7 +587,8 @@ def main(args):
             return 0
         if not ok:
             at = max(t, post_time(deadline))
-    return 0 if all([run.send(n, games, teams, pos, at, update) for n in todo]) else 1
+    arts = prep(gw)
+    return 0 if all([run.send(n, games, teams, pos, arts, at, update) for n in todo]) else 1
 
 
 if __name__ == '__main__':

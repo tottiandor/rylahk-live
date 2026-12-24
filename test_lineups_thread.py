@@ -25,6 +25,11 @@ BOOT = {'teams': [{'id': i, 'short_name': FPL_CODE.get(c, c)} for i, c in enumer
 FIX = [{'event': 18, 'team_h': CODES.index(h), 'team_a': CODES.index(a), 'kickoff_time': '2027-01-02T%02d:30:00Z' % (22 - i)} for i, (h, a) in enumerate(PAIRS)]
 OPP = {**dict(PAIRS), **{a: h for h, a in PAIRS}}
 FEED = {'held': [], 'updated': '2026-12-30T09:00:00Z', 'clubs': {c: {'opp': OPP[c], 'xi': [[n, 'M', ''] for n in reversed(xi(c))]} for c in CODES}}
+def item(title, slug):
+    return '<item><title><![CDATA[%s]]></title><link>https://www.thedraftsociety.com/post/%s</link></item>' % (title, slug)
+
+
+BLOG = item('Gameweek 18 Waiver Wire: Draft EPL', 'ww18') + item('Fantrax EPL: Gameweek 17 Ghost Point Hunters', 'gph17') + item('Tuesday Tactical Takeaway Gameweek 18', 'ttt')
 DUE = datetime(2027, 1, 1, 18, 0, tzinfo=UTC)
 
 
@@ -50,7 +55,7 @@ class Rules(unittest.TestCase):
         games = lt.matches(BOOT, FIX, 18)
         self.assertEqual(games[0][:2], PAIRS[-1])               # by kickoff
         t = lt.texts('x', 18, lt.parse_page(page())[1], games)
-        self.assertEqual(len(t), 11)
+        self.assertEqual(len(t), 12)
         self.assertTrue(all(len(x) <= 280 for x in t))
 
     def test_post_time(self):
@@ -63,7 +68,7 @@ class Rules(unittest.TestCase):
 
 class Run(unittest.TestCase):
     """The whole run against a pretend Buffer."""
-    def go(self, state, answer=None, account='tds', args=(), is_pushed=True, p=None, on=('x',), t=DUE):
+    def go(self, state, answer=None, account='tds', args=(), is_pushed=True, p=None, on=('x',), t=DUE, blog=BLOG):
         self.sent, self.said = [], []
 
         def http(url, data=None, headers=None, tries=3):
@@ -71,6 +76,10 @@ class Run(unittest.TestCase):
                 return json.dumps(FEED)
             if url.startswith(lt.PAGE):
                 return p or page()
+            if url == lt.BLOG:
+                if blog is None:
+                    raise RuntimeError('answered 500')
+                return blog
             if url == lt.UPLOADS:
                 return json.dumps({'id': 'pic', 'status': 'ready'})
             q = json.loads(data)['query']
@@ -124,6 +133,13 @@ class Run(unittest.TestCase):
             self.go({}, **kw)
             self.assertEqual(self.sent, [], kw)
 
+    def test_a_person_can_post_one_network_that_is_off(self):
+        self.go({}, args=['--update', '--only', 'instagram'], on=())
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn('c-instagram', self.sent[0])
+        self.go({}, args=['--update'], on=())
+        self.assertEqual(self.sent, [])
+
     def test_draft(self):
         st = {}
         self.assertEqual(self.go(st, args=['--draft'], on=()), 0)
@@ -170,7 +186,7 @@ class Run(unittest.TestCase):
     def test_update(self):
         st = {}
         self.go(st, args=['--update'], t=self.WED)                              # nothing out yet: the first post
-        self.assertIn('84%', self.sent[0])
+        self.assertNotIn('Updated', self.sent[0])
         later = self.WED + timedelta(hours=5)
         self.go(st, args=['--update'], t=later)                                 # nothing changed
         self.assertEqual(self.sent, [])
@@ -187,6 +203,21 @@ class Run(unittest.TestCase):
         self.assertEqual(self.sent[0].count('No changes'), 9)
         self.go(st, t=later + timedelta(hours=3))                               # the timer never posts a second time
         self.assertEqual(self.sent, [])
+
+    def test_links_this_gameweeks_articles(self):
+        st = {}
+        self.go(st)
+        self.assertIn('Waiver Wire: https://www.thedraftsociety.com/post/ww18', self.sent[0])
+        self.assertNotIn('gph17', self.sent[0])
+        self.assertNotIn('post/ttt', self.sent[0])
+        st['18']['x']['xi']['ARS'][0] = 'Old Boy'
+        later, st2 = DUE + timedelta(hours=4), copy.deepcopy(st)
+        self.go(st, args=['--update'], t=later)                                 # same links: not posted twice
+        self.assertNotIn('More for', self.sent[0])
+        self.go(st2, args=['--update'], t=later, blog=BLOG + item('Gameweek 18 Sleepers XI', 's18'))
+        self.assertIn('Sleepers XI: https://www.thedraftsociety.com/post/s18', self.sent[0])
+        self.go({}, blog=None)                                                  # no feed: the prep page only
+        self.assertIn(lt.PREP, self.sent[0])
 
     def test_a_long_page_is_read_quickly(self):
         import time
