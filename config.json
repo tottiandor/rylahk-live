@@ -67,7 +67,7 @@
     "hourUK": 19,
     "networks": {
       "x": {
-        "enabled": true,
+        "enabled": false,
         "account": "Draft_Society",
         "text": "Predicted lineups for all 20 Premier League teams, Gameweek {gw} 🧵\n\n84% of our predicted starters have started since August 2023.\n\nEvery lineup on one page: {link}",
         "update": "Updated predicted lineups, Gameweek {gw} 🔄\n\n{changes} since our last post, as of {time}.\n\nEvery lineup on one page: {link}"
