@@ -336,11 +336,14 @@ def find_channel(network):
     """(organisation id, channel id) of the account in config.json. Never any other account."""
     account = OPTS['networks'][network]['account']
     want = account.lower()
+    seen = []
     for org in buffer('{ account { organizations { id } } }')['account']['organizations']:
         for c in buffer('{ channels(input: %s) { id name service } }' % gql({'organizationId': org['id']}))['channels']:
+            if c['service'].lower() in SERVICES[network]:
+                seen.append(c['name'] or '')
             if c['service'].lower() in SERVICES[network] and (c['name'] or '').lower().lstrip('@') == want:
                 return org['id'], c['id']
-    raise Refused('the account @%s is not connected in Buffer' % account)
+    raise Refused('the account @%s is not connected in Buffer (it has: %s)' % (account, ', '.join(seen) or 'none'))
 
 
 def upload(path, org):
