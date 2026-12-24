@@ -154,7 +154,7 @@ def check(gw, page_gw, teams, feed, games):
         raise NotReady("the lineups sheet could not be read")
     if not games:
         raise NotReady('there are no fixtures for Gameweek %d' % gw)
-    if len(games) > 23:
+    if len(games) > 22:
         raise NotReady('%d matches do not fit in one thread' % len(games))
     opps = {}
     for h, a, _ in games:
@@ -222,8 +222,9 @@ def clock(t):
 
 
 def texts(network, gw, teams, games, diff=None, t=None, more=PREP, old=None):
-    """What the post says. X: the opener, one per match, then the link to the
-    gameweek's articles (in an update only if it is not the one in `old`). Instagram: one caption.
+    """What the post says. X: the opener without a link (X shows posts with one to fewer people), one per
+    match, the link to the lineups page, then the link to the gameweek's articles (in an update only if it
+    is not the one in `old`). Instagram: one caption.
     diff and t: an update. The time is in every text, because X refuses a post it has seen before."""
     o, n = OPTS['networks'][network], sum(len(i) for i, _ in (diff or {}).values())
     link = PAGE if network == 'x' else PAGE.split('www.')[1]
@@ -246,6 +247,7 @@ def texts(network, gw, teams, games, diff=None, t=None, more=PREP, old=None):
             swapped = ''.join('\n' + swaps(c, diff) for c in mine) or '\nNo changes'
             p += swapped if len(p + swapped) <= 280 else '\n%d changes' % sum(len(diff[c][0]) for c in mine)
         out.append(p)
+    out.append(o['last'].format(gw=gw, link=link, when='' if diff is None else ', updated ' + clock(t)))
     if last_post(gw, more) != old:
         out.append(last_post(gw, more))
     return out
@@ -272,7 +274,10 @@ h1{font-size:46px}h1 span{color:#d0a732}.top p{font:26px Anton,Impact,sans-serif
 .cover{display:flex;flex-direction:column;padding:64px 60px}.cover h1{font-size:128px;line-height:1.05}.cover h1 span{display:block}
 .cover ul{list-style:none;padding:0;margin-top:40px;border-top:3px solid #d0a732;padding-top:26px;flex:1;display:flex;flex-direction:column;justify-content:space-around}
 .cover li{display:grid;grid-template-columns:1fr 44px 50px 44px 1fr;gap:16px;align-items:center;font-size:32px;font-weight:700}.cover li svg{width:44px;stroke:#8a8a8a}
-.cover li span:first-child{text-align:right}.cover li i{font-style:normal;text-align:center;color:#b3afa5;font-weight:400}.cover p{font:32px Anton,Impact,sans-serif;color:#b3afa5;margin-top:26px;text-align:center}"""
+.cover li span:first-child{text-align:right}.cover li i{font-style:normal;text-align:center;color:#b3afa5;font-weight:400}.cover p{font:32px Anton,Impact,sans-serif;color:#b3afa5;margin-top:26px;text-align:center}
+.cover:not(.tall){display:grid;grid-template:1fr auto/610px 1fr;column-gap:56px;padding:56px 64px}.cover:not(.tall) h1{font-size:148px;align-self:center}
+.cover:not(.tall) h1 span{font-size:112px}.cover:not(.tall) ul{grid-area:1/2/3/3;margin:0;padding:0 0 0 48px;border-top:0;border-left:3px solid #d0a732}
+.cover:not(.tall) li{font-size:33px;grid-template-columns:1fr 44px 34px 44px 1fr;gap:14px}.cover:not(.tall) p{text-align:left;margin:0;font-size:27px;white-space:nowrap}"""
 MARKS = ('<svg viewBox="0 0 1032 990" preserveAspectRatio="none" fill="none" stroke="#2f774d" stroke-width="11"><path d="M86 990V165H946V990'
          'M228 165V435H804V165M378 165V250H654V165M388 435a150 150 0 0 0 256 0M364 990a158 158 0 0 1 304 0"/></svg>')
 # long names shrink to fit instead of being cut
@@ -398,13 +403,13 @@ def upload(path, org):
 
 def create(network, channel, posts, ids, at=None):
     """The whole thread or carousel in one call: scheduled for `at`, or saved as a draft without it. Returns Buffer's id.
-    posts: the texts; ids: [(asset id, description)]. On X the opener and the links have no picture, on Instagram there is one text.
+    posts: the texts; ids: [(asset id, description)]. On X the links have no picture, on Instagram there is one text.
     Sent once only: after a timeout nobody knows if it went through, and a retry could post it twice."""
     assets = [{'image': {'id': i, 'metadata': {'altText': alt}}} for i, alt in ids]
     inp = {'text': posts[0], 'channelId': channel, 'schedulingType': Enum('automatic')}
     if network == 'x':
         inp['metadata'] = {'twitter': {'thread': [
-            {'text': t, **({'assets': [assets[i - 1]]} if 1 <= i <= len(assets) else {})} for i, t in enumerate(posts)]}}
+            {'text': t, **({'assets': [assets[i]]} if i < len(assets) else {})} for i, t in enumerate(posts)]}}
     else:
         inp['metadata'] = {'instagram': {'type': Enum('post'), 'shouldShareToFeed': True}}
         inp['assets'] = assets
@@ -458,12 +463,11 @@ def ready(seen, gw, teams, feed, t):
 
 
 def pictures(network, gw, games, teams, pos, folder, note=''):
-    """[(file, description)], one per match by kickoff; on Instagram a cover comes first."""
+    """[(file, description)]: a cover, then one per match by kickoff."""
     tall, out = network == 'instagram', []
     name = os.path.join(os.path.abspath(folder), 'gw%d-%s-' % (gw, network))
-    if tall:
-        out.append((name + '00-cover.png', 'Premier League Gameweek %d fixtures' % gw))
-        draw(cover_card(gw, games, note), out[0][0], tall=True, cover=True)
+    out.append((name + '00-cover.png', 'Predicted lineups for Premier League Gameweek %d. ' % gw + ', '.join('%s v %s' % (CLUBS[h][1], CLUBS[a][1]) for h, a, _ in games)))
+    draw(cover_card(gw, games, note), out[0][0], tall, cover=True)
     for i, (h, a, _) in enumerate(games, 1):
         out.append(('%s%02d-%s-%s.png' % (name, i, h, a), 'Predicted lineups. ' + ' '.join(
             '%s (%s): %s.' % (CLUBS[c][1], teams[c][0], ', '.join(teams[c][1])) for c in (h, a))))

@@ -60,7 +60,9 @@ class Rules(unittest.TestCase):
         games = lt.matches(BOOT, FIX, 18)
         self.assertEqual(games[0][:2], PAIRS[-1])               # by kickoff
         t = lt.texts('x', 18, lt.parse_page(page())[1], games)
-        self.assertEqual(len(t), 12)
+        self.assertEqual(len(t), 13)
+        self.assertNotIn('http', ''.join(t[:11]))               # the links come last
+        self.assertIn('lineups on one page: ' + lt.PAGE, t[11])
         self.assertTrue(all(len(x) <= 280 for x in t))
 
     def test_posting_hours(self):
@@ -118,7 +120,7 @@ class Run(unittest.TestCase):
         q = self.sent[0]
         self.assertIn('dueAt: "2027-01-01T18:10:00.000Z"', q)
         self.assertIn('mode: customScheduled', q)
-        self.assertEqual(q.count('assets'), 10)
+        self.assertEqual(q.count('assets'), 11)
         self.assertIn('c-twitter', q)
         self.assertEqual(len(self.said), 1)
         self.go(st)
@@ -247,6 +249,7 @@ class Run(unittest.TestCase):
         self.go(st, args=['--update'], t=later)
         self.assertIn('Arsenal: Ars in, Boy out', self.sent[0])
         self.assertIn('1 change since', self.sent[0])
+        self.assertIn('on one page, updated ', self.sent[0])                    # X refuses the same text twice
         self.assertEqual(self.sent[0].count('No changes'), 9)
         self.go(st, t=later + timedelta(hours=3))                               # the timer never posts a second time
         self.assertEqual(self.sent, [])
