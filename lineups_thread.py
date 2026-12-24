@@ -224,7 +224,7 @@ def texts(network, gw, teams, games, diff=None, t=None, more=PREP, old=None):
         if diff:
             swapped = '\n\n' + '\n'.join(swaps(c, diff) for c in sorted(diff, key=lambda c: CLUBS[c][1]))
             first += swapped if len(first + swapped) <= 1700 else ''
-        first += '\n\nAll our Gameweek %d prep articles are at thedraftsociety.com\n\n%s' % (gw, o['hashtags'])
+        first += '\n\n' + o['hashtags']
         return [first]
     out = [first]
     for h, a, ko in games:
