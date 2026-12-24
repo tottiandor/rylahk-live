@@ -62,6 +62,8 @@ class Rules(unittest.TestCase):
         t = lt.texts('x', 18, lt.parse_page(page())[1], games)
         self.assertEqual(len(t), 13)
         self.assertNotIn('http', ''.join(t[:11]))               # the links come last
+        self.assertIn('@Fantrax', t[0])                         # tagged, but never first: X takes that for a reply
+        self.assertFalse(any(x.startswith('@') for x in t))
         self.assertIn('lineups on one page: ' + lt.PAGE, t[11])
         self.assertTrue(all(len(x) <= 280 for x in t))
 
