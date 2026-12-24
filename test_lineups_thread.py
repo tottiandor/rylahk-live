@@ -212,6 +212,11 @@ class Run(unittest.TestCase):
         self.assertEqual(sorted(st['seen']), ['17', '18'])
         self.assertEqual((self.sent, self.said), ([], []))                      # same players as last week
 
+    def test_remembers_lineups_posted_by_hand(self):
+        st = {'18': {'x': {'sending': '2026-12-30T10:00:00+00:00'}}}
+        self.go(st, t=self.WED)
+        self.assertEqual((sorted(st['seen']), self.sent, self.said), (['18'], [], []))
+
     def test_update(self):
         st = {}
         self.go(st, args=['--update'], t=self.WED)                              # nothing out yet: the first post

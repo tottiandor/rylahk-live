@@ -66,13 +66,13 @@
     "postHoursUK": [15, 20],
     "networks": {
       "x": {
-        "enabled": false,
+        "enabled": true,
         "account": "Draft_Society",
         "text": "Predicted lineups for Gameweek {gw} 🧵\n\nAll 20 Premier League teams, match by match: {link}",
         "update": "UPDATED predicted lineups, Gameweek {gw} 🔄\n\n{changes} since our last post, as of {time}.\n\nEvery lineup on one page: {link}"
       },
       "instagram": {
-        "enabled": false,
+        "enabled": true,
         "account": "thedraftsociety",
         "text": "Predicted lineups for Gameweek {gw}. Swipe for all {n} matches.\n\nAll 20 teams on one page: {link}",
         "update": "Updated predicted lineups for Gameweek {gw}, as of {time}. {changes} since our last post.\n\nEvery lineup on one page: {link}",
