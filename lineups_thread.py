@@ -18,6 +18,7 @@ Secrets, in GitHub only and never printed: BUFFER_API_KEY, LINEUPS_FEED_URL.
     python lineups_thread.py                normal run: sends if it is time, to the networks enabled in config.json
     python lineups_thread.py --update       post again with what changed, now
     python lineups_thread.py --draft        save everything as drafts in Buffer, whatever the day
+    ... --only x | instagram                just that network
     python lineups_thread.py --preview DIR  draw the pictures and print the texts, send nothing
 """
 import base64, html, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
@@ -339,9 +340,10 @@ def find_channel(network):
     seen = []
     for org in buffer('{ account { organizations { id } } }')['account']['organizations']:
         for c in buffer('{ channels(input: %s) { id name service } }' % gql({'organizationId': org['id']}))['channels']:
-            if c['service'].lower() in SERVICES[network]:
-                seen.append(c['name'] or '')
-            if c['service'].lower() in SERVICES[network] and (c['name'] or '').lower().lstrip('@') == want:
+            if c['service'].lower() not in SERVICES[network]:
+                continue
+            seen.append(c['name'] or '')
+            if want and seen[-1].lower().lstrip('@') == want:
                 return org['id'], c['id']
     raise Refused('the account @%s is not connected in Buffer (it has: %s)' % (account, ', '.join(seen) or 'none'))
 
@@ -512,6 +514,8 @@ def main(args):
     st = load_state(STATE, {})
     run = Run(st, gw)
     todo = [n for n, o in OPTS['networks'].items() if draft or preview or (o['enabled'] and (update or not run.week.get(n, {}).get('sending')))]
+    if '--only' in args:
+        todo = [n for n in todo if n == args[args.index('--only') + 1]]
     if not todo:
         log('nothing to do for gameweek %d' % gw)
         return 0
