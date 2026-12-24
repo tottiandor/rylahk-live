@@ -552,10 +552,10 @@ def main(args):
     todo = [n for n, o in OPTS['networks'].items() if draft or preview or (update and '--only' in args) or (o['enabled'] and (update or not run.week.get(n, {}).get('sending')))]
     if '--only' in args:
         todo = [n for n in todo if n == args[args.index('--only') + 1]]
-    if not todo:
+    alone = not (draft or update or preview)               # nobody asked for this run
+    if not todo and not alone:
         log('nothing to do for gameweek %d' % gw)
         return 0
-    alone = not (draft or update or preview)               # nobody asked for this run
     warn = alone and day_before(deadline, OPTS['postHoursUK'][1] - 1) <= t    # the last chance is going by
     try:
         page_gw, teams, feed = read()
@@ -564,6 +564,9 @@ def main(args):
             st['seen'] = {k: v for k, v in st.get('seen', {}).items() if int(k) == page_gw - 1}
             st['seen'][str(page_gw)] = names(teams)
             run.save()
+        if not todo:                                       # already posted: only remember the lineups, for next week
+            log('nothing to do for gameweek %d' % gw)
+            return 0
         games = matches(boot, fpl('fixtures/?event=%d' % gw), gw)
         pos = check(gw, page_gw, teams, feed, games)
         why = ready(st.get('seen', {}), gw, teams, feed, t) if alone else None
