@@ -235,7 +235,7 @@ def texts(network, gw, teams, games, diff=None, t=None, more=PREP, old=None):
         return [first]
     out = [first]
     for h, a, ko in games:
-        p = '%s (%s) v %s (%s)' % (CLUBS[h][1], teams[h][0], CLUBS[a][1], teams[a][0])
+        p = '%s v %s' % (CLUBS[h][1], CLUBS[a][1])
         if ko:
             k = london(ko)
             p += '\n%s, %s UK' % (k.strftime('%A ') + str(k.day) + k.strftime(' %B'), k.strftime('%H:%M'))
