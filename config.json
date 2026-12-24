@@ -63,22 +63,22 @@
   "lineupsThread": {
     "settleHours": 2,
     "minChangedClubs": 5,
-    "earlyHoursUK": [9, 21],
-    "hourUK": 19,
+    "postHoursUK": [15, 20],
     "networks": {
       "x": {
-        "enabled": true,
+        "enabled": false,
         "account": "Draft_Society",
-        "text": "Predicted lineups for all 20 Premier League teams, Gameweek {gw} 🧵\n\n84% of our predicted starters have started since August 2023.\n\nEvery lineup on one page: {link}",
-        "update": "Updated predicted lineups, Gameweek {gw} 🔄\n\n{changes} since our last post, as of {time}.\n\nEvery lineup on one page: {link}"
+        "text": "Predicted lineups for Gameweek {gw} 🧵\n\nAll 20 Premier League teams, match by match: {link}",
+        "update": "UPDATED predicted lineups, Gameweek {gw} 🔄\n\n{changes} since our last post, as of {time}.\n\nEvery lineup on one page: {link}"
       },
       "instagram": {
         "enabled": false,
-        "account": "",
-        "text": "Predicted lineups for all 20 Premier League teams, Gameweek {gw}. Swipe for all {n} matches.\n\n84% of our predicted starters have started since August 2023.\n\nEvery lineup on one page: {link}\n\n#PremierLeague #Fantrax #DraftFPL #FantasyFootball #FPL",
-        "update": "Updated predicted lineups for Gameweek {gw}, as of {time}. {changes} since our last post.\n\nEvery lineup on one page: {link}\n\n#PremierLeague #Fantrax #DraftFPL #FantasyFootball #FPL"
+        "account": "thedraftsociety",
+        "text": "Predicted lineups for Gameweek {gw}. Swipe for all {n} matches.\n\nAll 20 teams on one page: {link}",
+        "update": "Updated predicted lineups for Gameweek {gw}, as of {time}. {changes} since our last post.\n\nEvery lineup on one page: {link}",
+        "hashtags": "#PremierLeague #Fantrax #DraftFPL #FantasyFootball #FPL"
       }
     }
   },
-  "_lineupsThread": "The weekly predicted lineups on X and Instagram through Buffer (lineups_thread.py). enabled = it posts by itself; account = the only account it may post to; It goes out once the new gameweek has been left alone for settleHours and minChangedClubs clubs differ from last week, between earlyHoursUK; at latest at hourUK the day before the FPL deadline."
+  "_lineupsThread": "The weekly predicted lineups on X and Instagram through Buffer (lineups_thread.py). enabled = it posts by itself; account = the only account it may post to; It goes out once every club has 11 starters and the right opponent, minChangedClubs clubs differ from last week and the sheet has been left alone for settleHours; between postHoursUK (15-20 UK = 10-15 New York = 16-21 Budapest)."
 }

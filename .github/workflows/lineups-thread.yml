@@ -12,6 +12,11 @@ on:
         type: choice
         options: [normal, update, draft]
         default: normal
+      network:
+        description: 'Which network'
+        type: choice
+        options: [all, x, instagram]
+        default: all
 
 concurrency:
   group: lineups-thread
@@ -41,4 +46,4 @@ jobs:
           git config user.name "rylahk-live bot"
           git config user.email "actions@users.noreply.github.com"
           if [ -z "$BUFFER_API_KEY" ]; then echo "Buffer not connected yet (no BUFFER_API_KEY secret)"; exit 0; fi
-          python lineups_thread.py ${{ inputs.mode == 'draft' && '--draft' || inputs.mode == 'update' && '--update' || '' }}
+          python lineups_thread.py ${{ inputs.mode == 'draft' && '--draft' || inputs.mode == 'update' && '--update' || '' }} ${{ inputs.network == 'x' && '--only x' || inputs.network == 'instagram' && '--only instagram' || '' }}

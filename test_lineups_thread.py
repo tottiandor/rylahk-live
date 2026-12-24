@@ -25,7 +25,17 @@ BOOT = {'teams': [{'id': i, 'short_name': FPL_CODE.get(c, c)} for i, c in enumer
 FIX = [{'event': 18, 'team_h': CODES.index(h), 'team_a': CODES.index(a), 'kickoff_time': '2027-01-02T%02d:30:00Z' % (22 - i)} for i, (h, a) in enumerate(PAIRS)]
 OPP = {**dict(PAIRS), **{a: h for h, a in PAIRS}}
 FEED = {'held': [], 'updated': '2026-12-30T09:00:00Z', 'clubs': {c: {'opp': OPP[c], 'xi': [[n, 'M', ''] for n in reversed(xi(c))]} for c in CODES}}
+def item(title, slug):
+    return '<item><title><![CDATA[%s]]></title><link>https://www.thedraftsociety.com/post/%s</link></item>' % (title, slug)
+
+
+BLOG = item('Gameweek 18 Waiver Wire: Draft EPL', 'ww18') + item('Fantrax EPL: Gameweek 17 Ghost Point Hunters', 'gph17') + item('Tuesday Tactical Takeaway Gameweek 18', 'ttt')
 DUE = datetime(2027, 1, 1, 18, 0, tzinfo=UTC)
+LAST = {c: xi(c)[:10] + ['Old %s' % c] for c in CODES}            # last week's lineups
+
+
+def week(**kw):
+    return {'seen': {'17': LAST}, **kw}
 
 
 class Rules(unittest.TestCase):
@@ -50,20 +60,22 @@ class Rules(unittest.TestCase):
         games = lt.matches(BOOT, FIX, 18)
         self.assertEqual(games[0][:2], PAIRS[-1])               # by kickoff
         t = lt.texts('x', 18, lt.parse_page(page())[1], games)
-        self.assertEqual(len(t), 11)
+        self.assertEqual(len(t), 12)
         self.assertTrue(all(len(x) <= 280 for x in t))
 
-    def test_post_time(self):
-        self.assertEqual(lt.post_time(lt.when('2027-01-02T11:00:00Z')), datetime(2027, 1, 1, 19, tzinfo=UTC))
-        self.assertEqual(lt.post_time(lt.when('2026-08-22T10:00:00Z')), datetime(2026, 8, 21, 18, tzinfo=UTC))   # BST
-        self.assertFalse(lt.is_due(lt.when('2027-01-02T11:00:00Z'), DUE - timedelta(hours=1)))
-        self.assertTrue(lt.is_due(lt.when('2027-01-02T11:00:00Z'), DUE))
-        self.assertFalse(lt.is_due(lt.when('2027-01-02T11:00:00Z'), lt.when('2027-01-02T09:30:00Z')))
+    def test_posting_hours(self):
+        d = datetime(2027, 1, 1, tzinfo=UTC)
+        at = lambda h, m=0: lt.slot(d.replace(hour=h, minute=m))
+        self.assertEqual(at(14, 20), d.replace(hour=15))
+        self.assertEqual(at(16, 5), d.replace(hour=16, minute=5))
+        self.assertEqual((at(13, 59), at(20), at(3)), (None, None, None))
+        self.assertEqual(lt.slot(datetime(2026, 9, 1, 14, tzinfo=UTC)), datetime(2026, 9, 1, 14, tzinfo=UTC))   # 15:00 in summer time
+        self.assertEqual(lt.day_before(lt.when('2026-08-22T10:00:00Z'), 19), datetime(2026, 8, 21, 18, tzinfo=UTC))
 
 
 class Run(unittest.TestCase):
     """The whole run against a pretend Buffer."""
-    def go(self, state, answer=None, account='tds', args=(), is_pushed=True, p=None, on=('x',), t=DUE):
+    def go(self, state, answer=None, account='tds', args=(), is_pushed=True, p=None, on=('x',), t=DUE, blog=BLOG):
         self.sent, self.said = [], []
 
         def http(url, data=None, headers=None, tries=3):
@@ -71,6 +83,13 @@ class Run(unittest.TestCase):
                 return json.dumps(FEED)
             if url.startswith(lt.PAGE):
                 return p or page()
+            if url == lt.BLOG:
+                if blog is None:
+                    raise RuntimeError('answered 500')
+                return blog
+            if '/post/' in url:
+                self.assertIn('ww18', url)
+                return '<a href="https://www.thedraftsociety.com/blog/tags/gameweek-18-1">'
             if url == lt.UPLOADS:
                 return json.dumps({'id': 'pic', 'status': 'ready'})
             q = json.loads(data)['query']
@@ -94,10 +113,10 @@ class Run(unittest.TestCase):
             return lt.main(list(args))
 
     def test_sends_once(self):
-        st = {}
+        st = week()
         self.assertEqual(self.go(st), 0)
         q = self.sent[0]
-        self.assertIn('dueAt: "2027-01-01T19:00:00.000Z"', q)
+        self.assertIn('dueAt: "2027-01-01T18:10:00.000Z"', q)
         self.assertIn('mode: customScheduled', q)
         self.assertEqual(q.count('assets'), 10)
         self.assertIn('c-twitter', q)
@@ -106,14 +125,14 @@ class Run(unittest.TestCase):
         self.assertEqual(self.sent, [])
 
     def test_timeout_is_never_retried(self):
-        st = {}
+        st = week()
         self.go(st, answer=RuntimeError('TimeoutError'))
         self.assertIn('look in Buffer', self.said[0])
         self.go(st)
         self.assertEqual(self.sent, [])
 
     def test_refusal_is_retried_and_told_once(self):
-        st = {}
+        st = week()
         self.go(st, answer={'message': 'limit'})
         self.assertEqual(len(self.said), 1)
         self.go(st, answer={'message': 'limit'})
@@ -121,8 +140,15 @@ class Run(unittest.TestCase):
 
     def test_never_sends(self):
         for kw in (dict(account='Someone'), dict(is_pushed=False), dict(p=page(17)), dict(on=())):
-            self.go({}, **kw)
+            self.go(week(), **kw)
             self.assertEqual(self.sent, [], kw)
+
+    def test_a_person_can_post_one_network_that_is_off(self):
+        self.go({}, args=['--update', '--only', 'instagram'], on=())
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn('c-instagram', self.sent[0])
+        self.go({}, args=['--update'], on=())
+        self.assertEqual(self.sent, [])
 
     def test_draft(self):
         st = {}
@@ -134,7 +160,7 @@ class Run(unittest.TestCase):
         self.assertEqual(self.said, [])
 
     def test_instagram(self):
-        st = {}
+        st = week()
         self.go(st, on=('x', 'instagram'))
         self.assertEqual(len(self.sent), 2)
         q = self.sent[1]
@@ -143,34 +169,53 @@ class Run(unittest.TestCase):
         self.assertNotIn('thread', q)
 
     def test_one_network_failing_leaves_the_other(self):
-        st = {'18': {'x': {'sending': 'x'}}}
+        st = week(**{'18': {'x': {'sending': 'x'}}})
         self.go(st, on=('x', 'instagram'))
         self.assertEqual(len(self.sent), 1)
         self.assertIn('c-instagram', self.sent[0])
 
-    WED = datetime(2026, 12, 30, 12, tzinfo=UTC)
-    LAST = {c: xi(c)[:10] + ['Old %s' % c] for c in CODES}
+    WED = datetime(2026, 12, 30, 16, tzinfo=UTC)
 
-    def test_early_once_the_new_lineups_are_in(self):
-        self.go({'before': self.LAST}, t=self.WED)
-        self.assertIn('dueAt: "2026-12-30T12:10:00.000Z"', self.sent[0])
-        for st, t in (({'before': self.LAST}, self.WED.replace(hour=10)),       # sheet changed an hour ago
-                      ({'before': self.LAST}, self.WED.replace(hour=22)),       # too late in the day
-                      ({'before': {c: xi(c) for c in CODES}}, self.WED),        # still last week's players
+    def test_only_when_the_editor_is_ready(self):
+        self.go(week(), t=self.WED)
+        self.assertIn('dueAt: "2026-12-30T16:10:00.000Z"', self.sent[0])
+        self.go(week(), t=self.WED.replace(hour=14))
+        self.assertIn('dueAt: "2026-12-30T15:00:00.000Z"', self.sent[0])
+        for st, t in ((week(), self.WED.replace(hour=10)),                      # Europe only
+                      (week(), self.WED.replace(hour=21)),
+                      ({'seen': {'17': {c: xi(c) for c in CODES}}}, self.WED),  # still last week's players
                       ({}, self.WED)):
             self.go(st, t=t)
             self.assertEqual((self.sent, self.said), ([], []))
+        with mock.patch.dict(FEED, updated='2026-12-30T15:00:00Z'):             # still typing
+            self.go(week(), t=self.WED)
+            self.assertEqual(self.sent, [])
+        wrong = copy.deepcopy(FEED['clubs'])
+        wrong['ARS']['opp'] = 'TOT'
+        with mock.patch.dict(FEED, clubs=wrong):                                # one wrong opponent stops it all
+            self.go(week(), t=self.WED)
+            self.assertEqual(self.sent, [])
 
-    def test_remembers_last_weeks_lineups(self):
+    def test_never_ready_is_told_the_day_before(self):
+        st = {'seen': {'17': {c: xi(c) for c in CODES}}}
+        self.go(st, t=datetime(2027, 1, 1, 19, 5, tzinfo=UTC))
+        self.assertEqual(self.sent, [])
+        self.assertIn('do not look updated', self.said[0])
+        self.go(st, t=datetime(2027, 1, 1, 20, 5, tzinfo=UTC))
+        self.assertEqual(self.said, [])
+
+    def test_remembers_each_weeks_lineups(self):
         st = {}
         self.go(st, p=page(17), t=self.WED)
-        self.assertEqual(st['before']['ARS'], sorted(xi('ARS')))
-        self.assertEqual((self.sent, self.said), ([], []))
+        self.assertEqual(st['seen']['17']['ARS'], sorted(xi('ARS')))
+        self.go(st, t=self.WED)
+        self.assertEqual(sorted(st['seen']), ['17', '18'])
+        self.assertEqual((self.sent, self.said), ([], []))                      # same players as last week
 
     def test_update(self):
         st = {}
         self.go(st, args=['--update'], t=self.WED)                              # nothing out yet: the first post
-        self.assertIn('84%', self.sent[0])
+        self.assertNotIn('Updated', self.sent[0])
         later = self.WED + timedelta(hours=5)
         self.go(st, args=['--update'], t=later)                                 # nothing changed
         self.assertEqual(self.sent, [])
@@ -187,6 +232,17 @@ class Run(unittest.TestCase):
         self.assertEqual(self.sent[0].count('No changes'), 9)
         self.go(st, t=later + timedelta(hours=3))                               # the timer never posts a second time
         self.assertEqual(self.sent, [])
+
+    def test_links_the_gameweeks_page(self):
+        st = week()
+        self.go(st)
+        self.assertIn('/blog/tags/gameweek-18-1"', self.sent[0])
+        st['18']['x']['xi']['ARS'][0] = 'Old Boy'
+        self.go(st, args=['--update'], t=DUE + timedelta(hours=4))              # same link: not posted twice
+        self.assertNotIn('/blog/', self.sent[0])
+        for blog in (None, item('Gameweek 17 Waiver Wire', 'ww17')):            # no feed, or no article yet
+            self.go(week(), blog=blog)
+            self.assertIn(lt.PREP + '"', self.sent[0])
 
     def test_a_long_page_is_read_quickly(self):
         import time
