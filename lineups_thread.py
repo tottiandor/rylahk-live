@@ -13,7 +13,8 @@ The first post of a gameweek goes out by itself once the editor is ready with al
 It goes out between `postHoursUK`, when both Europe and America are awake. If the editor is
 never ready it does not go out, and Totti hears why the day before the deadline.
 After that the editor's button (google-script "TDS lineups button") starts --update: a new
-post that says who came in and who went out. Never more than one every 30 minutes.
+post that says who came in and who went out. Never more than one every 30 minutes. If he presses it
+before anything went out, it is the week's first post on X, and Instagram follows on the next normal run.
 
 Secrets, in GitHub only and never printed: BUFFER_API_KEY, LINEUPS_FEED_URL.
 
@@ -569,7 +570,9 @@ def main(args):
             return 0
         games = matches(boot, fpl('fixtures/?event=%d' % gw), gw)
         pos = check(gw, page_gw, teams, feed, games)
-        why = ready(st.get('seen', {}), gw, teams, feed, t) if alone else None
+        # once a post went out this gameweek, by itself or with the button, the editor is ready: the other network follows
+        said = any(isinstance(w, dict) and w.get('sending') for w in run.week.values())
+        why = ready(st.get('seen', {}), gw, teams, feed, t) if alone and not said else None
         if why:
             raise NotReady(why)
     except NotReady as e:

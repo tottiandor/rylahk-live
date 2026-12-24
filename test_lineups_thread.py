@@ -212,6 +212,19 @@ class Run(unittest.TestCase):
         self.assertEqual(sorted(st['seen']), ['17', '18'])
         self.assertEqual((self.sent, self.said), ([], []))                      # same players as last week
 
+    def test_instagram_follows_the_button(self):
+        st = {}
+        self.go(st, t=self.WED, args=['--update', '--only', 'x'], on=('x', 'instagram'))
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn('Predicted lineups for Gameweek 18', self.sent[0])        # the first one is not an update
+        self.go(st, t=self.WED.replace(hour=21), on=('x', 'instagram'))         # not at night
+        self.assertEqual(self.sent, [])
+        self.go(st, t=self.WED, on=('x', 'instagram'))
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn('c-instagram', self.sent[0])
+        self.go(st, t=self.WED, on=('x', 'instagram'))
+        self.assertEqual(self.sent, [])
+
     def test_remembers_lineups_posted_by_hand(self):
         st = {'18': {'x': {'sending': '2026-12-30T10:00:00+00:00'}}}
         self.go(st, t=self.WED)
