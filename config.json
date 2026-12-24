@@ -68,8 +68,8 @@
       "x": {
         "enabled": true,
         "account": "Draft_Society",
-        "text": "Predicted lineups for Gameweek {gw} 🧵\n\nAll 20 Premier League teams, match by match.",
-        "update": "UPDATED predicted lineups, Gameweek {gw} 🔄\n\n{changes} since our last post, as of {time}.",
+        "text": "Predicted lineups for Gameweek {gw} 🧵\n\nAll 20 Premier League teams, match by match, for your @Fantrax draft leagues.",
+        "update": "UPDATED predicted lineups, Gameweek {gw} 🔄\n\n{changes} since our last post, as of {time}. Time to check your @Fantrax team.",
         "last": "All 20 Gameweek {gw} lineups on one page{when}: {link}"
       },
       "instagram": {
@@ -77,7 +77,7 @@
         "account": "thedraftsociety",
         "text": "Predicted lineups for Gameweek {gw}. Swipe for all {n} matches.\n\nAll 20 teams on one page: {link}",
         "update": "Updated predicted lineups for Gameweek {gw}, as of {time}. {changes} since our last post.\n\nEvery lineup on one page: {link}",
-        "hashtags": "#PredictedLineups #PremierLeague #Fantrax #DraftFPL #FPL"
+        "hashtags": "#PredictedLineups #PremierLeague #DraftFPL #FPL @fantraxsports"
       }
     }
   },
@@ -94,8 +94,8 @@
       {"match": "Tactical Takeaway", "looksBack": true, "line": "What we learned from the last round of games."}
     ],
     "text": "Our Gameweek {gw} prep is ready:\n\n{list}\n\nRead them all through the link in our bio.",
-    "hashtags": "#PremierLeague #Fantrax #DraftFPL #FantasyFootball #FPL"
+    "hashtags": "#PremierLeague #DraftFPL #FantasyFootball #FPL @fantraxsports"
   },
   "_prepCarousel": "The week's articles as an Instagram carousel (prep_carousel.py). series = the articles it waits for, in slide order; match = words in the title, looksBack = the title has last week's number. On the deadline day, from lastChanceHourUK, it goes out with the articles there are. afterLineups = gameweeks where nothing goes out before the lineups thread on X.",
-  "_lineupsThread": "The weekly predicted lineups on X and Instagram through Buffer (lineups_thread.py). enabled = it posts by itself; account = the only account it may post to; It goes out once every club has 11 starters and the right opponent, minChangedClubs clubs differ from last week and the sheet has been left alone for settleHours; between postHoursUK (15-20 UK = 10-15 New York = 16-21 Budapest)."
+  "_lineupsThread": "Fantrax is @Fantrax on X and @fantraxsports on Instagram. No post may start with an @: X shows it to fewer people. The weekly predicted lineups on X and Instagram through Buffer (lineups_thread.py). enabled = it posts by itself; account = the only account it may post to; It goes out once every club has 11 starters and the right opponent, minChangedClubs clubs differ from last week and the sheet has been left alone for settleHours; between postHoursUK (15-20 UK = 10-15 New York = 16-21 Budapest)."
 }
