@@ -321,12 +321,12 @@ def cover_card(gw, games, note=''):
 
 
 def draw(card, path, tall=False, cover=False):
-    """A picture of the card: 1600x900 for X, 1080x1350 (tall) for Instagram."""
+    """A picture of the card: 1600x900 for X, 1080x1350 (tall) for Instagram. A text in tall is a class for the page."""
     chrome = os.environ.get('CHROME') or next(filter(None, map(shutil.which, ('google-chrome', 'chromium', 'chrome'))), None)
     if not chrome:
         raise RuntimeError('no Chrome to draw the pictures with')
     doc = ('<!DOCTYPE html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans:wght@400;700" rel="stylesheet">'
-           '<style>%s</style><body class="%s">%s%s' % (CSS, 'tall ' * tall + 'cover' * cover, card, FIT))
+           '<style>%s</style><body class="%s">%s%s' % (CSS, ('tall ' if tall else '') + (tall if isinstance(tall, str) else '') + 'cover' * cover, card, FIT))
     with tempfile.TemporaryDirectory() as tmp:
         src = os.path.join(tmp, 'card.html')
         with open(src, 'w', encoding='utf-8') as f:
@@ -335,7 +335,7 @@ def draw(card, path, tall=False, cover=False):
                         '--window-size=' + ('1080,1350' if tall else '1600,900'), '--force-device-scale-factor=1',
                         '--user-data-dir=' + os.path.join(tmp, 'profile'), '--virtual-time-budget=10000', '--screenshot=' + path, 'file://' + src],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
-    if not os.path.exists(path) or os.path.getsize(path) < 40000:
+    if not os.path.exists(path) or os.path.getsize(path) < (15000 if 'bare' in str(tall) else 40000):
         raise RuntimeError('the picture %s came out empty' % os.path.basename(path))
 
 

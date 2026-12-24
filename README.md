@@ -34,6 +34,10 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   who came in and who went out. `enabled` in `config.json` turns each network on. Actions tab →
   **lineups thread** → Run workflow → *draft* saves drafts in Buffer instead. Secrets:
   `BUFFER_API_KEY` (scopes: posts, account, assets) and `LINEUPS_FEED_URL`.
+- **Articles carousel** (`prep_carousel.py`, same workflow): the gameweek's articles on Instagram, one
+  slide each with the header picture, once every series in `prepCarousel` is published. On the deadline
+  day, from 9:00 UK, it goes out with the articles there are. Press photos are left out. *articles-draft*
+  in Run workflow saves a draft.
 
 Every Fantrax call is a read, with no login: the league must stay publicly viewable on Fantrax.
 
