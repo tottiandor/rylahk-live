@@ -55,6 +55,14 @@ class Carousel(unittest.TestCase):
         self.assertEqual(self.sent[0][2], 3)
         self.assertIn('not out: Ghost Point Hunters', self.said[0])
 
+    def test_waits_for_the_lineups(self):
+        with mock.patch.dict(pc.OPTS, afterLineups=[18]):
+            for t in (FRI, SAT):
+                self.go(WEEK, t=t)
+                self.assertEqual((self.sent, self.said), ([], []))
+            self.go(WEEK, st={'18': {'x': {'sending': '2027-01-01T18:00:00+00:00'}}})
+            self.assertEqual(len(self.sent), 1)
+
     def test_extra_article(self):
         self.go(WEEK + [item('Gameweek 18: Fantrax EPL Trade Advice')])
         self.assertIn('Takeaway\nTrade Advice', self.sent[0][1])

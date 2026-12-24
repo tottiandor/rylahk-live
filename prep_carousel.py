@@ -126,6 +126,9 @@ def main(args):
     if alone and mine.get('sending'):
         log('the articles of gameweek %d are already out' % gw)
         return 0
+    if alone and gw in OPTS['afterLineups'] and not load_state(lt.STATE, {}).get(str(gw), {}).get('x', {}).get('sending'):
+        log('the articles of gameweek %d wait for the lineups thread' % gw)
+        return 0
     arts = articles(lt.http(lt.BLOG), gw)[:10]
     gone = missing(arts)
     if len(arts) < 2 or alone and not when(t, deadline, not gone):

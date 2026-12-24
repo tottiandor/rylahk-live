@@ -85,6 +85,7 @@
     "category": "Gameweek Prep",
     "postHoursUK": [15, 23],
     "lastChanceHourUK": 9,
+    "afterLineups": [17],
     "series": [
       {"match": "Sleepers XI", "line": "A full squad of under-the-radar picks."},
       {"match": "Waiver Wire", "line": "The best players to pick up this week."},
@@ -94,6 +95,6 @@
     "text": "Our Gameweek {gw} prep is ready:\n\n{list}\n\nRead them all through the link in our bio.",
     "hashtags": "#PremierLeague #Fantrax #DraftFPL #FantasyFootball #FPL"
   },
-  "_prepCarousel": "The week's articles as an Instagram carousel (prep_carousel.py). series = the articles it waits for, in slide order; match = words in the title, looksBack = the title has last week's number. On the deadline day, from lastChanceHourUK, it goes out with the articles there are.",
+  "_prepCarousel": "The week's articles as an Instagram carousel (prep_carousel.py). series = the articles it waits for, in slide order; match = words in the title, looksBack = the title has last week's number. On the deadline day, from lastChanceHourUK, it goes out with the articles there are. afterLineups = gameweeks where nothing goes out before the lineups thread on X.",
   "_lineupsThread": "The weekly predicted lineups on X and Instagram through Buffer (lineups_thread.py). enabled = it posts by itself; account = the only account it may post to; It goes out once every club has 11 starters and the right opponent, minChangedClubs clubs differ from last week and the sheet has been left alone for settleHours; between postHoursUK (15-20 UK = 10-15 New York = 16-21 Budapest)."
 }
