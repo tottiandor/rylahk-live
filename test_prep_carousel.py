@@ -1,0 +1,84 @@
+"""python test_prep_carousel.py"""
+import json, os, unittest
+from datetime import datetime, timezone
+from unittest import mock
+import prep_carousel as pc
+
+UTC = timezone.utc
+BOOT = {'events': [{'id': 17, 'deadline_time': '2026-12-26T11:00:00Z'}, {'id': 18, 'deadline_time': '2027-01-02T11:00:00Z'}]}
+FRI, SAT = datetime(2027, 1, 1, 21, tzinfo=UTC), datetime(2027, 1, 2, 9, 5, tzinfo=UTC)
+
+
+def item(title, category='Gameweek Prep', image='a.png'):
+    return ('<item><title><![CDATA[%s]]></title><link>https://www.thedraftsociety.com/post/x</link><category><![CDATA[%s]]></category>'
+            '<enclosure url="https://static.wixstatic.com/media/%s/v1/fit/file.png" length="0"/></item>' % (title, category, image))
+
+
+WEEK = [item('Gameweek 18 Sleepers XI: Draft EPL'), item('Tuesday Tactical Takeaway Gameweek 17'),
+        item('Fantrax EPL: Gameweek 18 Ghost Point Hunters'), item('Gameweek 18 Waiver Wire: Draft EPL')]
+OLD = [item('Gameweek 17 Sleepers XI: Draft EPL'), item('Tuesday Tactical Takeaway Gameweek 16'), item('Gameweek 18 party', 'Special Features')]
+
+
+class Carousel(unittest.TestCase):
+    def go(self, items, t=FRI, st=None, args=(), pushed=True, answer='b1', enabled=True):
+        self.sent, self.said, state = [], [], {} if st is None else st
+
+        def create(network, channel, posts, ids, at=None):
+            self.sent.append((network, posts[0], len(ids), at))
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+        with mock.patch.multiple(pc, now=lambda: t, fpl=lambda p: BOOT, telegram=self.said.append, commit_state=lambda m: None, load_state=lambda n, d: state,
+                                 save_state=lambda n, s: (state.clear(), state.update(json.loads(json.dumps(s)))), fetch=lambda u: b'\x89PNG'), \
+                mock.patch.multiple(pc.lt, http=lambda u: ''.join(items), draw=lambda *a, **k: None, upload=lambda p, o: 'pic', find_channel=lambda n: ('o', 'c'),
+                                    pushed=lambda: pushed), mock.patch.object(pc.lt, 'create', create), mock.patch.dict(pc.OPTS, enabled=enabled):
+            return pc.main(list(args))
+
+    def test_all_out(self):
+        st = {}
+        self.go(WEEK + OLD, st=st)
+        network, text, n, at = self.sent[0]
+        self.assertEqual((network, n, at.hour, at.minute), ('instagram', 4, 21, 10))
+        self.assertIn('Sleepers XI\nWaiver Wire\nGhost Point Hunters\nTuesday Tactical Takeaway', text)
+        self.go(WEEK + OLD, st=st)
+        self.assertEqual(self.sent, [])
+
+    def test_waits(self):
+        for kw in (dict(items=WEEK[1:] + OLD), dict(items=WEEK, t=FRI.replace(hour=23)), dict(items=WEEK, t=FRI.replace(hour=10)),
+                   dict(items=WEEK, t=SAT.replace(hour=8)), dict(items=WEEK, t=SAT.replace(hour=10)), dict(items=OLD, t=SAT),
+                   dict(items=WEEK, pushed=False), dict(items=WEEK, enabled=False)):
+            self.go(**kw)
+            self.assertEqual((self.sent, self.said), ([], []), kw)
+
+    def test_last_chance_without_a_skipped_series(self):
+        self.go(WEEK[:2] + WEEK[3:] + OLD, t=SAT)
+        self.assertEqual(self.sent[0][2], 3)
+        self.assertIn('not out: Ghost Point Hunters', self.said[0])
+
+    def test_extra_article(self):
+        self.go(WEEK + [item('Gameweek 18: Fantrax EPL Trade Advice')])
+        self.assertIn('Takeaway\nTrade Advice', self.sent[0][1])
+
+    def test_no_and_maybe(self):
+        st = {}
+        self.go(WEEK, st=st, answer=pc.lt.Refused('limit'))
+        self.assertNotIn('sending', st['18'])
+        self.go(WEEK, st=st, answer=RuntimeError('TimeoutError'))
+        self.assertIn('look in Buffer', self.said[0])
+        self.go(WEEK, st=st)
+        self.assertEqual(self.sent, [])
+
+    def test_draft(self):
+        st = {}
+        self.go(WEEK[:2], t=FRI.replace(hour=5), st=st, args=['--draft'], enabled=False)
+        self.assertIsNone(self.sent[0][3])
+        self.assertEqual((st, self.said), ({}, []))
+
+    def test_press_photos(self):
+        self.assertTrue(pc.is_photo(b'\xff\xd8\xff\xe1..Exif\0\0NIKON'))
+        self.assertFalse(pc.is_photo(b'\xff\xd8\xff\xe0..JFIF'))
+        self.assertFalse(pc.is_photo(b'\x89PNG..Exif\0\0'))
+
+
+if __name__ == '__main__':
+    unittest.main()
