@@ -27,7 +27,7 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   started, each club's recent formations, and `moved`: men whose last starts disagree with it.
 
 - **Lineups posts** (`lineups_thread.py`): once a gameweek, a thread on X and a carousel on
-  Instagram through Buffer, one picture per match, from the public predicted lineups page. They go
+  Instagram through Buffer, a cover and one picture per match, from the public predicted lineups page. They go
   out once every club has its 11 and the right opponent and the sheet has been left alone for
   `settleHours`, between `postHoursUK`. It posts nothing unless the page, the lineups sheet
   and the official fixtures agree. A button outside this repo starts *update*: a new post with
