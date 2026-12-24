@@ -1,0 +1,158 @@
+"""python -m unittest test_lineups_thread   (no network, nothing is sent)"""
+import copy, json, os, unittest
+from datetime import datetime, timedelta, timezone
+from unittest import mock
+import lineups_thread as lt
+
+UTC = timezone.utc
+CODES = list(lt.CLUBS)
+PAIRS = list(zip(CODES[::2], CODES[1::2]))
+FPL_CODE = lt.CFG['fplClubAlias']
+
+
+def xi(c):
+    return ['Man%s %s' % (chr(97 + i), c.title()) for i in range(11)]
+
+
+def page(gw=18, skip=None):
+    return 'Intro.\n\n' + '\n\n'.join(
+        '%s predicted lineup, Gameweek %d\nNext match: X (H)\nFormation: 4-2-3-1\nGoalkeeper: %s\nDefence: %s\nMidfield: %s\nAttack: %s' % (
+            lt.CLUBS[c][0], gw, xi(c)[0], ', '.join(xi(c)[1:5]), ', '.join(xi(c)[5:10]), xi(c)[10]) for c in CODES if c != skip) + '</p>'
+
+
+BOOT = {'teams': [{'id': i, 'short_name': FPL_CODE.get(c, c)} for i, c in enumerate(CODES)],
+        'events': [{'id': 17, 'deadline_time': '2026-12-26T11:00:00Z'}, {'id': 18, 'deadline_time': '2027-01-02T11:00:00Z'}]}
+FIX = [{'event': 18, 'team_h': CODES.index(h), 'team_a': CODES.index(a), 'kickoff_time': '2027-01-02T%02d:30:00Z' % (22 - i)} for i, (h, a) in enumerate(PAIRS)]
+OPP = {**dict(PAIRS), **{a: h for h, a in PAIRS}}
+FEED = {'held': [], 'clubs': {c: {'opp': OPP[c], 'xi': [[n, 'M', ''] for n in reversed(xi(c))]} for c in CODES}}
+DUE = datetime(2027, 1, 1, 18, 0, tzinfo=UTC)
+
+
+class Rules(unittest.TestCase):
+    def check(self, gw=18, p=None, feed=FEED):
+        return lt.check(gw, *lt.parse_page(p or page()), feed, lt.matches(BOOT, FIX, 18))
+
+    def test_good_week(self):
+        self.assertEqual(len(self.check()), 220)
+
+    def test_stops_when_something_is_off(self):
+        def feed(f):
+            d = copy.deepcopy(FEED)
+            f(d)
+            return d
+        for kw in (dict(p=page(17)), dict(p=page(skip='ARS')), dict(feed=feed(lambda d: d['held'].append('ARS'))),
+                   dict(feed=feed(lambda d: d['clubs']['ARS'].update(opp='TOT'))), dict(feed={'error': 'x'}),
+                   dict(feed=feed(lambda d: d['clubs']['ARS']['xi'][0].__setitem__(0, 'Someone Else')))):
+            with self.assertRaises(lt.NotReady):
+                self.check(**kw)
+
+    def test_posts(self):
+        games = lt.matches(BOOT, FIX, 18)
+        self.assertEqual(games[0][:2], PAIRS[-1])               # by kickoff
+        t = lt.texts(18, lt.parse_page(page())[1], games)
+        self.assertEqual(len(t), 11)
+        self.assertTrue(all(len(x) <= 280 for x in t))
+
+    def test_post_time(self):
+        self.assertEqual(lt.post_time(lt.when('2027-01-02T11:00:00Z')), datetime(2027, 1, 1, 19, tzinfo=UTC))
+        self.assertEqual(lt.post_time(lt.when('2026-08-22T10:00:00Z')), datetime(2026, 8, 21, 18, tzinfo=UTC))   # BST
+        self.assertFalse(lt.is_due(lt.when('2027-01-02T11:00:00Z'), DUE - timedelta(hours=1)))
+        self.assertTrue(lt.is_due(lt.when('2027-01-02T11:00:00Z'), DUE))
+        self.assertFalse(lt.is_due(lt.when('2027-01-02T11:00:00Z'), lt.when('2027-01-02T09:30:00Z')))
+
+
+class Run(unittest.TestCase):
+    """The whole run against a pretend Buffer."""
+    def go(self, state, answer=None, account='tds', args=(), is_pushed=True, p=None, on=('x',)):
+        self.sent, self.said = [], []
+
+        def http(url, data=None, headers=None, tries=3):
+            if url == 'feed':
+                return json.dumps(FEED)
+            if url.startswith(lt.PAGE):
+                return p or page()
+            if url == lt.UPLOADS:
+                return json.dumps({'id': 'pic', 'status': 'ready'})
+            q = json.loads(data)['query']
+            if 'createPost' in q:
+                self.assertEqual(tries, 1)
+                self.sent.append(q)
+                if isinstance(answer, Exception):
+                    raise answer
+                return json.dumps({'data': {'createPost': answer or {'post': {'id': 'b1'}}}})
+            if 'channels' in q:
+                return json.dumps({'data': {'channels': [{'id': 'c-' + s, 'name': account, 'service': s} for s in ('twitter', 'instagram')]}})
+            return json.dumps({'data': {'account': {'organizations': [{'id': 'o1'}]}}})
+
+        def draw(card, path, tall=False, cover=False):
+            with open(path, 'wb') as f:
+                f.write(b'x')
+        with mock.patch.multiple(lt, http=http, draw=draw, now=lambda: DUE, pushed=lambda: is_pushed, telegram=self.said.append,
+                                 fpl=lambda path: BOOT if 'boot' in path else FIX, commit_state=lambda m: None,
+                                 load_state=lambda n, d: state, save_state=lambda n, s: None), \
+                mock.patch.dict(lt.OPTS, networks={n: {**o, 'account': 'tds', 'enabled': n in on} for n, o in lt.OPTS['networks'].items()}), mock.patch.dict(os.environ, LINEUPS_FEED_URL='feed', BUFFER_API_KEY='k'):
+            return lt.main(list(args))
+
+    def test_sends_once(self):
+        st = {}
+        self.assertEqual(self.go(st), 0)
+        q = self.sent[0]
+        self.assertIn('dueAt: "2027-01-01T19:00:00.000Z"', q)
+        self.assertIn('mode: customScheduled', q)
+        self.assertEqual(q.count('assets'), 10)
+        self.assertIn('c-twitter', q)
+        self.assertEqual(len(self.said), 1)
+        self.go(st)
+        self.assertEqual(self.sent, [])
+
+    def test_timeout_is_never_retried(self):
+        st = {}
+        self.go(st, answer=RuntimeError('TimeoutError'))
+        self.assertIn('look in Buffer', self.said[0])
+        self.go(st)
+        self.assertEqual(self.sent, [])
+
+    def test_refusal_is_retried_and_told_once(self):
+        st = {}
+        self.go(st, answer={'message': 'limit'})
+        self.assertEqual(len(self.said), 1)
+        self.go(st, answer={'message': 'limit'})
+        self.assertEqual((len(self.sent), len(self.said)), (1, 0))
+
+    def test_never_sends(self):
+        for kw in (dict(account='Someone'), dict(is_pushed=False), dict(p=page(17)), dict(on=())):
+            self.go({}, **kw)
+            self.assertEqual(self.sent, [], kw)
+
+    def test_draft(self):
+        st = {}
+        self.assertEqual(self.go(st, args=['--draft'], on=()), 0)
+        self.assertIn('saveToDraft: true', self.sent[0])
+        self.assertNotIn('dueAt', self.sent[0])
+        self.assertEqual(len(self.sent), 2)
+        self.assertNotIn('sending', str(st))
+
+    def test_instagram(self):
+        st = {}
+        self.go(st, on=('x', 'instagram'))
+        self.assertEqual(len(self.sent), 2)
+        q = self.sent[1]
+        self.assertIn('c-instagram', q)
+        self.assertEqual(q.count('altText'), 11)                # the cover and ten matches
+        self.assertNotIn('thread', q)
+
+    def test_one_network_failing_leaves_the_other(self):
+        st = {'18': {'x': {'sending': 'x'}}}
+        self.go(st, on=('x', 'instagram'))
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn('c-instagram', self.sent[0])
+
+    def test_a_long_page_is_read_quickly(self):
+        import time
+        t = time.time()
+        lt.parse_page('x' * 900000 + page())
+        self.assertLess(time.time() - t, 5)
+
+
+if __name__ == '__main__':
+    unittest.main()

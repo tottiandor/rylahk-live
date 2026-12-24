@@ -44,3 +44,14 @@ jobs:
             n=$(gh run list --workflow live.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
             if [ "$n" = "0" ]; then gh workflow run live.yml && echo "started the live feed"; else echo "live feed already on"; fi
           fi
+      - name: start the lineups thread when it is due
+        # same reason: GitHub's timer may skip the hour it should go out
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: |
+          if python lineups_thread.py --due; then
+            n=$(gh run list --workflow lineups-thread.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
+            if [ "$n" = "0" ]; then gh workflow run lineups-thread.yml && echo "started the lineups thread"; fi
+          fi

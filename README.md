@@ -26,6 +26,13 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   someone; the bot never changes it. `state/slots.json` is the book plus anyone new who has
   started, each club's recent formations, and `moved`: men whose last starts disagree with it.
 
+- **Lineups thread** (`lineups_thread.py`): once a gameweek, at `hourUK` the day before the FPL
+  deadline, a thread on X and a carousel on Instagram through Buffer, one picture per match, from the public
+  predicted lineups page. It posts nothing unless the page, the lineups sheet and the official
+  fixtures agree; otherwise it says why on Telegram and tries again. `enabled` in `config.json`
+  turns each network on. Actions tab → **lineups thread** → Run workflow → tick *draft* saves drafts
+  in Buffer instead. Secrets: `BUFFER_API_KEY` (scopes: posts, account, assets) and `LINEUPS_FEED_URL`.
+
 Every Fantrax call is a read, with no login: the league must stay publicly viewable on Fantrax.
 
 ## Setup (once)
