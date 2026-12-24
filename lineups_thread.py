@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """The weekly predicted lineups on X (a thread) and Instagram (a carousel), sent through Buffer.
 
-Once a gameweek, the evening before the FPL deadline: reads the public lineups page
-(formation and names, in slot order), checks it against the editor's feed and the official
-fixtures, draws one picture per match and schedules the posts in Buffer. Nobody looks at it
-first, so anything that does not add up stops it: it tells Totti on Telegram and tries again
-on the next run, until two hours before the deadline.
+Reads the public lineups page (formation and names, in slot order), checks it against the
+editor's feed and the official fixtures, draws one picture per match and schedules the posts
+in Buffer. Nobody looks at it first, so anything that does not add up stops it.
+
+The first post of a gameweek goes out by itself:
+  early     once the editor has put the new gameweek in and left it alone for `settleHours`
+            (at least `minChangedClubs` clubs must differ from last week's lineups, because
+            the opponents can roll over before the players do), between `earlyHoursUK`
+  at latest at `hourUK` the day before the FPL deadline
+After that the editor's button (google-script "TDS lineups button") starts --update: a new
+post that says who came in and who went out. Never more than one every 30 minutes.
 
 Secrets, in GitHub only and never printed: BUFFER_API_KEY, LINEUPS_FEED_URL.
 
-    python lineups_thread.py                normal run: sends when it is due, to the networks enabled in config.json
-    python lineups_thread.py --preview DIR  draw the pictures and print the texts, send nothing
+    python lineups_thread.py                normal run: sends if it is time, to the networks enabled in config.json
+    python lineups_thread.py --update       post again with what changed, now
     python lineups_thread.py --draft        save everything as drafts in Buffer, whatever the day
-    python lineups_thread.py --due          exit 0 if a run is needed now
+    python lineups_thread.py --preview DIR  draw the pictures and print the texts, send nothing
 """
 import base64, html, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -157,15 +163,54 @@ def check(gw, page_gw, teams, feed, games):
     return pos
 
 
-def texts(gw, teams, games):
-    """The opener, then one post per match."""
-    out = [OPTS['networks']['x']['text'].format(gw=gw, link=PAGE)]
+def names(teams):
+    return {c: sorted(xi) for c, (_, xi) in teams.items()}
+
+
+def changes(old, teams):
+    """{club: (in, out)} against the lineups of the last post, or of last week."""
+    out = {}
+    for c, (_, xi) in teams.items():
+        was = {norm(n) for n in old.get(c, [])}
+        came, went = [n for n in xi if norm(n) not in was], [n for n in old.get(c, []) if norm(n) not in {norm(x) for x in xi}]
+        if came or went:
+            out[c] = (came, went)
+    return out
+
+
+def swaps(club, diff):
+    came, went = diff[club]
+    return '%s: %s in, %s out' % (CLUBS[club][1], ', '.join(map(short, came)) or 'nobody', ', '.join(map(short, went)) or 'nobody')
+
+
+def clock(t):
+    k = london(t)
+    return k.strftime('%A ') + k.strftime('%H:%M') + ' UK'
+
+
+def texts(network, gw, teams, games, diff=None, t=None):
+    """What the post says. X: the opener, then one per match. Instagram: one caption.
+    diff and t: an update. The time is in every text, because X refuses a post it has seen before."""
+    o, n = OPTS['networks'][network], sum(len(i) for i, _ in (diff or {}).values())
+    link = PAGE if network == 'x' else PAGE.split('www.')[1]
+    first = o['text' if diff is None else 'update'].format(gw=gw, link=link, n=len(games), time=t and clock(t), changes='%d change%s' % (n, '' if n == 1 else 's'))
+    if network == 'instagram':
+        if diff:
+            more = '\n\n' + '\n'.join(swaps(c, diff) for c in sorted(diff, key=lambda c: CLUBS[c][1]))
+            first += more if len(first + more) <= 2000 else ''
+        return [first]
+    out = [first]
     for h, a, ko in games:
-        t = '%s (%s) v %s (%s)' % (CLUBS[h][1], teams[h][0], CLUBS[a][1], teams[a][0])
+        p = '%s (%s) v %s (%s)' % (CLUBS[h][1], teams[h][0], CLUBS[a][1], teams[a][0])
         if ko:
             k = london(ko)
-            t += '\n%s, %s UK' % (k.strftime('%A ') + str(k.day) + k.strftime(' %B'), k.strftime('%H:%M'))
-        out.append(t)
+            p += '\n%s, %s UK' % (k.strftime('%A ') + str(k.day) + k.strftime(' %B'), k.strftime('%H:%M'))
+        if diff is not None:
+            mine = [c for c in (h, a) if c in diff]
+            p += '\n\nUpdated ' + clock(t)
+            more = ''.join('\n' + swaps(c, diff) for c in mine) or '\nNo changes'
+            p += more if len(p + more) <= 280 else '\n%d changes' % sum(len(diff[c][0]) for c in mine)
+        out.append(p)
     return out
 
 
@@ -233,10 +278,10 @@ def match_card(gw, home, away, teams, pos):
         gw, side(home, *teams[home], pos), side(away, *teams[away], pos)))
 
 
-def cover_card(gw, games):
+def cover_card(gw, games, note=''):
     rows = ''.join('<li><span>%s</span>%s<i>v</i>%s<span>%s</span></li>' % (
         html.escape(CLUBS[h][1]), shirt(h), shirt(a), html.escape(CLUBS[a][1])) for h, a, _ in games)
-    return '<h1>Predicted XIs <span style="color:#d0a732">Gameweek %d</span></h1><ul>%s</ul><p>thedraftsociety.com</p>' % (gw, rows)
+    return '<h1>Predicted XIs <span style="color:#d0a732">Gameweek %d</span></h1><ul>%s</ul><p>%sthedraftsociety.com</p>' % (gw, rows, html.escape(note))
 
 
 def draw(card, path, tall=False, cover=False):
@@ -341,29 +386,42 @@ def pushed():
     return r.returncode == 0 and r.stdout.strip() == '0'
 
 
-def gather(gw, boot):
-    """Everything the thread needs, checked: (matches, teams, Fantrax positions)."""
+def read():
+    """(gameweek on the page, teams, the feed). NotReady if either can't be read."""
     if not os.environ.get('LINEUPS_FEED_URL'):
         raise NotReady('the LINEUPS_FEED_URL secret is missing')
-    games = matches(boot, fpl('fixtures/?event=%d' % gw), gw)
     try:
         feed = json.loads(http(os.environ['LINEUPS_FEED_URL']))
     except (RuntimeError, ValueError) as e:
-        raise NotReady("the lineups sheet could not be read (%s)" % (e if isinstance(e, RuntimeError) else 'not an answer'))
+        raise NotReady('the lineups sheet could not be read (%s)' % (e if isinstance(e, RuntimeError) else 'not an answer'))
     try:
-        page_gw, teams = parse_page(http('%s?t=%d' % (PAGE, time.time())))
+        return (*parse_page(http('%s?t=%d' % (PAGE, time.time()))), feed)
     except RuntimeError as e:
         raise NotReady('the lineups page could not be read (%s)' % e)
-    return games, teams, check(gw, page_gw, teams, feed, games)
 
 
-def pictures(network, gw, games, teams, pos, folder):
+def early(st, teams, feed, t):
+    """Has the editor finished putting the new gameweek in? (yes or no, why)"""
+    if not OPTS['earlyHoursUK'][0] <= london(t).hour < OPTS['earlyHoursUK'][1]:
+        return False, 'not at this hour'
+    if not st.get('before'):
+        return False, "last week's lineups are not known"
+    n = len(changes(st['before'], teams))
+    if n < OPTS['minChangedClubs']:
+        return False, 'only %d clubs differ from last week' % n
+    quiet = t - when(feed['updated'])
+    if quiet < timedelta(hours=OPTS['settleHours']):
+        return False, 'the sheet changed %d minutes ago' % (quiet.total_seconds() / 60)
+    return True, '%d clubs differ from last week' % n
+
+
+def pictures(network, gw, games, teams, pos, folder, note=''):
     """[(file, description)], one per match by kickoff; on Instagram a cover comes first."""
     tall, out = network == 'instagram', []
     name = os.path.join(os.path.abspath(folder), 'gw%d-%s-' % (gw, network))
     if tall:
         out.append((name + '00-cover.png', 'Premier League Gameweek %d fixtures' % gw))
-        draw(cover_card(gw, games), out[0][0], tall=True, cover=True)
+        draw(cover_card(gw, games, note), out[0][0], tall=True, cover=True)
     for i, (h, a, _) in enumerate(games, 1):
         out.append(('%s%02d-%s-%s.png' % (name, i, h, a), 'Predicted lineups. ' + ' '.join(
             '%s (%s): %s.' % (CLUBS[c][1], teams[c][0], ', '.join(teams[c][1])) for c in (h, a))))
@@ -372,62 +430,72 @@ def pictures(network, gw, games, teams, pos, folder):
     return out
 
 
-def words(network, gw, teams, games):
-    return texts(gw, teams, games) if network == 'x' else [OPTS['networks']['instagram']['text'].format(gw=gw, link=PAGE.split('www.')[1], n=len(games))]
+class Run:
+    def __init__(self, st, gw):
+        self.st, self.gw = st, gw
+        self.week = st.setdefault(str(gw), {})
 
-
-def send(network, gw, deadline, st, boot, draft):
-    """One network's post, start to finish. True if it went to Buffer."""
-    label, mine = LABEL[network], st.setdefault(str(gw), {}).setdefault(network, {})
-
-    def save():
-        save_state(STATE, st)
+    def save(self):
+        save_state(STATE, self.st)
         commit_state('lineups thread state')
 
-    def tell(text):
-        """One Telegram message per problem per gameweek."""
+    def tell(self, network, text, again=False):
+        """Telegram, and the state file, which the editor's button shows. The same problem is told once per gameweek."""
+        text = 'Predicted lineups, Gameweek %d: %s' % (self.gw, text)
         log(text)
-        if mine.get('told') != text:
+        mine = self.week.setdefault(network, {})
+        if again or mine.get('told') != text:
             telegram(text)
-            mine['told'] = text
-            save()
+            mine.update(told=text, toldAt=now().isoformat(timespec='seconds'))
+            self.save()
 
-    sent = False
-    try:
-        games, teams, pos = gather(gw, boot)
-        posts = words(network, gw, teams, games)
-        org, channel = find_channel(network)
-        with tempfile.TemporaryDirectory() as tmp:
-            ids = [(upload(p, org), alt) for p, alt in pictures(network, gw, games, teams, pos, tmp)]
-        if draft:
-            create(network, channel, posts, ids)
-            log('draft saved in Buffer: %s' % label)
-            return True
-        at = max(post_time(deadline), now() + timedelta(minutes=10))
-        mine['sending'] = at.isoformat()                # written down before sending, so it can never go out twice
-        save()
-        if not pushed():
-            log('could not save the state: not sending')
+    def send(self, network, games, teams, pos, at=None, update=False):
+        """One network's post, start to finish; without `at` a draft. True if it went to Buffer."""
+        label, mine = LABEL[network], self.week.setdefault(network, {})
+        old, sent, t = dict(mine), False, now()
+        diff = changes(mine['xi'], teams) if update and mine.get('xi') else None
+        if update and mine.get('sending') and t - when(mine['sending']) < timedelta(minutes=30):
+            self.tell(network, 'the %s was not updated: the last one is less than 30 minutes old.' % label, True)
             return False
-        sent = True
-        mine['id'] = create(network, channel, posts, ids, at)
-        save()
-        tell('Predicted lineups for Gameweek %d: the %s is scheduled for %s UK. To stop it, delete it in Buffer.' % (gw, label, london(at).strftime('%H:%M')))
-        return True
-    except Refused as e:
-        mine.pop('sending', None)                       # Buffer said no, so the next run may try again
-        why = str(e)
-    except NotReady as e:
-        why = str(e)
-    except Exception as e:
-        why = type(e).__name__ + ('' if isinstance(e, subprocess.SubprocessError) else ': %s' % e)
-        if sent:
-            why += '. It may have been scheduled anyway: look in Buffer. I will not try again this week'
-    if draft:
-        log('no draft of the %s: %s' % (label, why))
-    else:
-        tell('Predicted lineups for Gameweek %d: the %s was not sent: %s.' % (gw, label, why))
-    return False
+        if diff == {}:
+            self.tell(network, 'the %s was not updated: no player has changed since the last post.' % label, True)
+            return False
+        try:
+            posts = texts(network, self.gw, teams, games, diff, t)
+            org, channel = find_channel(network)
+            with tempfile.TemporaryDirectory() as tmp:
+                note = 'Updated %s  |  ' % clock(t) if diff else ''
+                ids = [(upload(p, org), alt) for p, alt in pictures(network, self.gw, games, teams, pos, tmp, note)]
+            if not at:
+                create(network, channel, posts, ids)
+                log('draft saved in Buffer: %s' % label)
+                return True
+            at = max(at, now() + timedelta(minutes=5 if update else 10))
+            mine.pop('id', None)
+            mine.update(sending=at.isoformat(), xi=names(teams))    # written down before sending, so it can never go out twice
+            self.save()
+            if not pushed():
+                log('could not save the state: not sending')
+                return False
+            sent = True
+            mine['id'] = create(network, channel, posts, ids, at)
+            self.save()
+            self.tell(network, 'the %s%s is scheduled for %s. To stop it, delete it in Buffer.' % (label, ' update' if diff else '', clock(at)))
+            return True
+        except Refused as e:
+            told = {k: mine[k] for k in ('told', 'toldAt') if k in mine}
+            mine.clear()
+            mine.update(old, **told)                        # Buffer said no: as if this run had not happened
+            why = str(e)
+        except Exception as e:
+            why = type(e).__name__ + ('' if isinstance(e, subprocess.SubprocessError) else ': %s' % e)
+            if sent:
+                why += '. It may have been scheduled anyway: look in Buffer. I will not try again by myself'
+        if at:
+            self.tell(network, 'the %s was not sent: %s.' % (label, why), update)
+        else:
+            log('no draft of the %s: %s' % (label, why))
+        return False
 
 
 def main(args):
@@ -437,26 +505,46 @@ def main(args):
     if not gw:
         log('the season is over')
         return 1
-    if '--preview' in args:
+    draft, update, preview = '--draft' in args, '--update' in args, '--preview' in args
+    st = load_state(STATE, {})
+    run = Run(st, gw)
+    todo = [n for n, o in OPTS['networks'].items() if draft or preview or (o['enabled'] and (update or not run.week.get(n, {}).get('sending')))]
+    if not todo:
+        log('nothing to do for gameweek %d' % gw)
+        return 0
+    last_call = is_due(deadline, t)
+    try:
+        page_gw, teams, feed = read()
+        if page_gw < gw and st.get('before') != names(teams):
+            st['before'] = names(teams)                     # last week's lineups, to see when the new ones are in
+            if not (draft or preview):
+                run.save()
+        games = matches(boot, fpl('fixtures/?event=%d' % gw), gw)
+        pos = check(gw, page_gw, teams, feed, games)
+    except NotReady as e:
+        if update or (last_call and not (draft or preview)):
+            for n in todo:
+                run.tell(n, 'the %s was not sent: %s.' % (LABEL[n], e), update)
+        else:
+            log('not ready:', e)
+        return 1 if update or draft or preview or last_call else 0
+
+    if preview:
         folder = args[args.index('--preview') + 1]
         os.makedirs(folder, exist_ok=True)
-        games, teams, pos = gather(gw, boot)
-        for n in OPTS['networks']:
+        for n in todo:
             pictures(n, gw, games, teams, pos, folder)
-            print('\n===== %s =====\n' % LABEL[n] + '\n\n---\n\n'.join(words(n, gw, teams, games)))
-        print('\nWould go out at %s UK' % london(post_time(deadline)).strftime('%a %d %b %H:%M'))
+            print('\n===== %s =====\n' % LABEL[n] + '\n\n---\n\n'.join(texts(n, gw, teams, games)))
         return 0
-
-    st = load_state(STATE, {})
-    draft = '--draft' in args
-    todo = [n for n, o in OPTS['networks'].items() if draft or
-            (o['enabled'] and is_due(deadline, t) and not st.get(str(gw), {}).get(n, {}).get('sending'))]
-    if '--due' in args:
-        return 0 if todo else 1
-    if not todo:
-        log('nothing to do: gameweek %d, post time %s UTC, state %s' % (gw, post_time(deadline).strftime('%a %d %b %H:%M'), st.get(str(gw))))
-        return 0
-    return 0 if all([send(n, gw, deadline, st, boot, draft) for n in todo]) else 1
+    at = None if draft else t
+    if not draft and not update:
+        ok, why = early(st, teams, feed, t)
+        log('early:', ok, why)
+        if not ok and not last_call:
+            return 0
+        if not ok:
+            at = max(t, post_time(deadline))
+    return 0 if all([run.send(n, games, teams, pos, at, update) for n in todo]) else 1
 
 
 if __name__ == '__main__':

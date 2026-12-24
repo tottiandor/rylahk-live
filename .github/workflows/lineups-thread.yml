@@ -1,15 +1,17 @@
 name: lineups thread
-# The weekly predicted lineups on X and Instagram, through Buffer: scheduled the evening before the
-# FPL deadline. GitHub's timer is throttled, so the bot workflow starts it too when it is due.
+# The weekly predicted lineups on X and Instagram, through Buffer. GitHub's timer only runs every
+# few hours, so a script in Totti's Google account starts this every hour, and with
+# mode "update" when the lineups editor presses his button.
 on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
-      draft:
-        description: 'Only save drafts in Buffer (a test, posts nothing)'
-        type: boolean
-        default: false
+      mode:
+        description: 'normal: post if it is time. update: post again with the changes. draft: only save drafts in Buffer'
+        type: choice
+        options: [normal, update, draft]
+        default: normal
 
 concurrency:
   group: lineups-thread
@@ -39,4 +41,4 @@ jobs:
           git config user.name "rylahk-live bot"
           git config user.email "actions@users.noreply.github.com"
           if [ -z "$BUFFER_API_KEY" ]; then echo "Buffer not connected yet (no BUFFER_API_KEY secret)"; exit 0; fi
-          python lineups_thread.py ${{ inputs.draft && '--draft' || '' }}
+          python lineups_thread.py ${{ inputs.mode == 'draft' && '--draft' || inputs.mode == 'update' && '--update' || '' }}
