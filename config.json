@@ -69,7 +69,7 @@
         "enabled": false,
         "account": "Draft_Society",
         "text": "Predicted lineups for Gameweek {gw} 🧵\n\nAll 20 Premier League teams, match by match: {link}",
-        "update": "Updated predicted lineups, Gameweek {gw} 🔄\n\n{changes} since our last post, as of {time}.\n\nEvery lineup on one page: {link}"
+        "update": "UPDATED predicted lineups, Gameweek {gw} 🔄\n\n{changes} since our last post, as of {time}.\n\nEvery lineup on one page: {link}"
       },
       "instagram": {
         "enabled": false,
