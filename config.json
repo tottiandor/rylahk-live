@@ -74,7 +74,7 @@
       },
       "instagram": {
         "enabled": false,
-        "account": "",
+        "account": "thedraftsociety",
         "text": "Predicted lineups for Gameweek {gw}. Swipe for all {n} matches.\n\nAll 20 teams on one page: {link}",
         "update": "Updated predicted lineups for Gameweek {gw}, as of {time}. {changes} since our last post.\n\nEvery lineup on one page: {link}",
         "hashtags": "#PremierLeague #Fantrax #DraftFPL #FantasyFootball #FPL"
