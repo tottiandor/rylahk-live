@@ -34,7 +34,7 @@
     "BRF": "BRE",
     "NOT": "NFO"
   },
-  "fotmobClubs": {
+  "clubNames": {
     "ARS": "Arsenal",
     "AVL": "Aston Villa",
     "BHA": "Brighton & Hove Albion",
@@ -56,8 +56,29 @@
     "SUN": "Sunderland",
     "TOT": "Tottenham Hotspur"
   },
-  "_fotmobClubs": "Fantrax club code -> FotMob club name. Update when clubs are promoted or relegated.",
+  "_clubNames": "Fantrax club code -> club name as ESPN and RotoWire write it (matched loosely). Update when clubs are promoted or relegated.",
   "waitMinutes": 300,
   "relayHours": 18,
-  "_relay": "GitHub throttles timers: a live run that starts early waits up to waitMinutes for kickoff, and while a game is within relayHours each run starts the next one."
+  "_relay": "GitHub throttles timers: a live run that starts early waits up to waitMinutes for kickoff, and while a game is within relayHours each run starts the next one.",
+  "lineupsThread": {
+    "settleHours": 2,
+    "minChangedClubs": 5,
+    "earlyHoursUK": [9, 21],
+    "hourUK": 19,
+    "networks": {
+      "x": {
+        "enabled": true,
+        "account": "Draft_Society",
+        "text": "Predicted lineups for all 20 Premier League teams, Gameweek {gw} 🧵\n\n84% of our predicted starters have started since August 2023.\n\nEvery lineup on one page: {link}",
+        "update": "Updated predicted lineups, Gameweek {gw} 🔄\n\n{changes} since our last post, as of {time}.\n\nEvery lineup on one page: {link}"
+      },
+      "instagram": {
+        "enabled": false,
+        "account": "",
+        "text": "Predicted lineups for all 20 Premier League teams, Gameweek {gw}. Swipe for all {n} matches.\n\n84% of our predicted starters have started since August 2023.\n\nEvery lineup on one page: {link}\n\n#PremierLeague #Fantrax #DraftFPL #FantasyFootball #FPL",
+        "update": "Updated predicted lineups for Gameweek {gw}, as of {time}. {changes} since our last post.\n\nEvery lineup on one page: {link}\n\n#PremierLeague #Fantrax #DraftFPL #FantasyFootball #FPL"
+      }
+    }
+  },
+  "_lineupsThread": "The weekly predicted lineups on X and Instagram through Buffer (lineups_thread.py). enabled = it posts by itself; account = the only account it may post to; It goes out once the new gameweek has been left alone for settleHours and minChangedClubs clubs differ from last week, between earlyHoursUK; at latest at hourUK the day before the FPL deadline."
 }

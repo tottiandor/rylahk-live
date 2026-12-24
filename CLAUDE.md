@@ -12,6 +12,8 @@ Rules:
   `/etc/rylahk-live.env` there (mode 600, typed in by Totti during `deploy/setup.sh`). Never
   write it to any other file, commit it or print it. Totti sets it with
   `python setup_telegram.py` in his own terminal.
+- The Buffer key and the lineups feed address (`BUFFER_API_KEY`, `LINEUPS_FEED_URL`) also live only in
+  GitHub secrets. `lineups_thread.py` posts to X and Instagram with nobody checking first: keep its checks strict.
 - The repo is public: nothing private (e-mails, recipients) goes in it.
 - Join Fantrax and FPL players on ids (`state/injuries.json` idmap, `idmap_manual.json`), never
   on names at alert time.

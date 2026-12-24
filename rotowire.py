@@ -49,3 +49,46 @@ def match(item, players, rwmap):
         rwmap[item['player']] = hit[0]
         return hit[0]
     return None
+
+
+LINEUPS = 'https://www.rotowire.com/soccer/lineups.php'
+
+
+def _players(ul):
+    """[{'player': RotoWire id, 'name', 'tag'}] from one block of a line-up list."""
+    out = []
+    for li in re.findall(r'<li class="lineup__player">(.*?)</li>', ul, re.S):
+        a = re.search(r'title="([^"]*)" href="/soccer/player/([^"]+)"', li)
+        if not a:
+            continue
+        tag = re.search(r'lineup__inj">([^<]*)<', li)
+        out.append({'player': a.group(2), 'name': html.unescape(a.group(1)),
+                    'tag': _text(tag.group(1)) if tag else ''})
+    return out
+
+
+def lineups():
+    """RotoWire's Premier League line-ups page: per match, both teams' names, their XI
+    (predicted or confirmed) and their injury list, and whether BOTH line-ups are confirmed.
+    It has no bench."""
+    req = urllib.request.Request(LINEUPS, headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        page = r.read().decode('utf-8', 'ignore')
+    games = []
+    for blk in page.split('<div class="lineup is-soccer')[1:]:
+        teams = re.findall(r'lineup__mteam is-(home|visit)">\s*([^<]+?)\s*<', blk)
+        lists = dict(re.findall(r'<ul class="lineup__list is-(home|visit)">(.*?)</ul>', blk, re.S))
+        names = dict(teams)
+        if not names.get('home') or not names.get('visit') or len(lists) < 2:
+            continue
+        g = {'home': _text(names['home']), 'away': _text(names['visit']), 'confirmed': True}
+        for side, key in (('home', 'home'), ('visit', 'away')):
+            ul = lists[side]
+            status = re.search(r'lineup__status[^>]*>(.*?)</li>', ul, re.S)
+            if 'confirmed' not in _text(status.group(1) if status else '').lower():
+                g['confirmed'] = False
+            xi, _, out = ul.partition('lineup__title is-middle')
+            g[key + 'XI'] = _players(xi)
+            g[key + 'Out'] = _players(out)
+        games.append(g)
+    return games

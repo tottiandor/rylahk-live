@@ -1,0 +1,44 @@
+name: lineups thread
+# The weekly predicted lineups on X and Instagram, through Buffer. GitHub's timer only runs every
+# few hours, so a script in Totti's Google account starts this every hour, and with
+# mode "update" when the lineups editor presses his button.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'normal: post if it is time. update: post again with the changes. draft: only save drafts in Buffer'
+        type: choice
+        options: [normal, update, draft]
+        default: normal
+
+concurrency:
+  group: lineups-thread
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  thread:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: thread
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          LINEUPS_FEED_URL: ${{ secrets.LINEUPS_FEED_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COMMIT_STATE: '1'
+          PYTHONUTF8: '1'
+        run: |
+          git config user.name "rylahk-live bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -z "$BUFFER_API_KEY" ]; then echo "Buffer not connected yet (no BUFFER_API_KEY secret)"; exit 0; fi
+          python lineups_thread.py ${{ inputs.mode == 'draft' && '--draft' || inputs.mode == 'update' && '--update' || '' }}

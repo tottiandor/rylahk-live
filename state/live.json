@@ -3,7 +3,7 @@
   "announced": true,
   "digest": {
    "6jj1vsj8mruuonm3": {},
-   "l62hlf3cmrcqtjay": {}
+   "pnwb3dp7ms76d6jt": {}
   },
   "finalSent": false,
   "games": {},
@@ -57,18 +57,18 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1797281231.9680622,
+  "lastDigest": 1797890537.705412,
   "me": "6jj1vsj8mruuonm3",
   "names": {
-   "032f9": {
-    "club": "EVE",
-    "pos": "G",
-    "short": "J. Pickford"
+   "02lp5": {
+    "club": "BOU",
+    "pos": "D",
+    "short": "A. Smith"
    },
-   "03fgo": {
-    "club": "TOT",
-    "pos": "F",
-    "short": "D. Solanke"
+   "03rzp": {
+    "club": "FUL",
+    "pos": "D",
+    "short": "Antonee Robinson"
    },
    "0414o": {
     "club": "TOT",
@@ -80,45 +80,50 @@
     "pos": "M",
     "short": "M. Gibbs-White"
    },
+   "04sjt": {
+    "club": "LIV",
+    "pos": "G",
+    "short": "Alisson Becker"
+   },
+   "04tsb": {
+    "club": "ARS",
+    "pos": "F",
+    "short": "V. Gyökeres"
+   },
    "04ug0": {
     "club": "LEE",
     "pos": "M",
     "short": "S. Longstaff"
    },
-   "04yo7": {
-    "club": "MUN",
+   "04y92": {
+    "club": "ARS",
     "pos": "M",
-    "short": "Y. Tielemans"
+    "short": "B. Saka"
+   },
+   "0521z": {
+    "club": "LEE",
+    "pos": "D",
+    "short": "J. Justin"
    },
    "05g2o": {
     "club": "CHE",
     "pos": "F",
     "short": "Joao Pedro"
    },
-   "05gcc": {
-    "club": "EVE",
-    "pos": "M",
-    "short": "K. Dewsbury-Hall"
-   },
    "05l2z": {
     "club": "COV",
     "pos": "D",
     "short": "B. Thomas"
    },
-   "05nt6": {
-    "club": "ARS",
+   "05o2p": {
+    "club": "HUL",
     "pos": "M",
-    "short": "E. Eze"
+    "short": "R. Slater"
    },
-   "05oh0": {
-    "club": "TOT",
-    "pos": "D",
-    "short": "J. van Hecke"
-   },
-   "05r9b": {
-    "club": "ARS",
+   "05rb8": {
+    "club": "CHE",
     "pos": "M",
-    "short": "M. Odegaard"
+    "short": "Moises Caicedo"
    },
    "05trb": {
     "club": "MUN",
@@ -130,55 +135,50 @@
     "pos": "M",
     "short": "M. Tavernier"
    },
-   "063zi": {
-    "club": "MCI",
-    "pos": "D",
-    "short": "Matheus Nunes"
-   },
-   "0646f": {
-    "club": "LIV",
-    "pos": "F",
-    "short": "A. Isak"
-   },
    "06clt": {
     "club": "BOU",
     "pos": "M",
     "short": "J. Kluivert"
    },
-   "06ezb": {
-    "club": "TOT",
+   "06do9": {
+    "club": "LIV",
     "pos": "D",
-    "short": "M. van de Ven"
+    "short": "M. Kerkez"
    },
-   "06fup": {
+   "06ex4": {
     "club": "MCI",
-    "pos": "M",
-    "short": "J. Doku"
-   },
-   "06jgi": {
-    "club": "NOT",
     "pos": "D",
-    "short": "D. Munoz"
+    "short": "J. Gvardiol"
    },
-   "06mow": {
-    "club": "CRY",
-    "pos": "F",
-    "short": "J. Strand Larsen"
+   "06kwp": {
+    "club": "CHE",
+    "pos": "D",
+    "short": "J. Acheampong"
    },
    "06r5b": {
     "club": "BHA",
     "pos": "M",
     "short": "Diego Gomez"
    },
-   "06r9w": {
-    "club": "MCI",
-    "pos": "D",
-    "short": "A. Khusanov"
-   },
-   "06rf9": {
-    "club": "TOT",
+   "06uzo": {
+    "club": "IPS",
     "pos": "F",
-    "short": "Omar Marmoush"
+    "short": "Z. Flemming"
+   },
+   "06v0g": {
+    "club": "SUN",
+    "pos": "D",
+    "short": "T. Hume"
+   },
+   "06v0m": {
+    "club": "SUN",
+    "pos": "D",
+    "short": "L. O'Nien"
+   },
+   "06v0t": {
+    "club": "SUN",
+    "pos": "F",
+    "short": "W. Isidor"
    },
    "06v21": {
     "club": "LIV",
@@ -195,25 +195,25 @@
     "pos": "D",
     "short": "N. Mukiele"
    },
-   "070hj": {
-    "club": "FUL",
-    "pos": "F",
-    "short": "Kevin"
+   "070hs": {
+    "club": "MCI",
+    "pos": "G",
+    "short": "G. Donnarumma"
    },
-   "072zs": {
-    "club": "SUN",
+   "072wq": {
+    "club": "BOU",
+    "pos": "F",
+    "short": "Rayan"
+   },
+   "07877": {
+    "club": "BRF",
     "pos": "M",
-    "short": "N. Angulo"
+    "short": "M. Sangaré"
    },
    "078j4": {
     "club": "NOT",
     "pos": "D",
     "short": "O. Diomande"
-   },
-   "078wl": {
-    "club": "AVL",
-    "pos": "G",
-    "short": "Z. Suzuki"
    },
    "0793x": {
     "club": "AVL",
@@ -221,11 +221,11 @@
     "short": "I. Mbaye"
    }
   },
-  "opp": "l62hlf3cmrcqtjay",
-  "period": 16,
+  "opp": "pnwb3dp7ms76d6jt",
+  "period": 17,
   "prev": {
    "6jj1vsj8mruuonm3": {},
-   "l62hlf3cmrcqtjay": {}
+   "pnwb3dp7ms76d6jt": {}
   },
   "started": false,
   "teamNames": {
@@ -378,7 +378,7 @@
  "rylahk": {
   "announced": true,
   "digest": {
-   "kghxibsemrsux39s": {},
+   "0lhxwdo4mrsux39s": {},
    "wfwa6qr6mrsux39t": {}
   },
   "finalSent": false,
@@ -434,7 +434,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1797281230.3906622,
+  "lastDigest": 1797890535.7925627,
   "me": "wfwa6qr6mrsux39t",
   "names": {
    "02lm7": {
@@ -442,15 +442,15 @@
     "pos": "M",
     "short": "J. Grealish"
    },
-   "032f9": {
-    "club": "EVE",
-    "pos": "G",
-    "short": "J. Pickford"
-   },
    "03rxs": {
     "club": "LEE",
     "pos": "M",
     "short": "H. Wilson"
+   },
+   "04agz": {
+    "club": "ARS",
+    "pos": "M",
+    "short": "D. Rice"
    },
    "04fk1": {
     "club": "BHA",
@@ -462,75 +462,70 @@
     "pos": "D",
     "short": "D. O'Shea"
    },
-   "04lav": {
-    "club": "LEE",
+   "04yo7": {
+    "club": "MUN",
     "pos": "M",
-    "short": "E. Ampadu"
+    "short": "Y. Tielemans"
    },
-   "056iy": {
-    "club": "CHE",
-    "pos": "F",
-    "short": "Pedro Neto"
+   "0521z": {
+    "club": "LEE",
+    "pos": "D",
+    "short": "J. Justin"
+   },
+   "052k6": {
+    "club": "AVL",
+    "pos": "D",
+    "short": "T. Harwood-Bellis"
    },
    "05a6e": {
     "club": "NOT",
     "pos": "D",
     "short": "N. Williams"
    },
-   "05g2o": {
+   "05l8q": {
     "club": "CHE",
-    "pos": "F",
-    "short": "Joao Pedro"
-   },
-   "05o2p": {
-    "club": "HUL",
     "pos": "M",
-    "short": "R. Slater"
+    "short": "C. Palmer"
    },
-   "05oig": {
-    "club": "NOT",
-    "pos": "F",
-    "short": "L. Delap"
+   "05nzu": {
+    "club": "ARS",
+    "pos": "D",
+    "short": "Gabriel Magalhaes"
+   },
+   "05oh0": {
+    "club": "TOT",
+    "pos": "D",
+    "short": "J. van Hecke"
    },
    "05oz3": {
     "club": "LEE",
     "pos": "G",
     "short": "J. Trafford"
    },
-   "05t6x": {
-    "club": "NEW",
-    "pos": "F",
-    "short": "W. Osula"
+   "05r94": {
+    "club": "MCI",
+    "pos": "M",
+    "short": "Iliman Ndiaye"
    },
    "05y9n": {
     "club": "NEW",
     "pos": "D",
     "short": "L. Hall"
    },
+   "05ye7": {
+    "club": "FUL",
+    "pos": "M",
+    "short": "O. Bobb"
+   },
    "05ylx": {
     "club": "TOT",
     "pos": "M",
     "short": "D. Kulusevski"
    },
-   "061vb": {
-    "club": "BOU",
-    "pos": "D",
-    "short": "J. Hill"
-   },
-   "061y6": {
-    "club": "NOT",
-    "pos": "M",
-    "short": "R. Yates"
-   },
-   "062p3": {
-    "club": "BRF",
-    "pos": "M",
-    "short": "K. Lewis-Potter"
-   },
-   "0639x": {
-    "club": "BOU",
-    "pos": "M",
-    "short": "M. Tavernier"
+   "061vn": {
+    "club": "FUL",
+    "pos": "F",
+    "short": "Rodrigo Muniz"
    },
    "068n8": {
     "club": "ARS",
@@ -542,55 +537,65 @@
     "pos": "M",
     "short": "D. Szoboszlai"
    },
-   "06do9": {
-    "club": "LIV",
+   "06l4i": {
+    "club": "EVE",
+    "pos": "F",
+    "short": "T. George"
+   },
+   "06p6j": {
+    "club": "BOU",
+    "pos": "F",
+    "short": "Evanilson"
+   },
+   "06phe": {
+    "club": "BHA",
     "pos": "D",
-    "short": "M. Kerkez"
+    "short": "F. Kadioglu"
    },
-   "06jh3": {
-    "club": "FUL",
-    "pos": "M",
-    "short": "J. King"
-   },
-   "06nu7": {
-    "club": "ARS",
+   "06r9w": {
+    "club": "MCI",
     "pos": "D",
-    "short": "R. Calafiori"
+    "short": "A. Khusanov"
    },
-   "06pe1": {
-    "club": "TOT",
-    "pos": "M",
-    "short": "Mateus Fernandes"
+   "06uyc": {
+    "club": "BOU",
+    "pos": "D",
+    "short": "A. Truffert"
    },
    "06v0y": {
     "club": "BHA",
     "pos": "D",
     "short": "L. Vuskovic"
    },
+   "06ybp": {
+    "club": "EVE",
+    "pos": "F",
+    "short": "T. Barry"
+   },
    "06zbx": {
     "club": "LEE",
     "pos": "M",
     "short": "A. Stach"
    },
-   "0703c": {
-    "club": "SUN",
-    "pos": "D",
-    "short": "N. Mukiele"
+   "076dq": {
+    "club": "HUL",
+    "pos": "M",
+    "short": "M. Belloumi"
    },
-   "070cj": {
-    "club": "LEE",
-    "pos": "F",
-    "short": "N. Okafor"
-   },
-   "076db": {
-    "club": "COV",
-    "pos": "F",
-    "short": "B. Thomas-Asante"
+   "0788g": {
+    "club": "NEW",
+    "pos": "G",
+    "short": "L. Hornícek"
    },
    "078wo": {
     "club": "LEE",
     "pos": "D",
     "short": "N. Elvedi"
+   },
+   "0790i": {
+    "club": "SUN",
+    "pos": "M",
+    "short": "J. Ahoka"
    },
    "0793x": {
     "club": "AVL",
@@ -601,17 +606,12 @@
     "club": "CRY",
     "pos": "M",
     "short": "D. Osorio"
-   },
-   "0794f": {
-    "club": "FUL",
-    "pos": "D",
-    "short": "D. Affengruber"
    }
   },
-  "opp": "kghxibsemrsux39s",
-  "period": 13,
+  "opp": "0lhxwdo4mrsux39s",
+  "period": 14,
   "prev": {
-   "kghxibsemrsux39s": {},
+   "0lhxwdo4mrsux39s": {},
    "wfwa6qr6mrsux39t": {}
   },
   "started": false,
@@ -633,8 +633,8 @@
  "yb5sb5camrzcbh8e": {
   "announced": true,
   "digest": {
-   "3sb1j8ivms0j11p2": {},
-   "5xsj4mxjms0a28ls": {}
+   "5xsj4mxjms0a28ls": {},
+   "fgx8fdwlms0vdtov": {}
   },
   "finalSent": false,
   "games": {},
@@ -688,7 +688,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1797273008.807725,
+  "lastDigest": 1797890539.106423,
   "me": "5xsj4mxjms0a28ls",
   "names": {
    "02lsa": {
@@ -701,150 +701,150 @@
     "pos": "G",
     "short": "J. Pickford"
    },
+   "038ze": {
+    "club": "FUL",
+    "pos": "M",
+    "short": "A. Iwobi"
+   },
+   "03gu4": {
+    "club": "MUN",
+    "pos": "D",
+    "short": "H. Maguire"
+   },
    "03rxs": {
     "club": "LEE",
     "pos": "M",
     "short": "H. Wilson"
-   },
-   "04agz": {
-    "club": "ARS",
-    "pos": "M",
-    "short": "D. Rice"
    },
    "04gpx": {
     "club": "IPS",
     "pos": "D",
     "short": "D. O'Shea"
    },
+   "04lav": {
+    "club": "LEE",
+    "pos": "M",
+    "short": "E. Ampadu"
+   },
    "04qr9": {
     "club": "NOT",
     "pos": "M",
     "short": "M. Gibbs-White"
    },
-   "05gcc": {
-    "club": "EVE",
-    "pos": "M",
-    "short": "K. Dewsbury-Hall"
+   "04tsb": {
+    "club": "ARS",
+    "pos": "F",
+    "short": "V. Gyökeres"
    },
-   "05l27": {
-    "club": "EVE",
-    "pos": "D",
-    "short": "J. Branthwaite"
-   },
-   "05o8o": {
-    "club": "LEE",
-    "pos": "D",
-    "short": "J. Bogle"
-   },
-   "05oz3": {
-    "club": "LEE",
+   "05tqx": {
+    "club": "ARS",
     "pos": "G",
-    "short": "J. Trafford"
-   },
-   "05rb8": {
-    "club": "CHE",
-    "pos": "M",
-    "short": "Moises Caicedo"
+    "short": "D. Raya"
    },
    "05uht": {
     "club": "CHE",
     "pos": "M",
     "short": "M. Rogers"
    },
-   "05ylj": {
-    "club": "ARS",
-    "pos": "M",
-    "short": "Bruno Guimaraes"
+   "061vb": {
+    "club": "BOU",
+    "pos": "D",
+    "short": "J. Hill"
+   },
+   "063zi": {
+    "club": "MCI",
+    "pos": "D",
+    "short": "Matheus Nunes"
    },
    "068y0": {
     "club": "MCI",
     "pos": "F",
     "short": "A. Semenyo"
    },
-   "06cm1": {
-    "club": "AVL",
-    "pos": "F",
-    "short": "N. Jackson"
+   "06c6g": {
+    "club": "BHA",
+    "pos": "M",
+    "short": "Y. Minteh"
+   },
+   "06clt": {
+    "club": "BOU",
+    "pos": "M",
+    "short": "J. Kluivert"
+   },
+   "06cmm": {
+    "club": "LIV",
+    "pos": "M",
+    "short": "D. Szoboszlai"
+   },
+   "06ew2": {
+    "club": "CRY",
+    "pos": "D",
+    "short": "A. Disasi"
+   },
+   "06fv8": {
+    "club": "TOT",
+    "pos": "M",
+    "short": "M. Kudus"
    },
    "06jgi": {
     "club": "NOT",
     "pos": "D",
     "short": "D. Munoz"
    },
-   "06phe": {
-    "club": "BHA",
-    "pos": "D",
-    "short": "F. Kadioglu"
-   },
    "06r5b": {
     "club": "BHA",
     "pos": "M",
     "short": "Diego Gomez"
+   },
+   "06r9w": {
+    "club": "MCI",
+    "pos": "D",
+    "short": "A. Khusanov"
+   },
+   "06rm8": {
+    "club": "TOT",
+    "pos": "F",
+    "short": "M. Tel"
    },
    "06v07": {
     "club": "MCI",
     "pos": "M",
     "short": "R. Cherki"
    },
-   "06xza": {
-    "club": "BOU",
-    "pos": "F",
-    "short": "E. Kroupi"
+   "06yb9": {
+    "club": "SUN",
+    "pos": "D",
+    "short": "Reinildo"
    },
    "06ybp": {
     "club": "EVE",
     "pos": "F",
     "short": "T. Barry"
    },
-   "070hj": {
-    "club": "FUL",
-    "pos": "F",
-    "short": "Kevin"
-   },
-   "072zs": {
+   "070hc": {
     "club": "SUN",
-    "pos": "M",
-    "short": "N. Angulo"
+    "pos": "F",
+    "short": "B. Brobbey"
    },
-   "076d4": {
-    "club": "COV",
-    "pos": "M",
-    "short": "T. Sakamoto"
+   "072j3": {
+    "club": "AVL",
+    "pos": "F",
+    "short": "Alysson"
    },
-   "076dq": {
-    "club": "HUL",
-    "pos": "M",
-    "short": "M. Belloumi"
-   },
-   "076kd": {
-    "club": "BHA",
+   "0784y": {
+    "club": "LEE",
     "pos": "D",
-    "short": "Costinha"
-   },
-   "0784z": {
-    "club": "LIV",
-    "pos": "D",
-    "short": "J. Jacquet"
+    "short": "T. Muharemovic"
    },
    "078j4": {
     "club": "NOT",
     "pos": "D",
     "short": "O. Diomande"
    },
-   "0792s": {
-    "club": "MCI",
-    "pos": "M",
-    "short": "A. Bouaddi"
-   },
    "0793q": {
     "club": "LIV",
     "pos": "F",
     "short": "B. Barcola"
-   },
-   "0793x": {
-    "club": "AVL",
-    "pos": "F",
-    "short": "I. Mbaye"
    },
    "0794e": {
     "club": "CRY",
@@ -852,11 +852,11 @@
     "short": "D. Osorio"
    }
   },
-  "opp": "3sb1j8ivms0j11p2",
-  "period": 16,
+  "opp": "fgx8fdwlms0vdtov",
+  "period": 17,
   "prev": {
-   "3sb1j8ivms0j11p2": {},
-   "5xsj4mxjms0a28ls": {}
+   "5xsj4mxjms0a28ls": {},
+   "fgx8fdwlms0vdtov": {}
   },
   "started": false,
   "teamNames": {

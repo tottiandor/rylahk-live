@@ -8,13 +8,32 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   every full time. Each message carries the matchup score, summed from Fantrax's own points.
 - **Injuries** (`injuries.py`, every 10 min): FPL status/news and Fantrax injury flags for
   every player on a roster in the league.
+- **Line-ups and injury subs** (`espn.py`, run by the live feed during games and by the injury
+  check otherwise): whether your players start, sit on the bench or miss out, once the
+  line-ups are out, and any of them going off injured. From ESPN's match feed, with RotoWire's
+  line-ups page as the backup for Premier League line-ups.
 
 - **Points ledger** (`ledger.py`, run inside the live feed): a timestamped log of every
-  Fantrax points change for every team's active players, plus FotMob's match minute, score,
-  events and line-ups, for analysing when and why points come. Sends nothing; writes to
+  Fantrax points change for every team's active players, plus ESPN's events (with times),
+  line-ups and commentary for each Premier League match, for analysing when and why points come. Sends nothing; writes to
   `ledger/`. About 36 hours after a round, the injuries run saves one final read
   (`r<round>-final.json`) once Fantrax's corrections are in. Bench and unowned players are
   not in Fantrax's live feed, so they are not logged.
+
+- **Slots** (`slots.py`, run by the injury check): what each Premier League player really plays,
+  for the predicted line-ups page on thedraftsociety.com. `positions.json` is the locked book: real
+  roles with side, from line-ups or entered by hand, never from Fantrax. Edit it by hand to correct
+  someone; the bot never changes it. `state/slots.json` is the book plus anyone new who has
+  started, each club's recent formations, and `moved`: men whose last starts disagree with it.
+
+- **Lineups posts** (`lineups_thread.py`): once a gameweek, a thread on X and a carousel on
+  Instagram through Buffer, one picture per match, from the public predicted lineups page. They go
+  out once the new gameweek's lineups are in and have been left alone for `settleHours`, at latest
+  at `hourUK` the day before the FPL deadline. It posts nothing unless the page, the lineups sheet
+  and the official fixtures agree. A button outside this repo starts *update*: a new post with
+  who came in and who went out. `enabled` in `config.json` turns each network on. Actions tab →
+  **lineups thread** → Run workflow → *draft* saves drafts in Buffer instead. Secrets:
+  `BUFFER_API_KEY` (scopes: posts, account, assets) and `LINEUPS_FEED_URL`.
 
 Every Fantrax call is a read, with no login: the league must stay publicly viewable on Fantrax.
 
