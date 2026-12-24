@@ -1,0 +1,4 @@
+@font-face{font-family:Anton;src:url(anton.woff2)}
+@font-face{font-family:Bangers;src:url(bangers.woff2)}
+@font-face{font-family:OS;font-weight:700;src:url(open-sans.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#120d14}svg{display:block}
