@@ -1,0 +1,62 @@
+name: lineups reel
+# The predicted lineups as one Instagram Reel, the evening before the gameweek's first match (lineups_reel.py).
+# It follows the "lineups thread" workflow, which a script in Totti's Google account starts every hour; GitHub's own
+# timer is only a second chance. Its own workflow, because the lineups button waits while the other one is running.
+on:
+  workflow_run:
+    workflows: [lineups thread]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '37 17-21 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'normal: post if it is time. draft: only save a draft in Buffer'
+        type: choice
+        options: [normal, draft]
+        default: normal
+
+concurrency:
+  group: lineups-reel
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: is it time
+        id: due
+        if: inputs.mode != 'draft'
+        env:
+          PYTHONUTF8: '1'
+        run: python lineups_reel.py --due
+      - uses: actions/setup-node@v4
+        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
+        with:
+          node-version: '22'
+      - name: ffmpeg
+        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
+        run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg)
+      - name: reel
+        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          LINEUPS_FEED_URL: ${{ secrets.LINEUPS_FEED_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COMMIT_STATE: '1'
+          PYTHONUTF8: '1'
+        run: |
+          git config user.name "rylahk-live bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -z "$BUFFER_API_KEY" ]; then echo "Buffer not connected yet (no BUFFER_API_KEY secret)"; exit 0; fi
+          python lineups_reel.py ${{ inputs.mode == 'draft' && '--draft' || '' }}
