@@ -17,13 +17,15 @@ The state holds times and fingerprints of the lineups, never another site's name
     python lineups_race.py           one look (hourly on GitHub)
     python lineups_race.py --show    look, print what each site has, save and send nothing
 """
-import hashlib, html, json, re, sys
+import hashlib, html, json, re, sys, time
 from datetime import timedelta
+import lineups_score as ls
 import lineups_thread as lt
 import rotowire
 from common import CFG, commit_state, esc, fpl, load_state, log, norm, now, save_state, telegram, TZ
 
 STATE = 'lineups_race.json'
+SCORES = 'lineups_score.json'
 US = 'tds'
 NAMES = {US: 'The Draft Society', 'rotowire': 'RotoWire', 'hub': 'Fantasy Football Hub',
          'ffs': 'Fantasy Football Scout', 'gambler': 'Sports Gambler'}
@@ -59,44 +61,61 @@ def mark(names):
 
 
 # ---------- the sites ----------
-# Each returns {'gw': {gameweek: clubs}} , {'games': [(home, away)]} or {'xi': {club: (opponent or gameweek, fingerprint)}}.
+# 'names' ({(club, gameweek or opponent): eleven names or FPL ids}) is for lineups_score.py, where the site shows them.
+# Each also returns {'gw': {gameweek: clubs}} , {'games': [(home, away)]} or {'xi': {club: (opponent or gameweek, fingerprint)}}.
 # A page that can't be understood is an error, so a changed layout is never taken for "not up yet".
 
 def read_tds():
-    gw, teams = lt.parse_page(lt.http('%s?t=%d' % (lt.PAGE, now().timestamp())))
-    return {'xi': {c: (gw, mark(xi)) for c, (_, xi) in teams.items()}}
+    for i in range(3):
+        try:
+            gw, teams = lt.parse_page(lt.http('%s?t=%d' % (lt.PAGE, time.time())))
+            break
+        except lt.NotReady:                             # Wix now and then serves the page without its text
+            if i == 2:
+                raise
+            time.sleep(5)
+    return {'xi': {c: (gw, mark(xi)) for c, (_, xi) in teams.items()}, 'names': {(c, gw): xi for c, (_, xi) in teams.items()}}
 
 
 def read_rotowire():
     games = rotowire.lineups()
     if not games:
         raise ValueError('no matches on the page')
-    return {'games': [(club(g['home']), club(g['away'])) for g in games if len(g['homeXI']) == len(g['awayXI']) == 11]}
+    out, names = [], {}
+    for g in games:
+        if len(g['homeXI']) == len(g['awayXI']) == 11:
+            h, a = club(g['home']), club(g['away'])
+            out.append((h, a))
+            if not g['confirmed']:                      # a confirmed lineup is no prediction
+                names.update({(h, a): [p['name'] for p in g['homeXI']], (a, h): [p['name'] for p in g['awayXI']]})
+    return {'games': out, 'names': names}
 
 
 def read_hub(page=None):
     page = (page or lt.http(HUB)).replace('\\"', '"')
-    out, seen = {}, 0
+    out, names, seen = {}, {}, 0
     for m in re.finditer(r'"teamShortName":"(\w+)","gameweek":(\d+),"source":"\w+"(.*?)"players":\[(.*?)\]', page, re.S):
         seen += 1
         if m[4].count('"isStarter":true') == 11:
             out.setdefault(int(m[2]), set()).add(club(m[1]))
+            names[club(m[1]), int(m[2])] = [int(i) for i in re.findall(r'"fplId":(\d+),[^{}]*(?:\{[^{}]*\}[^{}]*)*?"isStarter":true', m[4])]
     if not seen:
         raise ValueError('no lineups on the page')
-    return {'gw': out}
+    return {'gw': out, 'names': names}
 
 
 def read_ffs(page=None):
-    page, out = page or lt.http(FFS), {}
+    page, out, names = page or lt.http(FFS), {}, {}
     for block in re.split(r'<li class="team-news-item"', page)[1:]:
         code = re.match(r' data-team-code="(\w+)"', block)
         opp = re.search(r'Next Match:</strong>\s*([^<(]+?)\s*\([HA]\)', block)
         xi = re.findall(r'<li\s+title="([^"]+)"', block)
         if code and opp and len(xi) == 11:
             out[club(code[1])] = (club(opp[1]), mark(xi))
+            names[club(code[1]), club(opp[1])] = [html.unescape(n) for n in xi]
     if not out:
         raise ValueError('no lineups on the page')
-    return {'xi': out}
+    return {'xi': out, 'names': names}
 
 
 def read_gambler(page=None):
@@ -207,6 +226,19 @@ def report(gw, st):
 
 # ---------- the run ----------
 
+def score(scores, boot, code, events, t):
+    """Reports on the gameweeks whose matches are all finished and not yet scored."""
+    out = []
+    done = {e['id'] for e in boot['events'] if e.get('finished') and e.get('data_checked')}
+    for k in sorted((k for k in scores if int(k) in done and not scores[k].get('real')), key=int):
+        games = lt.matches(boot, fpl('fixtures/?event=%s' % k), int(k))
+        starters = ls.real(boot, fpl('event/%s/live/' % k), games, code)
+        if starters:
+            scores[k]['real'] = starters
+            out.append(ls.report(int(k), scores, NAMES, US))
+    return out
+
+
 def main(args):
     t, show = now(), '--show' in args
     boot = fpl('bootstrap-static/')
@@ -220,7 +252,14 @@ def main(args):
     for k in sorted((k for k in st if k.isdigit()), key=int):       # deadlines that have passed since the last look
         if events[int(k)] <= t and not st[k].get('result'):
             out.append(report(int(k), st))
-    coming = [g for g in sorted(events) if events[g] > t and g >= first][:2]
+    code = {x['id']: lt.FROM_FPL.get(x['short_name'], x['short_name']) for x in boot['teams']}
+    scores = load_state(SCORES, {})
+    try:
+        out += score(scores, boot, code, events, t)
+    except Exception as e:                                          # the scoring must not stop the race
+        log('no scores: %s: %s' % (type(e).__name__, e))
+    squads = ls.players(boot, code)
+    coming = [g for g in sorted(events) if events[g] > t][:2]
     weeks = [(g, lt.matches(boot, fpl('fixtures/?event=%d' % g), g)) for g in coming]
     weeks = [(g, m) for g, m in weeks if m]
     trouble = st.setdefault('trouble', {})
@@ -236,7 +275,9 @@ def main(args):
             continue
         trouble.pop(src, None)
         for gw, games in weeks:
-            look(st.setdefault(str(gw), {}), src, got, gw, games, t)
+            if gw >= first:
+                look(st.setdefault(str(gw), {}), src, got, gw, games, t)
+            ls.record(scores, src, got, gw, games, squads, st.get(str(gw), {}).get(src, {}).get('at'))
         if show:
             print(NAMES[src], {k: sorted(v) if k == 'games' else {g: len(c) for g, c in v.items()} if k == 'gw' else len(v) for k, v in got.items()})
     for gw, _ in weeks:
@@ -247,7 +288,10 @@ def main(args):
             out.append('%s has all the Gameweek %d predicted lineups up. Ours are not finished yet.' % (' and '.join(NAMES[s] for s in ahead), gw))
     if show:
         print(json.dumps({k: v for k, v in st.items() if k.isdigit()}, indent=1), *out, sep='\n')
+        for k, w in scores.items():
+            print('Gameweek', k, {s: sum(map(ls.good, m.get('deadline', {}).values())) for s, m in w.items() if s != 'real'}, 'not placed:', ls.unplaced(w))
         return 0
+    save_state(SCORES, scores)
     save_state(STATE, st)                                           # saved first: a message is never sent twice
     commit_state('lineups race state')
     for text in out:

@@ -9,7 +9,7 @@ T0 = datetime(2026, 12, 27, 9, tzinfo=UTC)
 CODES = sorted(lr.lt.CLUBS)
 PAIRS = list(zip(CODES[::2], CODES[1::2]))
 LAST = list(zip(CODES[::2], CODES[3::2] + CODES[1:2]))       # last week's opponents
-BOOT = {'events': [{'id': 17, 'deadline_time': '2026-12-26T11:00:00Z'}, {'id': 18, 'deadline_time': '2026-12-29T18:00:00Z'}]}
+BOOT = {'teams': [], 'elements': [], 'events': [{'id': 17, 'deadline_time': '2026-12-26T11:00:00Z'}, {'id': 18, 'deadline_time': '2026-12-29T18:00:00Z'}]}
 
 
 def xi(gw, week):
@@ -33,7 +33,7 @@ class Race(unittest.TestCase):
             return f
         said = []
         with mock.patch.multiple(lr, now=lambda: T0 + timedelta(hours=hour), fpl=lambda p: BOOT if p.startswith('boot') else [], telegram=said.append,
-                                 commit_state=lambda m: None, load_state=lambda n, d: st, SOURCES={k: reader(v) for k, v in got.items()},
+                                 commit_state=lambda m: None, load_state=lambda n, d: st if n == lr.STATE else {}, SOURCES={k: reader(v) for k, v in got.items()},
                                  save_state=lambda n, s: json.dumps(s)), \
                 mock.patch.object(lr.lt, 'matches', lambda b, f, g: [(h, a, None) for h, a in PAIRS]):
             lr.main([])
