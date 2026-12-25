@@ -1,30 +1,27 @@
 name: swap once
-# Temporary: replaces the scheduled GW17 wrap with the one that has the logos. Removed before merging.
+# Temporary: did the GW17 posts go out? Removed before merging.
 on:
   push:
     branches: [claude/project-thread-agliye]
     paths: [.github/workflows/swap-once.yml]
 permissions:
-  contents: write
-concurrency: waiver-wrap
+  contents: read
 jobs:
-  swap:
+  look:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - uses: actions/setup-node@v4
-        with: {node-version: '22'}
-      - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg)
       - env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          COMMIT_STATE: '1'
-          PYTHONUTF8: '1'
         run: |
-          git config user.name "rylahk-live bot"
-          git config user.email "actions@users.noreply.github.com"
-          python swap_once.py && python waiver_wrap.py --now
+          s=$(( $(date -d '2026-12-25T15:39:30Z' +%s) - $(date +%s) )); [ $s -gt 0 ] && sleep $s
+          for i in 1 2 3 4; do
+          python3 - <<'P'
+          import json, lineups_thread as lt
+          for n, p in json.load(open('state/waiver_wrap.json'))['2026-12-24T15:00:00+00:00'].items():
+              if n != 'told':
+                  try: print('POST', n, lt.buffer('{ post(input: {id: "%s"}) { status sentAt externalLink error { message } } }' % p['id'], tries=1)['post'])
+                  except Exception as e: print('POST', n, 'cannot tell:', e)
+          P
+          sleep 45; done
