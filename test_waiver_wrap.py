@@ -3,6 +3,7 @@ import json, unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 import lineups_thread as lt
+import stories
 import waiver_wrap as ww
 
 UTC = timezone.utc
@@ -88,6 +89,7 @@ class Wrap(unittest.TestCase):
 
 class Post(unittest.TestCase):
     def go(self, t=NOW, st=None, args=(), moves=None, answer='b1', pushed=True, enabled=True, fresh=True):
+        self.story = []
         self.sent, self.said, state = [], [], {'before': {i: p[1] for i, p in ros().items()}} if st is None else st
 
         self.boards = []
@@ -101,15 +103,17 @@ class Post(unittest.TestCase):
                                  load_state=lambda n, d: state, video=lambda gw, lists, path: self.boards.append(len(lists)), rostered=lambda l: ros(3 if fresh else 0),
                                  save_state=lambda n, s: (state.clear(), state.update(json.loads(json.dumps(s))))), \
                 mock.patch.multiple(lt, upload=lambda p, o: 'vid', find_channel=lambda n: ('o', 'c'), pushed=lambda: pushed), \
-                mock.patch.object(ww, 'create', create), mock.patch.dict(ww.OPTS, enabled=enabled):
+                mock.patch.object(ww, 'create', create), mock.patch.object(stories, 'frame', lambda *a: None), \
+                mock.patch.object(stories, 'create', lambda channel, assets, at=None: self.story.append((channel, len(assets), at))), mock.patch.dict(ww.OPTS, enabled=enabled):
             return ww.main(list(args))
 
     def test_once_on_both(self):
         st = {'before': {i: p[1] for i, p in ros().items()}}
         self.assertEqual(self.go(st=st), 0)
         self.assertEqual(self.sent, [('x', NOW + timedelta(minutes=10)), ('instagram', NOW + timedelta(minutes=10))])
+        self.assertEqual(self.story, [('c', 1, NOW + timedelta(minutes=10))])
         self.go(st=st, t=NOW + timedelta(hours=1))
-        self.assertEqual(self.sent, [])
+        self.assertEqual((self.sent, self.story), ([], []))
 
     def test_not_now(self):
         for kw in ({'enabled': False}, {'t': RUN + timedelta(minutes=10)}, {'t': RUN + timedelta(hours=16)}, {'t': RUN + timedelta(days=2)}, {'t': RUN.replace(hour=22)}, {'fresh': False}, {'t': RUN + timedelta(hours=18), 'fresh': False}, {'st': {}}, {'st': {}, 't': RUN + timedelta(hours=29), 'fresh': False}, {'moves': league(n=3)}, {'pushed': False}):

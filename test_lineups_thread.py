@@ -3,6 +3,7 @@ import copy, json, os, unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 import lineups_thread as lt
+import stories
 
 UTC = timezone.utc
 CODES = list(lt.CLUBS)
@@ -83,7 +84,7 @@ class Rules(unittest.TestCase):
 class Run(unittest.TestCase):
     """The whole run against a pretend Buffer."""
     def go(self, state, answer=None, account='tds', args=(), is_pushed=True, p=None, on=('x',), t=DUE, blog=BLOG):
-        self.sent, self.said = [], []
+        self.sent, self.said, self.story = [], [], []
 
         def http(url, data=None, headers=None, tries=3):
             if url == 'feed':
@@ -116,6 +117,8 @@ class Run(unittest.TestCase):
         with mock.patch.multiple(lt, http=http, draw=draw, now=lambda: t, pushed=lambda: is_pushed, telegram=self.said.append,
                                  fpl=lambda path: BOOT if 'boot' in path else FIX, commit_state=lambda m: None,
                                  load_state=lambda n, d: state, save_state=lambda n, s: None), \
+                mock.patch.object(stories, 'frame', lambda *a: draw(None, a[2])), \
+                mock.patch.object(stories, 'create', lambda channel, assets, at=None: self.story.append((channel, len(assets), at))), \
                 mock.patch.dict(lt.OPTS, networks={n: {**o, 'account': 'tds', 'enabled': n in on} for n, o in lt.OPTS['networks'].items()}), mock.patch.dict(os.environ, LINEUPS_FEED_URL='feed', BUFFER_API_KEY='k'):
             return lt.main(list(args))
 
@@ -174,6 +177,9 @@ class Run(unittest.TestCase):
         self.assertIn('c-instagram', q)
         self.assertEqual(q.count('altText'), 11)                # the cover and ten matches
         self.assertNotIn('thread', q)
+        self.assertEqual([s[:2] for s in self.story], [('c-instagram', 1)])     # the cover, once, and nothing for X
+        self.assertIn('in the Story', self.said[1])
+        self.assertNotIn('Story', self.said[0])
 
     def test_one_network_failing_leaves_the_other(self):
         st = week(**{'18': {'x': {'sending': 'x'}}})

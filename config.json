@@ -81,6 +81,11 @@
       }
     }
   },
+  "stories": {
+    "enabled": true,
+    "minutesAfter": 5
+  },
+  "_stories": "Every automated Instagram post also goes in the Story (stories.py), minutesAfter it. A carousel becomes upright frames.",
   "lineupsReel": {
     "enabled": true,
     "hourUK": 19,

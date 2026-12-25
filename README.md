@@ -57,6 +57,8 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   Hunters, Trade Advice and Sleepers XI, soon after it is published, with its header picture and the link in a reply.
   One per hour at most, each article once. Only players anyone can read about are named. Texts and hours: `articleTweets`
   in `config.json`; `enabled` turns it off. Actions → **article tweets** → *draft* saves drafts in Buffer instead.
+- **Stories** (`stories.py`): every automated Instagram post also goes in the Story, `minutesAfter` it. Videos as
+  they are, carousels as upright frames. A Story that fails never stops the post; the Telegram message says so.
 - **Articles carousel** (`prep_carousel.py`, same workflow): the gameweek's articles on Instagram, one
   slide each with the header picture, once every series in `prepCarousel` is published (Trade Advice is
   added if it is out, never waited for). On the deadline
