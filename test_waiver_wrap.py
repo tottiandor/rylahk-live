@@ -119,6 +119,15 @@ class Post(unittest.TestCase):
         self.go(st=st, t=BEFORE + timedelta(days=5, hours=-4), moves=[m for m in league() if m[0] <= BEFORE], args=['--due'])
         self.assertEqual((self.sent, st['before']['5']), ([], 53))
 
+    def test_now(self):
+        st, t = {}, RUN + timedelta(days=1)
+        self.go(st=st, t=t, args=['--now'], fresh=False)
+        self.assertEqual((self.sent, self.boards), ([('x', t + timedelta(minutes=10)), ('instagram', t + timedelta(minutes=10))], [4]))
+        self.go(st=st, t=t, args=['--now'])
+        self.assertEqual(self.sent, [])
+        self.go(st=st, t=t, fresh=False)
+        self.assertEqual(self.sent, [])
+
     def test_refused_tries_again_timeout_does_not(self):
         for error, again in ((lt.Refused('no'), 2), (RuntimeError('timeout'), 0)):
             st = {'before': {i: p[1] for i, p in ros().items()}}

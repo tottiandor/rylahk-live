@@ -10,7 +10,7 @@ function row(r,i,l,col){const a=.35+i*.17,p=pr(l,a,.3);if(p<=0)return'';
  +P(name,186,92,fit(name,62,480,'Anton'),{f:'Anton',w:400,fill:INK})+P(esc(r.s),188,140,fit(r.s,31,500,'OS'),{fill:'#4c4650'})
  +G(T(v,0,0,fit(v,100,205),{a:'end',fill:col,st:.12,sh:.05}),936,124,k),x+60,560+i*204)}
 // a league's own logo, or its letters while there is no file
-const crest=L=>L.logo?`<image href="${L.logo}" x="-105" y="-105" width="210" height="210"/>`:`<circle cx="6" cy="8" r="88" fill="${INK}"/><circle r="88" fill="${GOLD}" stroke="${INK}" stroke-width="9"/>`+P(L.badge,0,28,78,{a:'middle',f:'Anton',w:400,fill:INK});
+const crest=L=>L.logo?`<image href="${L.logo}" x="-122" y="-122" width="244" height="244"/>`:`<circle cx="6" cy="8" r="88" fill="${INK}"/><circle r="88" fill="${GOLD}" stroke="${INK}" stroke-width="9"/>`+P(L.badge,0,28,78,{a:'middle',f:'Anton',w:400,fill:INK});
 for(const L of LISTS)if(L.logo)(new Image()).src=L.logo;
 function board(L,l,t){const [sx,sy]=shake(l,[.12],20);
  return G(rays(L.c[0],L.c[1],t,540,1000)+slam(T(L.title,0,0,fit(L.title,190,L.badge?610:900),{a:'middle'}),L.badge?655:540,L.badge?375:385,l,.02,-3)

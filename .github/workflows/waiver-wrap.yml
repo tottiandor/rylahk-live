@@ -12,9 +12,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'normal: post if it is time. draft: only save drafts in Buffer'
+        description: 'normal: post if it is time. now: post the last run right away. draft: only save drafts in Buffer'
         type: choice
-        options: [normal, draft]
+        options: [normal, now, draft]
         default: normal
 
 concurrency:
@@ -35,7 +35,7 @@ jobs:
           python-version: '3.12'
       - name: is it time
         id: due
-        if: inputs.mode != 'draft'
+        if: inputs.mode != 'draft' && inputs.mode != 'now'
         env:
           COMMIT_STATE: '1'
           PYTHONUTF8: '1'
@@ -44,14 +44,14 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           python waiver_wrap.py --due
       - uses: actions/setup-node@v4
-        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
+        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft' || inputs.mode == 'now'
         with:
           node-version: '22'
       - name: ffmpeg
-        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
+        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft' || inputs.mode == 'now'
         run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg)
       - name: wrap
-        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
+        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft' || inputs.mode == 'now'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -62,4 +62,4 @@ jobs:
           git config user.name "rylahk-live bot"
           git config user.email "actions@users.noreply.github.com"
           if [ -z "$BUFFER_API_KEY" ]; then echo "Buffer not connected yet (no BUFFER_API_KEY secret)"; exit 0; fi
-          python waiver_wrap.py ${{ inputs.mode == 'draft' && '--draft' || '' }}
+          python waiver_wrap.py ${{ inputs.mode == 'draft' && '--draft' || inputs.mode == 'now' && '--now' || '' }}
