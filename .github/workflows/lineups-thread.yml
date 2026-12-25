@@ -1,7 +1,8 @@
 name: lineups thread
 # The weekly predicted lineups on X and Instagram, through Buffer. GitHub's timer only runs every
 # few hours, so a script in Totti's Google account starts this every hour, and with
-# mode "update" when the lineups editor presses his button. The articles carousel (prep_carousel.py) runs after it.
+# mode "update" when the lineups editor presses his button. The articles carousel (prep_carousel.py) and
+# the log of who has the lineups up first (lineups_race.py) run after it.
 on:
   schedule:
     - cron: '23 * * * *'
@@ -61,3 +62,15 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           if [ -z "$BUFFER_API_KEY" ]; then echo "Buffer not connected yet (no BUFFER_API_KEY secret)"; exit 0; fi
           python prep_carousel.py ${{ inputs.mode == 'articles-draft' && '--draft' || '' }}
+      - name: who has the lineups up first
+        if: ${{ !cancelled() && inputs.mode != 'draft' && inputs.mode != 'articles-draft' }}
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COMMIT_STATE: '1'
+          PYTHONUTF8: '1'
+        run: |
+          git config user.name "rylahk-live bot"
+          git config user.email "actions@users.noreply.github.com"
+          python lineups_race.py
