@@ -34,6 +34,10 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   who came in and who went out. `enabled` in `config.json` turns each network on. Actions tab →
   **lineups thread** → Run workflow → *draft* saves drafts in Buffer instead. Secrets:
   `BUFFER_API_KEY` (scopes: posts, account, assets) and `LINEUPS_FEED_URL`.
+- **Lineups race** (`lineups_race.py`, same workflow, hourly): when each gameweek's full set of predicted lineups
+  was first seen on our page and on RotoWire, Fantasy Football Hub, Fantasy Football Scout and Sports Gambler.
+  Telegram hears when another site is up before us, and after each deadline who was first. It only counts as
+  first when our lineups were up before the last look at which the other site's were not. Posts nothing.
 - **Lineup Reel** (`lineups_reel.py`, its own workflow **lineups reel**): all the gameweek's lineups as one
   Instagram Reel at 19:00 UK on the evening before the first match. The same checks as the lineups posts. `reel/`
   draws the video with Chrome and ffmpeg. Actions → **lineups reel** → *draft* saves a draft in Buffer instead.
