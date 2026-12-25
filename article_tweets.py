@@ -94,6 +94,22 @@ def make(gw, a, o):
     return texts(gw, a, o, picks(lt.http(a['link']), o.get('names')))
 
 
+def already(org, channel, gw, a):
+    """Has someone already posted this article on X, or is it waiting in Buffer? Buffer shows what went through it;
+    what somebody typed straight into X may not be there."""
+    q = ('{ posts(first: 50, input: %s) { edges { node { text metadata { ... on TwitterPostMetadata { thread { text } } } } } } }' % lt.gql({
+        'organizationId': org, 'sort': [{'field': lt.Enum('createdAt'), 'direction': lt.Enum('desc')}],
+        'filter': {'channelIds': [channel], 'status': [lt.Enum(x) for x in ('sent', 'sending', 'scheduled', 'needs_approval')]}}))
+    slug = a['link'].split('/post/')[-1].lower()
+    for e in lt.buffer(q)['posts']['edges'] or []:
+        n = e['node']
+        for text in [n['text']] + [x['text'] for x in (n.get('metadata') or {}).get('thread') or []]:
+            text = (text or '').lower()
+            if re.search(re.escape(slug) + r'(?![\w-])', text) or a['name'].lower() in text and re.search(r'\b(gameweek|gw) ?%d\b' % gw, text):
+                return True
+    return False
+
+
 def main(args):
     t, draft, preview = now(), '--draft' in args, '--preview' in args
     alone = not (draft or preview)
@@ -118,6 +134,7 @@ def main(args):
     if draft:
         org, channel = lt.find_channel('x')
         for a, o in todo:
+            log('%s: %s in Buffer' % (a['title'], 'already' if already(org, channel, gw, a) else 'not yet'))
             with tempfile.TemporaryDirectory() as tmp:
                 path, alt = picture(gw, a, tmp)
                 lt.create('x', channel, make(gw, a, o), [(lt.upload(path, org), alt)])
@@ -152,6 +169,11 @@ def main(args):
     sent = False
     try:
         org, channel = lt.find_channel('x')
+        if already(org, channel, gw, a):
+            it['sending'] = t.isoformat()
+            save()
+            tell('someone has already posted this one, so I leave it.')
+            return 0
         posts = make(gw, a, o)
         with tempfile.TemporaryDirectory() as tmp:
             path, alt = picture(gw, a, tmp)

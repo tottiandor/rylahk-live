@@ -21,7 +21,7 @@ FEED = [item('Gameweek 18 Sleepers XI: Draft EPL'), item('Fantrax EPL: Gameweek 
 
 
 class Tweets(unittest.TestCase):
-    def go(self, t=TUE, st=None, feed=FEED, args=(), answer='b1', pushed=True, lineups=None, data=b'\x89PNG', **opts):
+    def go(self, t=TUE, st=None, feed=FEED, args=(), answer='b1', pushed=True, lineups=None, data=b'\x89PNG', there=(), **opts):
         self.sent, self.said, self.drawn, state = [], [], [], {} if st is None else st
 
         def create(network, channel, posts, ids, at=None):
@@ -37,7 +37,7 @@ class Tweets(unittest.TestCase):
                                  save_state=lambda n, s: (state.clear(), state.update(json.loads(json.dumps(s))))), \
                 mock.patch.object(at.pc, 'fetch', lambda u: data), mock.patch.dict(at.OPTS, opts), \
                 mock.patch.multiple(at.lt, http=http, draw=lambda card, *a, **k: self.drawn.append(card), upload=lambda p, o: 'pic',
-                                    find_channel=lambda n: ('o', 'c'), pushed=lambda: pushed), \
+                                    find_channel=lambda n: ('o', 'c'), buffer=lambda q: {'posts': {'edges': [{'node': n} for n in there]}}, pushed=lambda: pushed), \
                 mock.patch.object(at.lt, "create", create):
             return at.main(list(args))
 
@@ -93,6 +93,20 @@ class Tweets(unittest.TestCase):
         self.assertIn('look in Buffer', self.said[0])
         self.go(TUE.replace(hour=15), st)
         self.assertIn('Trade', self.sent[0][1][1])                              # the unsure one is not repeated
+
+    def test_already_posted(self):
+        link = 'https://www.thedraftsociety.com/post/Gameweek-18-Waiver-Wire:-Draft-EPL'
+        reply = {'text': 'New one', 'metadata': {'thread': [{'text': 'New one'}, {'text': 'Read: ' + link}]}}
+        for n in ({'text': 'Out now: ' + link, 'metadata': None}, reply, {'text': 'GW18 Waiver Wire is out', 'metadata': {}}):
+            st = {}
+            self.go(st=st, there=[n])
+            self.assertEqual(self.sent, [])
+            self.assertIn('already posted', self.said[0])
+            self.go(TUE.replace(hour=15), st, there=[n])
+            self.assertIn('Trade', self.sent[0][1][1])
+        for text in (link + '-2', 'Gameweek 18 waiver wrap', 'Gameweek 17 Waiver Wire', 'Gameweek 1 Waiver Wire', None):
+            self.go(there=[{'text': text, 'metadata': {}}])
+            self.assertEqual(len(self.sent), 1, text)
 
     def test_pictures(self):
         self.go()
