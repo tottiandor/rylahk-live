@@ -61,7 +61,7 @@ jobs:
           git config user.name "rylahk-live bot"
           git config user.email "actions@users.noreply.github.com"
           if [ -z "$BUFFER_API_KEY" ]; then echo "Buffer not connected yet (no BUFFER_API_KEY secret)"; exit 0; fi
-          python prep_carousel.py ${{ inputs.mode == 'articles-draft' && '--draft' || '' }}
+          python article_tweets.py ${{ inputs.mode == 'articles-draft' && '--draft' || '' }}
       - name: who has the lineups up first
         if: ${{ !cancelled() && inputs.mode != 'draft' && inputs.mode != 'articles-draft' }}
         continue-on-error: true
