@@ -1,7 +1,7 @@
-// node render.js out.mp4 [workers]: draws reel.html frame by frame with Chrome, no packages needed (Node 22+).
+// node render.js out.mp4 [workers] [page]: draws the page (reel.html) frame by frame with Chrome, no packages needed (Node 22+).
 // Each worker films its own stretch, then ffmpeg joins them and puts the music under it.
 const {spawn, execFileSync} = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
-const FPS = 30, out = path.resolve(process.argv[2]), workers = +process.argv[3] || Math.min(4, os.cpus().length);
+const FPS = 30, out = path.resolve(process.argv[2]), workers = +process.argv[3] || Math.min(4, os.cpus().length), html = process.argv[4] || 'reel.html';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-'));
 
 async function page(n) {
@@ -24,7 +24,7 @@ async function page(n) {
     return r.result.value;
   };
   await send('Emulation.setDeviceMetricsOverride', {width: 1080, height: 1920, deviceScaleFactor: 1, mobile: false});
-  await send('Page.navigate', {url: 'file://' + path.join(__dirname, 'reel.html')});
+  await send('Page.navigate', {url: 'file://' + path.join(__dirname, html)});
   for (let i = 0; await run('document.readyState + (location.protocol == "file:")') !== 'completetrue'; i++) {
     if (i > 100) throw new Error('the page did not load');
     await new Promise(r => setTimeout(r, 100));
