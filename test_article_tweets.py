@@ -13,7 +13,7 @@ def item(title, image='a.png', by='Tottiandor'):
             '<enclosure url="https://static.wixstatic.com/media/%s/v1/fit/file.png" length="0"/></item>' % (title, title.replace(' ', '-'), by, image))
 
 
-FEED = [item('Gameweek 18 Sleepers XI: Draft EPL', by='<![CDATA[Bantah Boyz]]>'), item('Fantrax EPL: Gameweek 18 Ghost Point Hunters'), item('Gameweek 18: Fantrax EPL Trade Advice', by='Draft Genie'),
+FEED = [item('Gameweek 18 Sleepers XI: Draft EPL', by='<![CDATA[Bantah Boyz]]>'), item('Fantrax EPL: Gameweek 18 Ghost Point Hunters'), item('Gameweek 18: Fantrax EPL Trade Advice', by='New Writer'),
         item('Tuesday Tactical Takeaway Gameweek 17'), item('Gameweek 18 Waiver Wire: Draft EPL'), item('Gameweek 17 Waiver Wire: Draft EPL')]
 
 
@@ -56,7 +56,7 @@ class Tweets(unittest.TestCase):
         wire, trade, _, xi = [s[1][0] for s in self.sent]
         self.assertTrue(wire.startswith('🔮Gameweek 18 Waiver Wire🔮\n\n@tottiandor is here with your #DraftPL Waiver Wire targets for #GW18\n'))
         self.assertIn('\n@BantahB is here', xi)
-        self.assertIn('\nDraft Genie is here', trade)                           # no account known: his name, never a guess
+        self.assertIn('\nNew Writer is here', trade)                           # no account known: his name, never a guess
 
     def test_every_text_fits(self):
         for o in at.OPTS['articles'].values():                                  # an emoji counts as two on X
