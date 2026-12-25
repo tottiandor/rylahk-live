@@ -37,6 +37,9 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
 - **Lineup Reel** (`lineups_reel.py`, its own workflow **lineups reel**): all the gameweek's lineups as one
   Instagram Reel at 19:00 UK on the evening before the first match. The same checks as the lineups posts. `reel/`
   draws the video with Chrome and ffmpeg. Actions → **lineups reel** → *draft* saves a draft in Buffer instead.
+- **Waiver wrap** (`waiver_wrap.py`, its own workflow **waiver wrap**): most claimed, most dropped and biggest winning bids in
+  the Community League and IGL, as a short video on X and Instagram on the day of the main waiver run. Never names a team or
+  manager. On or off: `waiverWrap.enabled`. Actions → **waiver wrap** → *draft* saves drafts in Buffer instead.
 - **Articles carousel** (`prep_carousel.py`, same workflow): the gameweek's articles on Instagram, one
   slide each with the header picture, once every series in `prepCarousel` is published. On the deadline
   day, from 9:00 UK, it goes out with the articles there are. Press photos are left out. *articles-draft*

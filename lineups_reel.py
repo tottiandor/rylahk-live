@@ -48,23 +48,27 @@ def data(gw, games, teams):
     return 'const GW=%d,GAMES=%s;' % (gw, json.dumps([[side(h), side(a)] for h, a, _ in games], ensure_ascii=False))
 
 
-def video(gw, games, teams, path):
-    """Makes the video, and measures it: a broken one must not go out."""
+def film(page, js, length, least, path):
+    """Draws reel/<page> with js as its data.js, and measures the video: a broken one must not go out."""
     with tempfile.TemporaryDirectory() as tmp:
         folder = shutil.copytree(os.path.join(HERE, 'reel'), os.path.join(tmp, 'reel'))
         with open(os.path.join(folder, 'data.js'), 'w', encoding='utf-8') as f:
-            f.write(data(gw, games, teams))
-        subprocess.run(['node', os.path.join(folder, 'render.js'), os.path.abspath(path)], check=True, timeout=1500)
+            f.write(js)
+        subprocess.run(['node', os.path.join(folder, 'render.js'), os.path.abspath(path), '', page], check=True, timeout=1500)
     r = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_type,width,height,nb_frames', '-of', 'json', path],
                                   check=True, capture_output=True, text=True).stdout)
     v = [s for s in r['streams'] if s['codec_type'] == 'video']
-    size, length, frames = int(r['format']['size']), float(r['format']['duration']), round(seconds(games) * 30)
+    size, real, frames = int(r['format']['size']), float(r['format']['duration']), round(length * 30)
     if (len(v) != 1 or (v[0]['width'], v[0]['height']) != (1080, 1920) or int(v[0]['nb_frames']) != frames
-            or not any(s['codec_type'] == 'audio' for s in r['streams']) or abs(length - seconds(games)) > .2):
+            or not any(s['codec_type'] == 'audio' for s in r['streams']) or abs(real - length) > .2):
         raise RuntimeError('the video came out wrong')
-    if not 200000 * len(games) < size < 95000000:            # Buffer takes up to 100 MB in one request
+    if not least < size < 95000000:                         # Buffer takes up to 100 MB in one request
         raise RuntimeError('the video is %.1f MB' % (size / 1e6))
-    log('video: %.1f s, %.1f MB' % (length, size / 1e6))
+    log('video: %.1f s, %.1f MB' % (real, size / 1e6))
+
+
+def video(gw, games, teams, path):
+    film('reel.html', data(gw, games, teams), seconds(games), 200000 * len(games), path)
 
 
 def caption(gw, games):

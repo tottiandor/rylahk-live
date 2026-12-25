@@ -88,6 +88,18 @@
     "text": "Every predicted lineup for Gameweek {gw}, all {n} matches in {s} seconds.\n\nAll 20 teams on one page: {link}"
   },
   "_lineupsReel": "The lineups as one Instagram Reel (lineups_reel.py), at hourUK on the evening before the gameweek's first match; not later than lastHourUK. The hashtags and the account are the lineups carousel's.",
+  "waiverWrap": {
+    "enabled": false,
+    "leagues": {"yb5sb5camrzcbh8e": "Community", "5cfv4rkwmrcniqha": "IGL"},
+    "who": "DraftPL Community League + IGL",
+    "minClaims": 25,
+    "postHoursUK": [15, 22],
+    "text": {
+      "x": "Gameweek {gw} waiver wrap from the DraftPL Community League and the International Genie League on @Fantrax.\n\nMost claimed: {added}\nMost dropped: {dropped}\nBiggest bid: {bid}",
+      "instagram": "Gameweek {gw} waiver wrap from the DraftPL Community League and the International Genie League.\n\nMost claimed: {added}\nMost dropped: {dropped}\nBiggest bid: {bid}\n\n#WaiverWire #DraftFPL #PremierLeague #FPL @fantraxsports"
+    }
+  },
+  "_waiverWrap": "The week's main waiver run as a short video on X and Instagram (waiver_wrap.py), the same day, between postHoursUK. leagues = where it counts; minClaims = a run with fewer winning claims in either league is not the main one.",
   "prepCarousel": {
     "enabled": true,
     "category": "Gameweek Prep",

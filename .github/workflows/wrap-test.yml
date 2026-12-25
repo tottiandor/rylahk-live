@@ -1,0 +1,24 @@
+name: wrap test
+# Temporary: one draft from the branch, removed before merging.
+on:
+  push:
+    branches: [claude/project-thread-agliye]
+permissions:
+  contents: read
+jobs:
+  wrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg)
+      - env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PYTHONUTF8: '1'
+        run: python waiver_wrap.py --draft
