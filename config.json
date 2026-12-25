@@ -89,7 +89,7 @@
   },
   "_lineupsReel": "The lineups as one Instagram Reel (lineups_reel.py), at hourUK on the evening before the gameweek's first match; not later than lastHourUK. The hashtags and the account are the lineups carousel's.",
   "waiverWrap": {
-    "enabled": false,
+    "enabled": true,
     "leagues": {"yb5sb5camrzcbh8e": "Community", "5cfv4rkwmrcniqha": "IGL"},
     "who": "DraftPL Community League + IGL",
     "minClaims": 25,
