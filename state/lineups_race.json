@@ -1,0 +1,136 @@
+{
+ "18": {
+  "ffs": {
+   "before": "2026-12-25T14:50:48+00:00",
+   "clubs": 0,
+   "was": {
+    "ARS": "2958da228d",
+    "AVL": "a79c5a387f",
+    "BHA": "d32b5fed48",
+    "BOU": "b60dc3c44e",
+    "BRF": "7131af8d87",
+    "CHE": "2005912871",
+    "COV": "fad028a46f",
+    "CRY": "b28016b052",
+    "EVE": "162debc9d3",
+    "FUL": "d4353feaae",
+    "HUL": "8a9b325983",
+    "IPS": "e8bd53867b",
+    "LEE": "31ab5d7a62",
+    "LIV": "0fbcdaea36",
+    "MCI": "d90a111e4e",
+    "MUN": "cc02a14f75",
+    "NEW": "62a8c32699",
+    "NOT": "483929d19e",
+    "SUN": "66d1794473",
+    "TOT": "da46c0e3d6"
+   }
+  },
+  "gambler": {
+   "before": "2026-12-25T14:50:48+00:00",
+   "clubs": 0
+  },
+  "hub": {
+   "before": "2026-12-25T14:50:48+00:00",
+   "clubs": 0
+  },
+  "rotowire": {
+   "before": "2026-12-25T14:50:48+00:00",
+   "clubs": 0
+  },
+  "tds": {
+   "before": "2026-12-25T14:50:48+00:00",
+   "clubs": 0,
+   "was": {
+    "ARS": "7b0c9354ae",
+    "AVL": "a223555a6f",
+    "BHA": "cec7a672f8",
+    "BOU": "03dfc65a2f",
+    "BRF": "1044d0a748",
+    "CHE": "d5e32a2ee2",
+    "COV": "9b9926d8e0",
+    "CRY": "09d7ea0b01",
+    "EVE": "20889fb46e",
+    "FUL": "99800ad6f9",
+    "HUL": "7dd0bc4b48",
+    "IPS": "d2452484d6",
+    "LEE": "7d71f0e6be",
+    "LIV": "4ac5a7c055",
+    "MCI": "b945d53476",
+    "MUN": "e24cfaad96",
+    "NEW": "270f843392",
+    "NOT": "7c0b15c577",
+    "SUN": "2c9e165cc5",
+    "TOT": "cd52c4dc82"
+   }
+  }
+ },
+ "19": {
+  "ffs": {
+   "before": "2026-12-25T14:50:48+00:00",
+   "clubs": 0,
+   "was": {
+    "ARS": "2958da228d",
+    "AVL": "a79c5a387f",
+    "BHA": "d32b5fed48",
+    "BOU": "b60dc3c44e",
+    "BRF": "7131af8d87",
+    "CHE": "2005912871",
+    "COV": "fad028a46f",
+    "CRY": "b28016b052",
+    "EVE": "162debc9d3",
+    "FUL": "d4353feaae",
+    "HUL": "8a9b325983",
+    "IPS": "e8bd53867b",
+    "LEE": "31ab5d7a62",
+    "LIV": "0fbcdaea36",
+    "MCI": "d90a111e4e",
+    "MUN": "cc02a14f75",
+    "NEW": "62a8c32699",
+    "NOT": "483929d19e",
+    "SUN": "66d1794473",
+    "TOT": "da46c0e3d6"
+   }
+  },
+  "gambler": {
+   "before": "2026-12-25T14:50:48+00:00",
+   "clubs": 0
+  },
+  "hub": {
+   "before": "2026-12-25T14:50:48+00:00",
+   "clubs": 0
+  },
+  "rotowire": {
+   "before": "2026-12-25T14:50:48+00:00",
+   "clubs": 0
+  },
+  "tds": {
+   "before": "2026-12-25T14:50:48+00:00",
+   "clubs": 0,
+   "was": {
+    "ARS": "7b0c9354ae",
+    "AVL": "a223555a6f",
+    "BHA": "cec7a672f8",
+    "BOU": "03dfc65a2f",
+    "BRF": "1044d0a748",
+    "CHE": "d5e32a2ee2",
+    "COV": "9b9926d8e0",
+    "CRY": "09d7ea0b01",
+    "EVE": "20889fb46e",
+    "FUL": "99800ad6f9",
+    "HUL": "7dd0bc4b48",
+    "IPS": "d2452484d6",
+    "LEE": "7d71f0e6be",
+    "LIV": "4ac5a7c055",
+    "MCI": "b945d53476",
+    "MUN": "e24cfaad96",
+    "NEW": "270f843392",
+    "NOT": "7c0b15c577",
+    "SUN": "2c9e165cc5",
+    "TOT": "cd52c4dc82"
+   }
+  }
+ },
+ "since": 18,
+ "trouble": {}
+}
