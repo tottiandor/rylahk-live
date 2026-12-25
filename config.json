@@ -168,36 +168,32 @@
     "fromGameweek": 18,
     "postHoursUK": [12, 23],
     "lastDayHourUK": 8,
+    "writers": {
+      "Tottiandor": "@tottiandor",
+      "Bantah Boyz": "@BantahB",
+      "Dutch Cowboy": "@dutchcowb0y",
+      "Draft Genie": "@draftgenie",
+      "Draft Society": "Our team"
+    },
     "articles": {
       "Waiver Wire": {
-        "names": "free",
-        "text": "The Gameweek {gw} Waiver Wire is up. Three of this week's @Fantrax targets:\n\n{picks}\n\nWhy we like them, and what to bid, in the article below 👇",
-        "plain": ["The Gameweek {gw} Waiver Wire is up: the players we'd go after this week, all on 40% of @Fantrax rosters or fewer, and what to bid for them 👇"],
-        "reply": "Gameweek {gw} Waiver Wire, first three picks free to read: {link}"
+        "text": "🔮Gameweek {gw} Waiver Wire🔮\n\n{by} is here with your #DraftPL Waiver Wire targets for #GW{gw}\n\nTry and grab these players off your @Fantrax wire this week!",
+        "reply": "First three picks free to read: {link}"
       },
       "Sleepers XI": {
-        "names": "xi",
-        "text": "Our Gameweek {gw} Sleepers XI for @Fantrax draft leagues:\n\n{picks}\n\nWho are you starting?",
-        "plain": ["Our Gameweek {gw} Sleepers XI is up: a full team of players who could still be free in your @Fantrax draft league 👇"],
-        "reply": "The case for all 11, free to read: {link}"
+        "text": "🏆Gameweek {gw} Sleepers XI🏆\n\n{by} is here with the Draft Premier League Sleepers XI for GW{gw}👟💥⚽\n\n📋11 Players + Reserves Tipped\n💎60% Rostered or Below on @Fantrax\n🎲Huge Differentials\n\n#DraftPL\nSign. Them. Up.⬇️⬇️⬇️",
+        "reply": "Free to read: {link}"
       },
       "Ghost Point Hunters": {
-        "plain": [
-          "Gameweek {gw} Ghost Point Hunters is up 👻\n\nThe players who keep scoring on @Fantrax without a goal, an assist or a clean sheet.",
-          "No goal, no assist, no clean sheet, still a good score 👻\n\nOur Gameweek {gw} Ghost Point Hunters picks for @Fantrax are up.",
-          "Which players score well even when they don't score? 👻\n\nOur Gameweek {gw} Ghost Point Hunters is up, for @Fantrax draft leagues."
-        ],
-        "reply": "Gameweek {gw} Ghost Point Hunters, for subscribers: {link}"
+        "text": "👻Gameweek {gw} Ghost Point Hunters👻\n\n🔒Inner Circle Exclusive!🔒\n\n🚨 @Fantrax ghost points found and explained by {by}. Find and exploit the trending floors before the rest of your league!",
+        "reply": "Read it here: {link}"
       },
       "Trade Advice": {
-        "plain": [
-          "Got a trade offer sitting in your @Fantrax inbox?\n\nOur Gameweek {gw} Trade Advice is up: who to trade for while he's cheap, and who to move on while his price is high.",
-          "Gameweek {gw} Trade Advice is up 🔁\n\nWho we'd trade for in @Fantrax draft leagues right now, and who we'd trade away."
-        ],
-        "reply": "Gameweek {gw} Trade Advice, for subscribers: {link}"
+        "text": "🔁Gameweek {gw} Trade Advice🔁\n\n🔒Inner Circle Exclusive!🔒\n\n{by} is here with your #DraftPL trade targets for #GW{gw}\n\nWho to trade in and who to trade out in your @Fantrax league!",
+        "reply": "Read it here: {link}"
       }
     }
   },
-  "_articleTweets": "One tweet per article on X, soon after it is published, with the link in a reply (article_tweets.py). articles = words in the title; Tuesday Tactical Takeaway is left out because Andrew tweets it himself. names = who may be named: xi = the whole XI, free = the first three picks, never a paywalled one; plain = the texts without names, a different one each gameweek. fromGameweek = nothing before that one. On the deadline day it posts from lastDayHourUK.",
+  "_articleTweets": "One tweet per article on X, soon after it is published, with the link in a reply (article_tweets.py). articles = words in the title; Tuesday Tactical Takeaway is left out because Andrew tweets it himself. text = the team's usual wording (András, Dec 2026); {by} = the writer shown on the article: his X account in writers, otherwise his name as it is. fromGameweek = nothing before that one. On the deadline day it posts from lastDayHourUK.",
   "_lineupsThread": "Fantrax is @Fantrax on X and @fantraxsports on Instagram. No post may start with an @: X shows it to fewer people. The weekly predicted lineups on X and Instagram through Buffer (lineups_thread.py). enabled = it posts by itself; account = the only account it may post to; It goes out once every club has 11 starters and the right opponent, minChangedClubs clubs differ from last week and the sheet has been left alone for settleHours; between postHoursUK (15-20 UK = 10-15 New York = 16-21 Budapest)."
 }
