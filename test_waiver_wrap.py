@@ -52,7 +52,8 @@ class Wrap(unittest.TestCase):
         self.assertEqual(run, RUN)
         self.assertEqual((won[IGL][0], won[IGL][1][0]), (32, (('Star', 'EVE'), 13, 2)))
         self.assertNotIn('Free', str(won))
-        lists = ww.boards(won, ros())
+        with mock.patch.dict(ww.OPTS, leaguesFirst=True):
+            lists = ww.boards(won, ros())
         self.assertEqual([x['title'] for x in lists], ['Top bids', 'Top bids', 'Most added', 'Most dropped'])
         self.assertEqual(lists[0]['sub'], 'International Genie League · 32 winning claims')
         self.assertEqual(lists[0]['rows'][0]['s'], 'Everton · 2 winning claims')

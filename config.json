@@ -94,14 +94,14 @@
       "5cfv4rkwmrcniqha": {"key": "igl", "name": "International Genie League", "short": "IGL", "badge": "IGL", "colours": ["#6a35b8", "#4a2188", "#ffc21a"]},
       "yb5sb5camrzcbh8e": {"key": "community", "name": "DraftPL Community League", "short": "Community League", "badge": "CL", "colours": ["#1f4fc4", "#153a96", "#ffc21a"]}
     },
-    "who": "IGL + DraftPL Community League",
-    "leaguesFirst": true,
+    "who": "Fantrax + IGL + Community League",
+    "leaguesFirst": false,
     "minClaims": 25,
     "minMoved": 20,
     "postHoursUK": [9, 22],
     "text": {
-      "x": "Gameweek {gw} waiver wrap from the International Genie League, the DraftPL Community League and all of @Fantrax.\n\n{lines}",
-      "instagram": "Gameweek {gw} waiver wrap from the International Genie League, the DraftPL Community League and all of Fantrax.\n\n{lines}\n\n#WaiverWire #DraftFPL #PremierLeague #FPL @fantraxsports"
+      "x": "Gameweek {gw} waiver wrap from all of @Fantrax, the International Genie League and the DraftPL Community League.\n\n{lines}",
+      "instagram": "Gameweek {gw} waiver wrap from all of Fantrax, the International Genie League and the DraftPL Community League.\n\n{lines}\n\n#WaiverWire #DraftFPL #PremierLeague #FPL @fantraxsports"
     }
   },
   "_waiverWrap": "The week's main waiver run as a short video on X and Instagram (waiver_wrap.py), the same day or the next, between postHoursUK. leagues = a board each, in this order (logo: reel/league_<key>.png); leaguesFirst = their boards come before the rostered % ones; minClaims = a run with fewer winning claims in either league is not the main one; minMoved = how many players' rostered % must have changed since before the run.",
