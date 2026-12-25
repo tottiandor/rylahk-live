@@ -95,6 +95,7 @@
       "yb5sb5camrzcbh8e": {"key": "community", "name": "DraftPL Community League", "short": "Community League", "badge": "CL", "colours": ["#1f4fc4", "#153a96", "#ffc21a"]}
     },
     "who": "IGL + DraftPL Community League",
+    "leaguesFirst": true,
     "minClaims": 25,
     "minMoved": 20,
     "postHoursUK": [9, 22],
@@ -103,7 +104,7 @@
       "instagram": "Gameweek {gw} waiver wrap from the International Genie League, the DraftPL Community League and all of Fantrax.\n\n{lines}\n\n#WaiverWire #DraftFPL #PremierLeague #FPL @fantraxsports"
     }
   },
-  "_waiverWrap": "The week's main waiver run as a short video on X and Instagram (waiver_wrap.py), the same day or the next, between postHoursUK. leagues = a board each, in this order (logo: reel/league_<key>.png); minClaims = a run with fewer winning claims in either league is not the main one; minMoved = how many players' rostered % must have changed since before the run.",
+  "_waiverWrap": "The week's main waiver run as a short video on X and Instagram (waiver_wrap.py), the same day or the next, between postHoursUK. leagues = a board each, in this order (logo: reel/league_<key>.png); leaguesFirst = their boards come before the rostered % ones; minClaims = a run with fewer winning claims in either league is not the main one; minMoved = how many players' rostered % must have changed since before the run.",
   "prepCarousel": {
     "enabled": true,
     "category": "Gameweek Prep",

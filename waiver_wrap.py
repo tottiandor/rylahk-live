@@ -116,7 +116,7 @@ def boards(won, ros):
     def row(who, small, v, pre, post=''):
         _, club, body, sleeve = lt.CLUBS.get(who[1], ('', '', '#888', '#888'))    # he may have left the league since
         return {'n': who[0], 's': ' · '.join(filter(None, (club, small))), 'v': v, 'pre': pre, 'post': post, 'b': body, 'sl': sleeve}
-    out = []
+    out, added = [], []
     for key, (claims, top) in won.items():
         lg = OPTS['leagues'][key]
         logo = 'league_%s.png' % lg['key']
@@ -126,9 +126,9 @@ def boards(won, ros):
     if ros:
         up, down = movers(ros)
         sub = 'Weekly change in rostered %, all of Fantrax'
-        out.append({'title': 'Most added', 'sub': sub, 'c': ['#1f8f4e', '#156b39', '#22c063'], 'rows': [row(w, 'on %d%% of rosters' % r, c, '+', '%') for w, r, c in up]})
-        out.append({'title': 'Most dropped', 'sub': sub, 'c': ['#d81e26', '#8f0d14', '#ff4048'], 'rows': [row(w, 'on %d%% of rosters' % r, -c, '-', '%') for w, r, c in down]})
-    return out
+        added.append({'title': 'Most added', 'sub': sub, 'c': ['#1f8f4e', '#156b39', '#22c063'], 'rows': [row(w, 'on %d%% of rosters' % r, c, '+', '%') for w, r, c in up]})
+        added.append({'title': 'Most dropped', 'sub': sub, 'c': ['#d81e26', '#8f0d14', '#ff4048'], 'rows': [row(w, 'on %d%% of rosters' % r, -c, '-', '%') for w, r, c in down]})
+    return out + added if OPTS['leaguesFirst'] else added + out
 
 
 def video(gw, lists, path):
@@ -141,7 +141,8 @@ def text(network, gw, won, ros):
     lines = ['Top bids: ' + best]
     if ros:
         up, down = movers(ros)
-        lines += ['Most added: %s, +%d%%' % (up[0][0][0], up[0][2]), 'Most dropped: %s, %d%%' % (down[0][0][0], down[0][2])]
+        more = ['Most added: %s, +%d%%' % (up[0][0][0], up[0][2]), 'Most dropped: %s, %d%%' % (down[0][0][0], down[0][2])]
+        lines = lines + more if OPTS['leaguesFirst'] else more + lines
     return OPTS['text'][network].format(gw=gw, lines='\n'.join(lines))
 
 

@@ -18,7 +18,7 @@ function board(L,l,t){const [sx,sy]=shake(l,[.12],20);
  +(L.badge?pop(crest(L),195,310,l,.1,-3):'')
  +L.rows.map((r,i)=>row(r,i,l,L.c[2])).join(''),sx,sy)}
 window.renderAt=t=>{const i=Math.min(LISTS.length-1,Math.floor((t-WIN)/WEACH)),f=pr(t,1.82,.36),e=f*f*(3-2*f);let s,w='';
- if(t<WIN)s=rays(GOLD,'#ff9d14',t,540,940)+G(T('Waiver Wrap',0,0,205,{a:'middle',fill:RED}),540,400,1+.2*(1-eo(pr(t,0,.2))),-6)+pop(`<rect x="-400" y="-46" width="800" height="66" fill="${INK}"/>`+P(esc(WHO),0,1,fit(WHO,38,760,'OS'),{a:'middle',fill:GOLD}),540,1735,t,.35,-6)+G(T(`Gameweek ${GW}`,0,0,185,{a:'middle'}),540,1610,1+.2*(1-eo(pr(t,0,.2))),-6);
+ if(t<WIN)s=rays(GOLD,'#ff9d14',t,540,940)+G(T('Waiver Wrap',0,0,fit('Waiver Wrap',205,850),{a:'middle',fill:RED}),540,400,1+.2*(1-eo(pr(t,0,.2))),-6)+pop(`<rect x="-400" y="-46" width="800" height="66" fill="${INK}"/>`+P(esc(WHO),0,1,fit(WHO,38,760,'OS'),{a:'middle',fill:GOLD}),540,1735,t,.35,-6)+G(T(`Gameweek ${GW}`,0,0,fit(`Gameweek ${GW}`,185,850),{a:'middle'}),540,1610,1+.2*(1-eo(pr(t,0,.2))),-6);
  else s=board(LISTS[i],t-WIN-i*WEACH,t);
  for(let k=0;k<LISTS.length;k++){const d=t-WIN-k*WEACH;if(d>-.16&&d<.2){const o=d<0?1400*(1-ei((d+.16)/.16)):-2400*eo(d/.2);w=`<g transform="translate(${o} 0)"><path d="M-300-60H1500L1300 1980H-500Z" fill="${INK}"/><path d="M-200-60H1400L1200 1980H-400Z" fill="${GOLD}"/><path d="M-100-60H1300L1100 1980H-300Z" fill="${RED}"/></g>`}}
  paint(s+w+G(logo(t,t,f>=1?60:0),540,940+760*e,(.94+.03*Math.sin(t*7.85))*(1-e)+.27*e,-5.5*(1-e)))};

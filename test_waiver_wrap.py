@@ -60,6 +60,13 @@ class Wrap(unittest.TestCase):
         self.assertEqual([r['v'] for r in lists[2]['rows']], [29, 28, 27, 26, 25])
         self.assertEqual([r['v'] for r in lists[3]['rows']], [30, 29, 28, 27, 26])
 
+    def test_order(self):
+        _, won = ww.bids({IGL: league(), COM: league()})
+        with mock.patch.dict(ww.OPTS, leaguesFirst=False):
+            self.assertEqual([x['title'] for x in ww.boards(won, ros())], ['Most added', 'Most dropped', 'Top bids', 'Top bids'])
+            self.assertEqual(len(ww.boards(won, None)), 2)
+            self.assertLess(ww.text('x', 17, won, ros()).index('Most added'), ww.text('x', 17, won, ros()).index('Top bids'))
+
     def test_one_league_is_late(self):
         self.assertEqual(ww.bids({IGL: league(), COM: [m for m in league() if m[0] <= BEFORE]}), (None, None))
 
