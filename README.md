@@ -48,6 +48,11 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   then the top winning bids in IGL and the Community League, as a short video on X and Instagram after the main waiver
   run, once Fantrax has updated the %. Never names a team or manager. On or off: `waiverWrap.enabled`. Actions →
   **waiver wrap** → *now* posts the last run right away, *draft* saves drafts in Buffer instead.
+- **Top player** (`top_player.py`, its own workflow **top player**): every Wednesday at 13:00 UK, when Fantrax's stat
+  corrections are in, the top scorer of the last finished gameweek as a video on X and Instagram: every stat in match
+  order, shots on the pitch, and the Scouting Tool at the end. His XXPts are handed over by the weekly Waiver Wire data
+  pull (`--top` says whose are needed, Actions → **top player** → *xx* keeps them); without them the video goes out
+  without XXPts. `PITCHAPI_KEY` (optional secret) adds xG circle sizes and the glow. On or off: `topPlayer.enabled`.
 - **Articles carousel** (`prep_carousel.py`, same workflow): the gameweek's articles on Instagram, one
   slide each with the header picture, once every series in `prepCarousel` is published. On the deadline
   day, from 9:00 UK, it goes out with the articles there are. Press photos are left out. *articles-draft*
