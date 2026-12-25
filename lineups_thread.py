@@ -331,7 +331,7 @@ def cover_card(gw, games, note=''):
     return '<h1>Predicted XIs <span style="color:#d0a732">Gameweek %d</span></h1><ul>%s</ul><p>%sthedraftsociety.com</p>' % (gw, rows, html.escape(note))
 
 
-def draw(card, path, tall=False, cover=False):
+def draw(card, path, tall=False, cover=False, least=40000):
     """A picture of the card: 1600x900 for X, 1080x1350 (tall) for Instagram. A text in tall is a class for the page."""
     chrome = os.environ.get('CHROME') or next(filter(None, map(shutil.which, ('google-chrome', 'chromium', 'chrome'))), None)
     if not chrome:
@@ -346,7 +346,7 @@ def draw(card, path, tall=False, cover=False):
                         '--window-size=' + ('1080,1920' if tall == 'story' else '1080,1350' if tall else '1600,900'), '--force-device-scale-factor=1',
                         '--user-data-dir=' + os.path.join(tmp, 'profile'), '--virtual-time-budget=10000', '--screenshot=' + path, 'file://' + src],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
-    if not os.path.exists(path) or os.path.getsize(path) < (15000 if 'bare' in str(tall) else 40000):
+    if not os.path.exists(path) or os.path.getsize(path) < (15000 if 'bare' in str(tall) else least):
         raise RuntimeError('the picture %s came out empty' % os.path.basename(path))
 
 
