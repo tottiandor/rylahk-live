@@ -12,6 +12,7 @@ Secret, in GitHub only and never printed: BUFFER_API_KEY.
 
     python waiver_wrap.py                normal run: sends if it is time and `enabled` in config.json
     python waiver_wrap.py --due          note the rostered % before a run, and say if it is time (go=true for GitHub)
+    python waiver_wrap.py --now          send the last run's wrap now, because Totti asked: no waiting, still never twice
     python waiver_wrap.py --draft        save the last run's wrap as drafts in Buffer, whatever the day
     python waiver_wrap.py --preview DIR  make the video and print the texts, send nothing
 """
@@ -163,20 +164,21 @@ def create(network, channel, words, asset, at=None):
 
 def main(args):
     t, draft, preview, due = now(), '--draft' in args, '--preview' in args, '--due' in args
-    alone = not (draft or preview)
-    if alone and not OPTS['enabled']:
+    alone = not (draft or preview)                          # it really posts
+    auto = alone and '--now' not in args                    # by itself: only when it is time
+    if auto and not OPTS['enabled']:
         log('the waiver wrap is off')
         return 0
     first, last = OPTS['postHoursUK']
     hour = lt.london(t).hour
-    if alone and not first <= hour < last:
+    if auto and not first <= hour < last:
         log('not the hours for the waiver wrap')
         return 0
     some = next(iter(OPTS['leagues']))
     run, won = bids({key: history(key) for key in OPTS['leagues']})
     st = load_state(STATE, {})
     age = (lt.london(t).date() - lt.london(run).date()).days if run else 99
-    if alone and age > 1:                                   # nothing to post: remember the numbers as they are before the next run
+    if auto and age > 1:                                   # nothing to post: remember the numbers as they are before the next run
         ros = {i: p[1] for i, p in rostered(some).items() if p[1]}
         if due and hour < 16 and ros != st.get('before'):
             save_state(STATE, dict(st, before=ros))
@@ -199,14 +201,14 @@ def main(args):
     if not gw or alone and t > deadline - timedelta(hours=1):
         log('too late for this waiver wrap')
         return 0
-    if alone and t < run + timedelta(hours=1):              # Fantrax works through every league's claims first
+    if auto and t < run + timedelta(hours=1):              # Fantrax works through every league's claims first
         log('the waivers have only just run')
         return 0
-    if alone and not st.get('before'):                      # switched on after this run: start with the next one
+    if auto and not st.get('before'):                      # switched on after this run: start with the next one
         log('no rostered % from before this run: waiting for the next one')
         return 0
     ros = rostered(some)
-    if alone and moved(st.get('before'), ros) < OPTS['minMoved']:
+    if auto and moved(st.get('before'), ros) < OPTS['minMoved']:
         if t < deadline - timedelta(hours=3) and not (age == 1 and hour >= last - 2):
             log('Fantrax has not updated the rostered % since the run yet')
             return 0
