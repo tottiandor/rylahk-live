@@ -55,9 +55,34 @@ def articles(feed, gw):
         img = re.search(r'<enclosure url="(https://static\.wixstatic\.com/media/[^"/]+)', item)
         found.setdefault(known['match'] if known else title, {
             'title': title, 'name': series(title), 'link': tag('link'), 'image': img and img[1],
-            'line': known['line'] if known else ''})
+            'line': known['line'] if known else '', 'names': known.get('names') if known else None, 'players': []})
     order = [s['match'] for s in OPTS['series']]
     return [found[k] for k in order if k in found] + [a for k, a in found.items() if k not in order]
+
+
+def players(page, which):
+    """The names for the caption, from the article's page as anyone can read it: 'free' = the Waiver Wire's first three
+    picks, never one after the "Want to read more?" of the paywall; 'xi' = the Sleepers XI. None if they are not all there."""
+    text = re.sub(r'<(script|style)\b.*?</\1>', '', page, flags=re.S)
+    text = html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<br[^>]*>|</(?:p|h\d|li|div)>', '\n', text))).replace('\xa0', ' ')
+    text = text.split('Want to read more?')[0]
+    if which == 'free':
+        found = re.findall(r'^\s*([^\n(]{3,40}?) \(Ros[^\n)]*\)\s*$', text, re.M)[:3]
+        return found if len(set(found)) == 3 else []
+    found = re.findall(r'^\s*([^\n(]{3,40}?) \(([GDMF])[^\n)]*, ?[^\n)]+\)\s*$', text, re.M)
+    return [n for n, _ in found] if len(set(found)) == len(found) == 11 and [p for _, p in found].count('G') == 1 else []
+
+
+def add_players(arts):
+    """Names help people find the post, but it goes out without them too."""
+    for a in arts:
+        if a['names']:
+            try:
+                a['players'] = players(lt.http(a['link']), a['names'])
+            except RuntimeError as e:
+                log('could not read %s: %s' % (a['title'], e))
+            if not a['players']:
+                log('no names for the caption from %s' % a['title'])
 
 
 def missing(arts):
@@ -109,7 +134,7 @@ def pictures(gw, arts, folder):
 
 
 def caption(gw, arts):
-    return OPTS['text'].format(gw=gw, list='\n'.join(a['name'] + (': ' + a['line'] if a['line'] else '') for a in arts)) + '\n\n' + OPTS['hashtags']
+    return OPTS['text'].format(gw=gw, list='\n\n'.join(a['name'] + (': ' + a['line'] if a['line'] else '') + ('\n' + ', '.join(a['players']) if a['players'] else '') for a in arts)) + '\n\n' + OPTS['hashtags']
 
 
 def main(args):
@@ -134,6 +159,8 @@ def main(args):
     if len(arts) < 2 or alone and not when(t, deadline, not gone):
         log('articles for gameweek %d: %d, missing: %s' % (gw, len(arts), ', '.join(gone) or 'none'))
         return 0
+
+    add_players(arts)
 
     def tell(text):
         text = 'Articles carousel, Gameweek %d: %s' % (gw, text)
