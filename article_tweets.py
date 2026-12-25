@@ -5,7 +5,7 @@ fewer people). Tuesday Tactical Takeaway is not one of them: Andrew tweets it hi
 
 Every article goes out once, one per run, between `postHoursUK`; on the deadline day from `lastDayHourUK` until an hour
 before the deadline. An article for a gameweek whose deadline has passed is never tweeted.
-Players are named only if anyone can read about them: the Waiver Wire's first three picks and the Sleepers XI.
+The texts are the team's usual ones, with the writer shown on the article. No player is named.
 Press photos are never posted: that article gets a drawn title picture.
 
 Secret, in GitHub only and never printed: BUFFER_API_KEY.
@@ -39,39 +39,16 @@ def when(t, deadline):
 def due(feed, gw):
     """[(article, its texts in config.json)] of the gameweek, oldest first."""
     out = [(a, OPTS['articles'][s]) for a in pc.articles(feed, gw) for s in OPTS['articles'] if s.lower() in a['title'].lower()]
+    for a, _ in out:
+        m = re.search(r'<dc:creator>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</dc:creator>', next(i for i in feed.split('<item>') if a['link'] + '<' in i), re.S)
+        a['writer'] = html.unescape(m[1]).strip() if m else ''
     return sorted(out, key=lambda x: -feed.find(x[0]['link']))
 
 
-def picks(page, which):
-    """[(name, rostered % or position)] that anyone can read about, or [] if they are not all there."""
-    names = pc.players(page, which) if which else []
-    text = html.unescape(re.sub(r'<[^>]+>', '', page)).replace('\xa0', ' ')
-    out = []
-    for n in names:
-        m = re.search(re.escape(n) + (r' \(Ros (\d+)%\)' if which == 'free' else r' \(([GDMF])\b'), text)
-        if not m:
-            return []
-        out.append((n, m[1]))
-    return out
-
-
-def length(text):
-    """As X counts it, roughly: an emoji is two."""
-    return sum(2 if ord(c) > 0x2000 else 1 for c in text)
-
-
-def texts(gw, a, o, found):
+def texts(gw, a, o):
     """[the tweet, the reply with the link]"""
-    options = []
-    if found and o['names'] == 'free':
-        options = ['\n'.join('%s, %s%% rostered' % p for p in found)]
-    elif found:
-        options = ['\n'.join('%s: %s' % (label, ', '.join(f(n) for n, p in found if p == key)) for key, label in
-                             (('G', 'GK'), ('D', 'DEF'), ('M', 'MID'), ('F', 'FWD')) if any(p == key for _, p in found)) for f in (str, lt.short)]
-    first = next((t for t in (o['text'].format(gw=gw, picks=x) for x in options) if length(t) <= 280), None)
-    if not first:
-        first = o['plain'][gw % len(o['plain'])].format(gw=gw)
-    return [first, o['reply'].format(gw=gw, link=a['link'])]
+    by = OPTS['writers'].get(a['writer'], a['writer'] or 'Our team')
+    return [o['text'].format(gw=gw, by=by), o['reply'].format(link=a['link'])]
 
 
 def picture(gw, a, folder):
@@ -88,10 +65,6 @@ def picture(gw, a, folder):
         path = name + '.png'
         lt.draw(CSS + '<div class="t"><p>thedraftsociety.com</p><h1>%s</h1><h2>Gameweek %d</h2></div>' % (html.escape(a['name']), gw), path, least=15000)
     return path, a['title']
-
-
-def make(gw, a, o):
-    return texts(gw, a, o, picks(lt.http(a['link']), o.get('names')))
 
 
 def already(org, channel, gw, a):
@@ -129,7 +102,7 @@ def main(args):
         folder = args[args.index('--preview') + 1]
         os.makedirs(folder, exist_ok=True)
         for a, o in todo:
-            print('\n===== %s =====\n%s\n%s' % (a['title'], picture(gw, a, folder)[0], '\n---\n'.join(make(gw, a, o))))
+            print('\n===== %s =====\n%s\n%s' % (a['title'], picture(gw, a, folder)[0], '\n---\n'.join(texts(gw, a, o))))
         return 0
     if draft:
         org, channel = lt.find_channel('x')
@@ -137,7 +110,7 @@ def main(args):
             log('%s: %s in Buffer' % (a['title'], 'already' if already(org, channel, gw, a) else 'not yet'))
             with tempfile.TemporaryDirectory() as tmp:
                 path, alt = picture(gw, a, tmp)
-                lt.create('x', channel, make(gw, a, o), [(lt.upload(path, org), alt)])
+                lt.create('x', channel, texts(gw, a, o), [(lt.upload(path, org), alt)])
             log('draft saved in Buffer: %s' % a['title'])
         return 0
 
@@ -174,7 +147,7 @@ def main(args):
             save()
             tell('someone has already posted this one, so I leave it.')
             return 0
-        posts = make(gw, a, o)
+        posts = texts(gw, a, o)
         with tempfile.TemporaryDirectory() as tmp:
             path, alt = picture(gw, a, tmp)
             ids = [(lt.upload(path, org), alt)]

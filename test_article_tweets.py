@@ -7,16 +7,13 @@ import article_tweets as at
 UTC = timezone.utc
 BOOT = {'events': [{'id': 17, 'deadline_time': '2026-12-26T11:00:00Z'}, {'id': 18, 'deadline_time': '2027-01-02T11:00:00Z'}]}
 TUE, SAT = datetime(2026, 12, 29, 13, tzinfo=UTC), datetime(2027, 1, 2, 9, tzinfo=UTC)
-WIRE = ''.join('<h3>Free %s (Ros\xa0%d%%)</h3>' % (c, i + 2) for i, c in enumerate('ABC')) + '<div>Want to read more?</div><h3>Paid Man (Ros 4%)</h3>'
-XI = '<h3>Keeper One (G, Hull)</h3>' + ''.join("<h3>Player O'%s (%s, Man Utd)</h3>" % (c, 'DDDDMMMFFF'[i]) for i, c in enumerate('ABCDEFGHIJ'))
+
+def item(title, image='a.png', by='Tottiandor'):
+    return ('<item><title><![CDATA[%s]]></title><link>https://www.thedraftsociety.com/post/%s</link><dc:creator>%s</dc:creator><category><![CDATA[Gameweek Prep]]></category>'
+            '<enclosure url="https://static.wixstatic.com/media/%s/v1/fit/file.png" length="0"/></item>' % (title, title.replace(' ', '-'), by, image))
 
 
-def item(title, image='a.png'):
-    return ('<item><title><![CDATA[%s]]></title><link>https://www.thedraftsociety.com/post/%s</link><category><![CDATA[Gameweek Prep]]></category>'
-            '<enclosure url="https://static.wixstatic.com/media/%s/v1/fit/file.png" length="0"/></item>' % (title, title.replace(' ', '-'), image))
-
-
-FEED = [item('Gameweek 18 Sleepers XI: Draft EPL'), item('Fantrax EPL: Gameweek 18 Ghost Point Hunters'), item('Gameweek 18: Fantrax EPL Trade Advice'),
+FEED = [item('Gameweek 18 Sleepers XI: Draft EPL', by='<![CDATA[Bantah Boyz]]>'), item('Fantrax EPL: Gameweek 18 Ghost Point Hunters'), item('Gameweek 18: Fantrax EPL Trade Advice', by='Draft Genie'),
         item('Tuesday Tactical Takeaway Gameweek 17'), item('Gameweek 18 Waiver Wire: Draft EPL'), item('Gameweek 17 Waiver Wire: Draft EPL')]
 
 
@@ -30,13 +27,11 @@ class Tweets(unittest.TestCase):
                 raise answer
             return answer
 
-        def http(url):
-            return ''.join(feed) if url == at.lt.BLOG else WIRE if 'Waiver' in url else XI if 'Sleepers' in url else 'Want to read more? <h3>Paid Man (D, Hull)</h3>'
         with mock.patch.multiple(at, now=lambda: t, fpl=lambda p: BOOT, telegram=self.said.append, commit_state=lambda m: None,
                                  load_state=lambda n, d: (lineups or {}) if n == at.lt.STATE else state,
                                  save_state=lambda n, s: (state.clear(), state.update(json.loads(json.dumps(s))))), \
                 mock.patch.object(at.pc, 'fetch', lambda u: data), mock.patch.dict(at.OPTS, opts), \
-                mock.patch.multiple(at.lt, http=http, draw=lambda card, *a, **k: self.drawn.append(card), upload=lambda p, o: 'pic',
+                mock.patch.multiple(at.lt, http=lambda u: ''.join(feed), draw=lambda card, *a, **k: self.drawn.append(card), upload=lambda p, o: 'pic',
                                     find_channel=lambda n: ('o', 'c'), buffer=lambda q: {'posts': {'edges': [{'node': n} for n in there]}}, pushed=lambda: pushed), \
                 mock.patch.object(at.lt, "create", create):
             return at.main(list(args))
@@ -55,25 +50,19 @@ class Tweets(unittest.TestCase):
         for network, (first, reply), ids, when in self.sent:
             self.assertEqual((network, len(ids), when), ('x', 1, None))
             self.assertNotIn('http', first)
-            self.assertNotIn('Paid', first + reply)
             self.assertIn('@Fantrax', first)
             self.assertFalse(first.startswith('@'))
-            self.assertLessEqual(at.length(first), 280)
-        self.assertIn('Free A, 2% rostered\nFree B, 3% rostered\nFree C, 4% rostered', self.sent[0][1][0])
-        self.assertIn("GK: Keeper One\nDEF: Player O'A, ", self.sent[3][1][0])
+            self.assertNotRegex(first, r'[{}]|own(ed|er)|—')
+        wire, trade, _, xi = [s[1][0] for s in self.sent]
+        self.assertTrue(wire.startswith('🔮Gameweek 18 Waiver Wire🔮\n\n@tottiandor is here with your #DraftPL Waiver Wire targets for #GW18\n'))
+        self.assertIn('\n@BantahB is here', xi)
+        self.assertIn('\nDraft Genie is here', trade)                           # no account known: his name, never a guess
 
     def test_every_text_fits(self):
-        for name, o in at.OPTS['articles'].items():
-            for gw in range(1, 39):
-                first, _ = at.texts(gw, {'link': 'x'}, o, [])
-                self.assertLessEqual(at.length(first), 280, name)
-                self.assertNotRegex(first, r'[{}]|own(ed|er)|—')
-
-    def test_long_names(self):
-        o = at.OPTS['articles']['Sleepers XI']
-        longer = [('Maximilian-Alexander Wolfeschlegel %s' % c, p) for c, p in zip('ABCDEFGHIJK', 'GDDDDMMMFFF')]
-        first = at.texts(18, {'link': 'x'}, o, longer)[0]
-        self.assertTrue(at.length(first) <= 280)
+        for o in at.OPTS['articles'].values():                                  # an emoji counts as two on X
+            first, _ = at.texts(38, {'link': 'x', 'writer': 'W' * 30}, o)
+            self.assertLessEqual(sum(2 if ord(c) > 0x2000 else 1 for c in first), 280)
+        self.assertIn('Our team is here', at.texts(38, {'link': 'x', 'writer': ''}, at.OPTS['articles']['Waiver Wire'])[0])
 
     def test_when(self):
         for kw in (dict(t=TUE.replace(hour=11)), dict(t=TUE.replace(hour=23)), dict(t=SAT.replace(hour=7)), dict(t=SAT.replace(hour=10)),
