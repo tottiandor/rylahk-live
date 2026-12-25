@@ -16,6 +16,7 @@ Secrets, in GitHub only and never printed: BUFFER_API_KEY, LINEUPS_FEED_URL.
 import json, os, shutil, subprocess, sys, tempfile
 from datetime import timedelta
 import lineups_thread as lt
+import stories
 from common import CFG, HERE, commit_state, fpl, load_state, log, now, save_state, telegram
 
 STATE = 'lineups_reel.json'
@@ -158,6 +159,7 @@ def main(args):
             asset = lt.upload(path, org)
         if draft:
             create(channel, caption(gw, games), asset)
+            stories.video(channel, asset, seconds(games))
             log('draft saved in Buffer: lineup Reel')
             return 0
         at = max(at, now() + timedelta(minutes=10))
@@ -169,7 +171,7 @@ def main(args):
         sent = True
         mine['id'] = create(channel, caption(gw, games), asset, at)
         save()
-        tell('scheduled for %s. To stop it, delete it in Buffer.' % lt.clock(at))
+        tell('scheduled for %s%s. To stop it, delete it in Buffer.' % (lt.clock(at), stories.video(channel, asset, seconds(games), at)))
         return 0
     except lt.Refused as e:
         mine.clear()

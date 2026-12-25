@@ -16,10 +16,12 @@ Secret, in GitHub only and never printed: BUFFER_API_KEY.
 import base64, html, os, re, sys, tempfile, time, urllib.request
 from datetime import timedelta
 import lineups_thread as lt
+import stories
 from common import CFG, UA, commit_state, fpl, load_state, log, now, save_state, telegram
 
 STATE = 'prep_carousel.json'
 OPTS = CFG['prepCarousel']
+WORDS = 'Read it: link in our bio'                           # under each article in the Story
 CSS = """<style>.prep{padding:0;display:flex;flex-direction:column}.prep .top{margin:0;padding:30px 44px 24px}
 .prep .art{flex:none;background:#0c0c0c;border-bottom:3px solid #d0a732}.prep .art img{display:block;width:100%;min-height:760px;max-height:900px;object-fit:cover}
 .prep .square img{object-fit:contain}
@@ -184,23 +186,25 @@ def main(args):
     try:
         org, channel = lt.find_channel('instagram')
         with tempfile.TemporaryDirectory() as tmp:
-            ids = [(lt.upload(p, org), alt) for p, alt in pictures(gw, arts, tmp)]
-        if draft:
-            lt.create('instagram', channel, [caption(gw, arts)], ids)
-            log('draft saved in Buffer: articles carousel')
+            files = pictures(gw, arts, tmp)
+            ids = [(lt.upload(p, org), alt) for p, alt in files]
+            if draft:
+                lt.create('instagram', channel, [caption(gw, arts)], ids)
+                stories.slides(org, channel, files, WORDS)
+                log('draft saved in Buffer: articles carousel')
+                return 0
+            at = now() + timedelta(minutes=10)
+            mine['sending'] = at.isoformat()                    # written down before sending, so it can never go out twice
+            save()
+            if not lt.pushed():
+                log('could not save the state: not sending')
+                return 1
+            sent = True
+            mine['id'] = lt.create('instagram', channel, [caption(gw, arts)], ids, at)
+            save()
+            tell('scheduled for %s with %d articles%s%s. To stop it, delete it in Buffer.' % (
+                lt.clock(at), len(arts), ' (not out: %s)' % ', '.join(gone) if gone else '', stories.slides(org, channel, files, WORDS, at)))
             return 0
-        at = now() + timedelta(minutes=10)
-        mine['sending'] = at.isoformat()                    # written down before sending, so it can never go out twice
-        save()
-        if not lt.pushed():
-            log('could not save the state: not sending')
-            return 1
-        sent = True
-        mine['id'] = lt.create('instagram', channel, [caption(gw, arts)], ids, at)
-        save()
-        tell('scheduled for %s with %d articles%s. To stop it, delete it in Buffer.' % (
-            lt.clock(at), len(arts), ' (not out: %s)' % ', '.join(gone) if gone else ''))
-        return 0
     except lt.Refused as e:
         mine.pop('sending', None)                           # Buffer said no: nothing was created
         why = str(e)

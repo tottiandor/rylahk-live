@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from unittest import mock
 import lineups_reel as lr
 import lineups_thread as lt
+import stories
 
 UTC = timezone.utc
 CODES = sorted(lt.CLUBS)
@@ -19,6 +20,7 @@ POSTED = {'17': {'x': {'sending': '2026-12-24T14:50:00+00:00'}}}
 
 class Reel(unittest.TestCase):
     def go(self, t=FRI, st=None, args=(), pushed=True, answer='b1', enabled=True, feed=FEED, thread=POSTED, video=None):
+        self.story = []
         self.sent, self.said, state = [], [], {} if st is None else st
 
         def create(channel, text, asset, at=None):
@@ -30,7 +32,8 @@ class Reel(unittest.TestCase):
                                  load_state=lambda n, d: thread if n == lt.STATE else state, video=video or (lambda *a: None),
                                  save_state=lambda n, s: (state.clear(), state.update(json.loads(json.dumps(s))))), \
                 mock.patch.multiple(lt, read=lambda: (17, TEAMS, feed), upload=lambda p, o: 'vid', find_channel=lambda n: ('o', 'c'), pushed=lambda: pushed), \
-                mock.patch.object(lr, 'create', create), mock.patch.dict(lr.OPTS, enabled=enabled):
+                mock.patch.object(lr, 'create', create), mock.patch.object(stories, 'frame', lambda *a: None), \
+                mock.patch.object(stories, 'create', lambda channel, assets, at=None: self.story.append((channel, len(assets), at))), mock.patch.dict(lr.OPTS, enabled=enabled):
             return lr.main(list(args))
 
     def test_evening_before(self):
@@ -42,8 +45,10 @@ class Reel(unittest.TestCase):
         self.assertFalse(text.startswith('@'))
         self.assertLessEqual(text.count('#'), 5)
         self.assertEqual(st['17']['id'], 'b1')
+        self.assertEqual(self.story, [('c', 1, at)])
+        self.assertIn('in the Story', self.said[0])
         self.go(st=st, t=FRI + timedelta(hours=1))          # never twice
-        self.assertEqual(self.sent, [])
+        self.assertEqual((self.sent, self.story), ([], []))
 
     def test_later_that_evening(self):
         self.go(t=FRI + timedelta(hours=2))
