@@ -3,6 +3,7 @@ import json, os, unittest
 from datetime import datetime, timezone
 from unittest import mock
 import prep_carousel as pc
+import stories
 
 UTC = timezone.utc
 BOOT = {'events': [{'id': 17, 'deadline_time': '2026-12-26T11:00:00Z'}, {'id': 18, 'deadline_time': '2027-01-02T11:00:00Z'}]}
@@ -21,6 +22,7 @@ OLD = [item('Gameweek 17 Sleepers XI: Draft EPL'), item('Tuesday Tactical Takeaw
 
 class Carousel(unittest.TestCase):
     def go(self, items, t=FRI, st=None, args=(), pushed=True, answer='b1', enabled=True):
+        self.story = []
         self.sent, self.said, state = [], [], {} if st is None else st
 
         def create(network, channel, posts, ids, at=None):
@@ -31,7 +33,8 @@ class Carousel(unittest.TestCase):
         with mock.patch.multiple(pc, now=lambda: t, fpl=lambda p: BOOT, telegram=self.said.append, commit_state=lambda m: None, load_state=lambda n, d: state,
                                  save_state=lambda n, s: (state.clear(), state.update(json.loads(json.dumps(s)))), fetch=lambda u: b'\x89PNG'), \
                 mock.patch.multiple(pc.lt, http=lambda u: ''.join(items), draw=lambda *a, **k: None, upload=lambda p, o: 'pic', find_channel=lambda n: ('o', 'c'),
-                                    pushed=lambda: pushed), mock.patch.object(pc.lt, 'create', create), mock.patch.dict(pc.OPTS, enabled=enabled):
+                                    pushed=lambda: pushed), mock.patch.object(pc.lt, 'create', create), mock.patch.object(stories, 'frame', lambda *a: None), \
+                mock.patch.object(stories, 'create', lambda channel, assets, at=None: self.story.append((channel, len(assets), at))), mock.patch.dict(pc.OPTS, enabled=enabled):
             return pc.main(list(args))
 
     def test_all_out(self):
@@ -40,8 +43,9 @@ class Carousel(unittest.TestCase):
         network, text, n, at = self.sent[0]
         self.assertEqual((network, n, at.hour, at.minute), ('instagram', 4, 21, 10))
         self.assertRegex(text, 'Sleepers XI: .+\n\nWaiver Wire: .+\n\nGhost Point Hunters: .+\n\nTuesday Tactical Takeaway: ')
+        self.assertEqual(self.story, [('c', 4, at)])
         self.go(WEEK + OLD, st=st)
-        self.assertEqual(self.sent, [])
+        self.assertEqual((self.sent, self.story), ([], []))
 
     def test_names(self):
         wire = lambda n, wall: ('<script>{"x":"Hidden Man (Ros 5%)"}</script>' + ''.join('<h3><span>Free %s</span> (Ros\xa0%d%%)</h3><p>He (Ros up) is good.</p>' % (c, i) for i, c in enumerate('ABCDEF'[:n]))

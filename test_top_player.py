@@ -3,6 +3,7 @@ import json, os, unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 import lineups_thread as lt
+import stories
 import top_player as tp
 
 UTC = timezone.utc
@@ -95,7 +96,9 @@ class Run(unittest.TestCase):
                                  load_state=lambda n, d: store.get(n, d), save_state=lambda n, v: store.__setitem__(n, json.loads(json.dumps(v))), log=mock.Mock(),
                                  telegram=mock.DEFAULT, video=mock.DEFAULT) as m, mock.patch.object(tp, 'create', create), \
                 mock.patch.multiple(lt, find_channel=lambda n: ('o', n), upload=lambda *a: 'asset', pushed=lambda: True):
-            r = tp.main(list(args))
+            self.story = []
+            with mock.patch.object(stories, 'create', lambda *a: self.story.append(a)):
+                r = tp.main(list(args))
             return r, create, m['telegram'], store
 
     def test_wednesday_at_one(self):
@@ -103,6 +106,8 @@ class Run(unittest.TestCase):
         self.assertEqual((r, [c.args[0] for c in create.call_args_list]), (0, ['x', 'instagram']))
         self.assertEqual({c.args[4] for c in create.call_args_list}, {datetime(2026, 12, 23, 13, tzinfo=UTC)})
         self.assertIn('without XXPts', tg.call_args.args[0])
+        self.assertIn('in the Story', tg.call_args.args[0])
+        self.assertEqual(self.story, [('instagram', [{'video': {'id': 'asset'}}], datetime(2026, 12, 23, 13, tzinfo=UTC))])
         self.assertEqual(self.go(state=store[tp.STATE])[1].call_count, 0)
 
     def test_other_times(self):

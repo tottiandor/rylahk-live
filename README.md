@@ -53,6 +53,8 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   order, shots on the pitch, and the Scouting Tool at the end. His XXPts are handed over by the weekly Waiver Wire data
   pull (`--top` says whose are needed, Actions → **top player** → *xx* keeps them); without them the video goes out
   without XXPts. `PITCHAPI_KEY` (optional secret) adds xG circle sizes and the glow. On or off: `topPlayer.enabled`.
+- **Stories** (`stories.py`): every automated Instagram post also goes in the Story, `minutesAfter` it. Videos as
+  they are, carousels as upright frames. A Story that fails never stops the post; the Telegram message says so.
 - **Articles carousel** (`prep_carousel.py`, same workflow): the gameweek's articles on Instagram, one
   slide each with the header picture, once every series in `prepCarousel` is published (Trade Advice is
   added if it is out, never waited for). On the deadline

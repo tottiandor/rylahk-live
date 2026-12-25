@@ -343,7 +343,7 @@ def draw(card, path, tall=False, cover=False):
         with open(src, 'w', encoding='utf-8') as f:
             f.write(doc)
         subprocess.run([chrome, '--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--disable-background-networking', '--disable-component-update',
-                        '--window-size=' + ('1080,1350' if tall else '1600,900'), '--force-device-scale-factor=1',
+                        '--window-size=' + ('1080,1920' if tall == 'story' else '1080,1350' if tall else '1600,900'), '--force-device-scale-factor=1',
                         '--user-data-dir=' + os.path.join(tmp, 'profile'), '--virtual-time-budget=10000', '--screenshot=' + path, 'file://' + src],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
     if not os.path.exists(path) or os.path.getsize(path) < (15000 if 'bare' in str(tall) else 40000):
@@ -500,6 +500,14 @@ class Run:
             mine.update(told=text, toldAt=now().isoformat(timespec='seconds'))
             self.save()
 
+    @staticmethod
+    def story(network, org, channel, files, at=None):
+        """The cover of the Instagram carousel in the Story. All the matches follow with the Reel, the evening before the first one."""
+        if network != 'instagram':
+            return ''
+        import stories                                      # it needs this module itself
+        return stories.slides(org, channel, files[:1], 'All 20 lineups on our page', at)
+
     def send(self, network, games, teams, pos, more, at=None, update=False):
         """One network's post, start to finish; without `at` a draft. True if it went to Buffer."""
         label, mine = LABEL[network], self.week.setdefault(network, {})
@@ -516,23 +524,25 @@ class Run:
             org, channel = find_channel(network)
             with tempfile.TemporaryDirectory() as tmp:
                 note = 'Updated %s  |  ' % clock(t) if diff else ''
-                ids = [(upload(p, org), alt) for p, alt in pictures(network, self.gw, games, teams, pos, tmp, note)]
-            if not at:
-                create(network, channel, posts, ids)
-                log('draft saved in Buffer: %s' % label)
+                files = pictures(network, self.gw, games, teams, pos, tmp, note)
+                ids = [(upload(p, org), alt) for p, alt in files]
+                if not at:
+                    create(network, channel, posts, ids)
+                    self.story(network, org, channel, files)
+                    log('draft saved in Buffer: %s' % label)
+                    return True
+                at = max(at, now() + timedelta(minutes=5 if update else 10))
+                mine.pop('id', None)
+                mine.update(sending=at.isoformat(), xi=names(teams), links=last_post(self.gw, more))    # written down before sending, so it can never go out twice
+                self.save()
+                if not pushed():
+                    log('could not save the state: not sending')
+                    return False
+                sent = True
+                mine['id'] = create(network, channel, posts, ids, at)
+                self.save()
+                self.tell(network, 'the %s%s is scheduled for %s%s. To stop it, delete it in Buffer.' % (label, ' update' if diff else '', clock(at), self.story(network, org, channel, files, at)))
                 return True
-            at = max(at, now() + timedelta(minutes=5 if update else 10))
-            mine.pop('id', None)
-            mine.update(sending=at.isoformat(), xi=names(teams), links=last_post(self.gw, more))    # written down before sending, so it can never go out twice
-            self.save()
-            if not pushed():
-                log('could not save the state: not sending')
-                return False
-            sent = True
-            mine['id'] = create(network, channel, posts, ids, at)
-            self.save()
-            self.tell(network, 'the %s%s is scheduled for %s. To stop it, delete it in Buffer.' % (label, ' update' if diff else '', clock(at)))
-            return True
         except Refused as e:
             told = {k: mine[k] for k in ('told', 'toldAt') if k in mine}
             mine.clear()
