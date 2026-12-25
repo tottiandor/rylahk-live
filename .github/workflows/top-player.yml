@@ -1,0 +1,83 @@
+name: top player
+# The last gameweek's top Fantrax scorer as a video on X and Instagram, every Wednesday (top_player.py).
+# It follows the "lineups thread" workflow, which a script in Totti's Google account starts every hour; GitHub's own
+# timer is only a second chance. Mode xx only keeps the XXPts for it, and is run by the weekly Waiver Wire data pull.
+on:
+  workflow_run:
+    workflows: [lineups thread]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '53 12-19 * * 3'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'normal: post if it is time. draft: only save drafts in Buffer. xx: keep the XXPts below, post nothing'
+        type: choice
+        options: [normal, draft, xx]
+        default: normal
+      player:
+        description: 'xx: the player, as Fantrax writes him'
+        default: ''
+      numbers:
+        description: 'xx: points/XXPts of each match, newest first, like 41.25/16.5 4/7.1'
+        default: ''
+
+concurrency:
+  group: top-player
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: keep the XXPts
+        if: inputs.mode == 'xx'
+        env:
+          PLAYER: ${{ inputs.player }}
+          NUMBERS: ${{ inputs.numbers }}
+          COMMIT_STATE: '1'
+          PYTHONUTF8: '1'
+        run: |
+          git config user.name "rylahk-live bot"
+          git config user.email "actions@users.noreply.github.com"
+          python top_player.py --xx "$PLAYER" "$NUMBERS"
+      - name: is it time
+        id: due
+        if: inputs.mode != 'draft' && inputs.mode != 'xx'
+        env:
+          COMMIT_STATE: '1'
+          PYTHONUTF8: '1'
+        run: |
+          git config user.name "rylahk-live bot"
+          git config user.email "actions@users.noreply.github.com"
+          python top_player.py --due
+      - uses: actions/setup-node@v4
+        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
+        with:
+          node-version: '22'
+      - name: ffmpeg
+        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
+        run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg)
+      - name: video
+        if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COMMIT_STATE: '1'
+          PYTHONUTF8: '1'
+        run: |
+          git config user.name "rylahk-live bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -z "$BUFFER_API_KEY" ]; then echo "Buffer not connected yet (no BUFFER_API_KEY secret)"; exit 0; fi
+          python top_player.py ${{ inputs.mode == 'draft' && '--draft' || '' }}

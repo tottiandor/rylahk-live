@@ -105,6 +105,26 @@
     }
   },
   "_waiverWrap": "The week's main waiver run as a short video on X and Instagram (waiver_wrap.py), the same day or the next, between postHoursUK. leagues = a board each, in this order (logo: reel/league_<key>.png); leaguesFirst = their boards come before the rostered % ones; minClaims = a run with fewer winning claims in either league is not the main one; minMoved = how many players' rostered % must have changed since before the run.",
+  "topPlayer": {
+    "enabled": true,
+    "league": "yb5sb5camrzcbh8e",
+    "pitchapiLeague": "l_4WFCIZ",
+    "weekday": 2,
+    "hourUK": 13,
+    "lastHourUK": 20,
+    "maxDays": 9,
+    "text": {
+      "x": {
+        "text": "{name} was the top scorer on @Fantrax in Gameweek {gw}: {points} points.\n\n{stats}, in the order they came.{xx}",
+        "xx": "\nXXPts from our Scouting Tool: {xx}."
+      },
+      "instagram": {
+        "text": "{name} was the top Fantrax scorer of Premier League Gameweek {gw} with {points} points ({score}): {stats} and the smaller stats, in the order they came.{xx}\n\nNext best this gameweek: {others}.\n\nPlayer stats for your draft league, waivers and trades: thedraftsociety.com/scouting-tool\n\n#DraftFPL #PremierLeague #FantasyFootball #FPL @fantraxsports",
+        "xx": "\n{xx} XXPts: the score you'd expect from what he tried and the chances involved, from our Scouting Tool."
+      }
+    }
+  },
+  "_topPlayer": "The top Fantrax scorer of the last finished gameweek as a video on X and Instagram (top_player.py), on weekday (0 = Monday) at hourUK, not later than lastHourUK. league = whose scoring counts (it must be Fantrax Default Scoring). maxDays = older gameweeks are not posted. The XXPts come from the Waiver Wire data pull (workflow 'top player', mode xx).",
   "prepCarousel": {
     "enabled": true,
     "category": "Gameweek Prep",
