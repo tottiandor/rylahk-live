@@ -1,0 +1,47 @@
+name: article tweets
+# A tweet for each Waiver Wire, Ghost Point Hunters, Trade Advice and Sleepers XI, soon after it is published (article_tweets.py).
+# It follows the "lineups thread" workflow, which a script in Totti's Google account starts every hour; GitHub's own
+# timer is only a second chance. Its own workflow, because the lineups button waits while the other one is running.
+on:
+  workflow_run:
+    workflows: [lineups thread]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '53 8-22 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'normal: tweet a new article if there is one. draft: only save drafts in Buffer'
+        type: choice
+        options: [normal, draft]
+        default: normal
+
+concurrency:
+  group: article-tweets
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tweets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: tweets
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COMMIT_STATE: '1'
+          PYTHONUTF8: '1'
+        run: |
+          git config user.name "rylahk-live bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -z "$BUFFER_API_KEY" ]; then echo "Buffer not connected yet (no BUFFER_API_KEY secret)"; exit 0; fi
+          python article_tweets.py ${{ inputs.mode == 'draft' && '--draft' || '' }}
