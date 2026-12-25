@@ -7,7 +7,7 @@ import waiver_wrap as ww
 
 UTC = timezone.utc
 RUN, BEFORE = datetime(2026, 12, 24, 15, tzinfo=UTC), datetime(2026, 12, 17, 15, tzinfo=UTC)
-NOW = RUN + timedelta(minutes=25)
+NOW = RUN + timedelta(minutes=75)
 IGL, COM = ww.OPTS['leagues']
 BOOT = {'events': [{'id': 17, 'deadline_time': '2026-12-26T11:00:00Z'}, {'id': 18, 'deadline_time': '2026-12-29T18:00:00Z'}]}
 
@@ -104,7 +104,7 @@ class Post(unittest.TestCase):
         self.assertEqual(self.sent, [])
 
     def test_not_now(self):
-        for kw in ({'enabled': False}, {'t': RUN + timedelta(hours=16)}, {'t': RUN + timedelta(days=2)}, {'t': RUN.replace(hour=22)}, {'fresh': False}, {'t': RUN + timedelta(hours=18), 'fresh': False}, {'st': {}}, {'moves': league(n=3)}, {'pushed': False}):
+        for kw in ({'enabled': False}, {'t': RUN + timedelta(minutes=10)}, {'t': RUN + timedelta(hours=16)}, {'t': RUN + timedelta(days=2)}, {'t': RUN.replace(hour=22)}, {'fresh': False}, {'t': RUN + timedelta(hours=18), 'fresh': False}, {'st': {}}, {'st': {}, 't': RUN + timedelta(hours=29), 'fresh': False}, {'moves': league(n=3)}, {'pushed': False}):
             self.go(**kw)
             self.assertEqual(self.sent, [], kw)
 

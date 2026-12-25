@@ -199,6 +199,12 @@ def main(args):
     if not gw or alone and t > deadline - timedelta(hours=1):
         log('too late for this waiver wrap')
         return 0
+    if alone and t < run + timedelta(hours=1):              # Fantrax works through every league's claims first
+        log('the waivers have only just run')
+        return 0
+    if alone and not st.get('before'):                      # switched on after this run: start with the next one
+        log('no rostered % from before this run: waiting for the next one')
+        return 0
     ros = rostered(some)
     if alone and moved(st.get('before'), ros) < OPTS['minMoved']:
         if t < deadline - timedelta(hours=3) and not (age == 1 and hour >= last - 2):
