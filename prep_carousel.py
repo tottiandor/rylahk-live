@@ -3,7 +3,7 @@
 with the article's own header picture. Runs right after lineups_thread.py, every hour.
 
 It goes out once, when every series in `series` has its article for the gameweek, between
-`postHoursUK`. If one is still missing on the morning of the deadline day (some weeks a series
+`postHoursUK`. An `optional` series (Trade Advice) is added if it is out and never waited for. If one is still missing on the morning of the deadline day (some weeks a series
 is skipped), it goes out from `lastChanceHourUK` with the articles there are, if there are at least two.
 Press photos are never posted: an article with one gets a slide without a picture.
 
@@ -86,7 +86,7 @@ def add_players(arts):
 
 
 def missing(arts):
-    return [s['match'] for s in OPTS['series'] if not any(s['match'].lower() in a['title'].lower() for a in arts)]
+    return [s['match'] for s in OPTS['series'] if not s.get('optional') and not any(s['match'].lower() in a['title'].lower() for a in arts)]
 
 
 def when(t, deadline, complete):

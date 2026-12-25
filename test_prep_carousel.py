@@ -80,9 +80,19 @@ class Carousel(unittest.TestCase):
             self.go(WEEK, st={'18': {'x': {'sending': '2027-01-01T18:00:00+00:00'}}})
             self.assertEqual(len(self.sent), 1)
 
-    def test_extra_article(self):
+    def test_trade_advice(self):
         self.go(WEEK + [item('Gameweek 18: Fantrax EPL Trade Advice')])
-        self.assertIn('last round of games.\n\nTrade Advice', self.sent[0][1])
+        self.assertEqual(self.sent[0][2], 5)
+        self.assertRegex(self.sent[0][1], 'Waiver Wire: .+\n\nTrade Advice: .+\n\nGhost Point Hunters: ')
+        self.go(WEEK + [item('Gameweek 17: Fantrax EPL Trade Advice')])         # last week's
+        self.assertEqual(self.sent[0][2], 4)
+        self.assertNotIn('Trade Advice', self.sent[0][1])
+        self.go(WEEK[1:] + [item('Gameweek 18: Fantrax EPL Trade Advice')])     # does not stand in for a missing one
+        self.assertEqual(self.sent, [])
+
+    def test_extra_article(self):
+        self.go(WEEK + [item('Gameweek 18: Fantrax EPL Mailbag')])
+        self.assertIn('last round of games.\n\nMailbag', self.sent[0][1])
 
     def test_no_and_maybe(self):
         st = {}

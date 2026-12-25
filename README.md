@@ -49,7 +49,8 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   run, once Fantrax has updated the %. Never names a team or manager. On or off: `waiverWrap.enabled`. Actions →
   **waiver wrap** → *now* posts the last run right away, *draft* saves drafts in Buffer instead.
 - **Articles carousel** (`prep_carousel.py`, same workflow): the gameweek's articles on Instagram, one
-  slide each with the header picture, once every series in `prepCarousel` is published. On the deadline
+  slide each with the header picture, once every series in `prepCarousel` is published (Trade Advice is
+  added if it is out, never waited for). On the deadline
   day, from 9:00 UK, it goes out with the articles there are. Press photos are left out. *articles-draft*
   in Run workflow saves a draft.
 
