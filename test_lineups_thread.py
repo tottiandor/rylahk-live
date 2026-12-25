@@ -61,6 +61,9 @@ class Rules(unittest.TestCase):
         self.assertEqual(games[0][:2], PAIRS[-1])               # by kickoff
         t = lt.texts('x', 18, lt.parse_page(page())[1], games)
         self.assertEqual(len(t), 13)
+        insta = lt.texts('instagram', 18, lt.parse_page(page())[1], games)[0]
+        self.assertTrue(all(v[1] in insta for v in lt.CLUBS.values()))
+        self.assertTrue(len(insta) <= 2200 and insta.count('#') <= 5)
         self.assertNotIn('http', ''.join(t[:11]))               # the links come last
         self.assertIn('@Fantrax', t[0])                         # tagged, but never first: X takes that for a reply
         self.assertFalse(any(x.startswith('@') for x in t))

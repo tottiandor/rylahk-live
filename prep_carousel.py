@@ -109,7 +109,7 @@ def pictures(gw, arts, folder):
 
 
 def caption(gw, arts):
-    return OPTS['text'].format(gw=gw, list='\n'.join(a['name'] for a in arts)) + '\n\n' + OPTS['hashtags']
+    return OPTS['text'].format(gw=gw, list='\n'.join(a['name'] + (': ' + a['line'] if a['line'] else '') for a in arts)) + '\n\n' + OPTS['hashtags']
 
 
 def main(args):

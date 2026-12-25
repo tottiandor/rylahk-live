@@ -39,7 +39,7 @@ class Carousel(unittest.TestCase):
         self.go(WEEK + OLD, st=st)
         network, text, n, at = self.sent[0]
         self.assertEqual((network, n, at.hour, at.minute), ('instagram', 4, 21, 10))
-        self.assertIn('Sleepers XI\nWaiver Wire\nGhost Point Hunters\nTuesday Tactical Takeaway', text)
+        self.assertRegex(text, 'Sleepers XI: .+\nWaiver Wire: .+\nGhost Point Hunters: .+\nTuesday Tactical Takeaway: ')
         self.go(WEEK + OLD, st=st)
         self.assertEqual(self.sent, [])
 
@@ -65,7 +65,7 @@ class Carousel(unittest.TestCase):
 
     def test_extra_article(self):
         self.go(WEEK + [item('Gameweek 18: Fantrax EPL Trade Advice')])
-        self.assertIn('Takeaway\nTrade Advice', self.sent[0][1])
+        self.assertIn('last round of games.\nTrade Advice', self.sent[0][1])
 
     def test_no_and_maybe(self):
         st = {}

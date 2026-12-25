@@ -73,7 +73,15 @@ class Wrap(unittest.TestCase):
 
     def test_texts_fit(self):
         _, won = ww.bids({IGL: league('Matias Fernandez-Pardo'), COM: league('Luca Williams-Barnett')})
-        self.assertLessEqual(len(ww.text('x', 17, won, ros())), 280)
+        x, insta = ww.text('x', 17, won, ros()), ww.text('instagram', 17, won, ros())
+        self.assertLessEqual(len(x), 280)
+        self.assertIn('Most added: N59 +29%, N58 +28%, N57 +27%', x)
+        self.assertLessEqual(len(insta), 2200)
+        for b in ww.boards(won, ros()):
+            for r in b['rows']:
+                self.assertIn(r['n'], insta)
+        long = {i: ((p[0][0] + ' Averylongsurname', p[0][1]), p[1], p[2]) for i, p in ros().items()}
+        self.assertLessEqual(len(ww.text('x', 17, won, long)), 280)
         self.assertNotIn('Most added', ww.text('x', 17, won, None))
         self.assertLessEqual(ww.text('instagram', 17, won, ros()).count('#'), 5)
 

@@ -72,7 +72,7 @@ def video(gw, games, teams, path):
 
 
 def caption(gw, games):
-    return OPTS['text'].format(gw=gw, n=len(games), s=round(seconds(games)), link=lt.PAGE.split('www.')[1]) + '\n\n' + lt.OPTS['networks']['instagram']['hashtags']
+    return OPTS['text'].format(gw=gw, n=len(games), matches=lt.fixtures(games), s=round(seconds(games)), link=lt.PAGE.split('www.')[1]) + '\n\n' + lt.OPTS['networks']['instagram']['hashtags']
 
 
 def create(channel, text, asset, at=None):
