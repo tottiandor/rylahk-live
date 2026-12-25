@@ -53,6 +53,11 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   order, shots on the pitch, and the Scouting Tool at the end. His XXPts are handed over by the weekly Waiver Wire data
   pull (`--top` says whose are needed, Actions → **top player** → *xx* keeps them); without them the video goes out
   without XXPts. `PITCHAPI_KEY` (optional secret) adds xG circle sizes and the glow. On or off: `topPlayer.enabled`.
+- **Week posts** (`week_posts.py`, its own workflow **week posts**): one picture each on X and Instagram. Team of the Week,
+  the best XI a Fantrax team could field, at 14:00 UK the day after the gameweek's last match. Ghosters of the Week, the five
+  best scores by outfield players without a goal, assist or clean sheet, at 17:00 UK the day after that, or the same day if
+  that is Wednesday or the next deadline day. On or off: `weekPosts.enabled`. Actions → **week posts** → *draft* saves
+  drafts in Buffer instead.
 - **Article tweets** (`article_tweets.py`, its own workflow **article tweets**): a tweet for each Waiver Wire, Ghost Point
   Hunters, Trade Advice and Sleepers XI, soon after it is published, with its header picture and the link in a reply.
   One per hour at most, each article once. Only players anyone can read about are named. Texts and hours: `articleTweets`

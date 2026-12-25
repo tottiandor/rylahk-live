@@ -1,0 +1,47 @@
+name: week posts
+# Team of the Week and Ghosters of the Week as pictures on X and Instagram (week_posts.py).
+# It follows the "lineups thread" workflow, which a script in Totti's Google account starts every hour; GitHub's own
+# timer is only a second chance. Its own workflow, because the lineups button waits while the other one is running.
+on:
+  workflow_run:
+    workflows: [lineups thread]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '37 12-20 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'normal: post what is due. draft: only save drafts of both in Buffer'
+        type: choice
+        options: [normal, draft]
+        default: normal
+
+concurrency:
+  group: week-posts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: posts
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COMMIT_STATE: '1'
+          PYTHONUTF8: '1'
+        run: |
+          git config user.name "rylahk-live bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -z "$BUFFER_API_KEY" ]; then echo "Buffer not connected yet (no BUFFER_API_KEY secret)"; exit 0; fi
+          python week_posts.py ${{ inputs.mode == 'draft' && '--draft' || '' }}
