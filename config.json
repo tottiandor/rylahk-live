@@ -105,6 +105,22 @@
     }
   },
   "_waiverWrap": "The week's main waiver run as a short video on X and Instagram (waiver_wrap.py), the same day or the next, between postHoursUK. leagues = a board each, in this order (logo: reel/league_<key>.png); leaguesFirst = their boards come before the rostered % ones; minClaims = a run with fewer winning claims in either league is not the main one; minMoved = how many players' rostered % must have changed since before the run.",
+  "weekPosts": {
+    "enabled": true,
+    "hourUK": {"team": 14, "ghosters": 17},
+    "lastHourUK": 21,
+    "text": {
+      "team": {
+        "x": "The @Fantrax Team of the Week for Gameweek {gw}: {points} points in a {shape}.\n\n{players}\n\nHow many of the XI did you have? Scores can still change slightly.",
+        "instagram": "Fantrax Team of the Week, Premier League Gameweek {gw}: the best XI you could have fielded, {points} points in a {shape}.\n\n{players}\n\nHow many of them did you have? Default scoring. Fantrax can still correct a few scores.\n\n#DraftFPL #PremierLeague #FantasyFootball #FPL @fantraxsports"
+      },
+      "ghosters": {
+        "x": "Ghosters of the Week, Gameweek {gw}: the best @Fantrax scores without a goal, assist or clean sheet.\n\n{players}\n\nScores can still change slightly.",
+        "instagram": "Ghosters of the Week, Premier League Gameweek {gw}: the outfield players with the most Fantrax points and no goal, assist or clean sheet.\n\n{players}\n\nDefault scoring. Fantrax can still correct a few scores.\n\n#DraftFPL #PremierLeague #FantasyFootball #FPL @fantraxsports"
+      }
+    }
+  },
+  "_weekPosts": "Team of the Week and Ghosters of the Week on X and Instagram (week_posts.py), at hourUK, not later than lastHourUK. Team of the Week the day after the gameweek's last match, Ghosters the day after that, or the same day if that is Wednesday or the next deadline day.",
   "topPlayer": {
     "enabled": true,
     "league": "yb5sb5camrzcbh8e",

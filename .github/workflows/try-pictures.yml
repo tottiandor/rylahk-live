@@ -1,0 +1,14 @@
+name: try pictures
+on:
+  push:
+    branches: [claude/project-thread-4vq3cv]
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python test_week_posts.py && python week_posts.py --preview out 16
+      - uses: actions/upload-artifact@v4
+        with: {name: pics, path: out}
