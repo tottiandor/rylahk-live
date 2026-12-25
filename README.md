@@ -58,6 +58,8 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   best scores by outfield players without a goal, assist or clean sheet, at 17:00 UK the day after that, or the same day if
   that is Wednesday or the next deadline day. On or off: `weekPosts.enabled`. Actions → **week posts** → *draft* saves
   drafts in Buffer instead.
+- **Stories** (`stories.py`): every automated Instagram post also goes in the Story, `minutesAfter` it. Videos as
+  they are, carousels as upright frames. A Story that fails never stops the post; the Telegram message says so.
 - **Articles carousel** (`prep_carousel.py`, same workflow): the gameweek's articles on Instagram, one
   slide each with the header picture, once every series in `prepCarousel` is published (Trade Advice is
   added if it is out, never waited for). On the deadline

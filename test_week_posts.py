@@ -3,6 +3,7 @@ import os, unittest
 from datetime import date, datetime, timedelta, timezone
 from unittest import mock
 import lineups_thread as lt
+import stories
 import top_player as tp
 import week_posts as wp
 
@@ -105,12 +106,14 @@ class Run(unittest.TestCase):
     FIX = [{'event': 17, 'team_h': 1, 'team_a': 2, 'kickoff_time': '2026-12-27T19:00:00Z', 'finished_provisional': True}]
 
     def go(self, t, st, create=None, pushed=True, players=None):
+        self.story = []
         told, made = [], mock.Mock(side_effect=create or (lambda *a: 'id'))
         players = players if players is not None else squad() + [man(900 + i, 'M', 0, 'CHE') for i in range(11)]
         with mock.patch.object(wp, 'now', lambda: t), mock.patch.object(wp, 'fpl', lambda p: self.BOOT if 'boot' in p else self.FIX), \
                 mock.patch.object(tp, 'scorers', lambda *a: players), mock.patch.object(wp, 'draw'), mock.patch.object(wp, 'create', made), \
                 mock.patch.object(lt, 'find_channel', lambda n: ('o', n)), mock.patch.object(lt, 'upload', lambda *a: 'asset'), mock.patch.object(lt, 'pushed', lambda: pushed), \
                 mock.patch.object(wp, 'load_state', lambda *a: st), mock.patch.object(wp, 'save_state', lambda n, o: st.update(o)), \
+                mock.patch.object(stories, 'slides', lambda org, channel, files, words, at: self.story.append((channel, len(files), at)) or ''), \
                 mock.patch.object(wp, 'commit_state'), mock.patch.object(wp, 'telegram', told.append):
             return wp.main([]), made.call_args_list, told
 
@@ -120,6 +123,7 @@ class Run(unittest.TestCase):
         self.assertEqual((code, [c.args[0] for c in made], len(told)), (0, ['x', 'instagram'], 2))
         self.assertEqual(made[0].args[5], at(2026, 12, 28, 14))
         self.assertIn('Team of the Week', made[0].args[2])
+        self.assertEqual(self.story, [('instagram', 1, at(2026, 12, 28, 14))])
         self.assertEqual(self.go(at(2026, 12, 28, 14, 40), st)[1:], ([], []))
         self.assertEqual(self.go(at(2026, 12, 29, 14), st)[1], [])
         self.assertIn('Ghosters', self.go(at(2026, 12, 29, 16, 30), st)[1][0].args[2])
@@ -128,6 +132,7 @@ class Run(unittest.TestCase):
     def test_timeout_is_never_retried_but_a_refusal_is(self):
         st = {}
         self.go(at(2026, 12, 28, 14), st, TimeoutError())
+        self.assertEqual(self.story, [])
         self.assertEqual(self.go(at(2026, 12, 28, 15), st)[1], [])
         st = {}
         self.go(at(2026, 12, 28, 14), st, lt.Refused('no'))

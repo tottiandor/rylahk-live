@@ -26,6 +26,7 @@ from datetime import datetime, timedelta
 import espn
 import lineups_reel as lr
 import lineups_thread as lt
+import stories
 from common import CFG, HERE, commit_state, fantrax, fpl, load_state, log, norm, now, save_state, telegram
 
 STATE, XX = 'top_player.json', 'top_player_xx.json'
@@ -531,6 +532,8 @@ def main(args):
                 asset = lt.upload(path, org)
                 if draft:
                     create(n, channel, text(n, d, best[1:5]), asset)
+                    if n == 'instagram':
+                        stories.video(channel, asset, seconds(d))
                     log('draft saved in Buffer: top player, %s' % n)
                     continue
                 at = slot(now()) or now() + timedelta(minutes=10)
@@ -542,7 +545,8 @@ def main(args):
                 sent = True
                 mine[n]['id'] = create(n, channel, text(n, d, best[1:5]), asset, at)
                 save()
-                tell('%s, scheduled on %s for %s%s. To stop it, delete it in Buffer.' % (p['name'], n, lt.clock(at), '' if d['xx'] else ', without XXPts, because none came from the Waiver Wire data'))
+                story = stories.video(channel, asset, seconds(d), at) if n == 'instagram' else ''
+                tell('%s, scheduled on %s for %s%s%s. To stop it, delete it in Buffer.' % (p['name'], n, lt.clock(at), story, '' if d['xx'] else ', without XXPts, because none came from the Waiver Wire data'))
                 continue
             except lt.Refused as e:
                 mine.pop(n, None)                           # Buffer said no: nothing was created

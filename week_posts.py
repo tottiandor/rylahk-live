@@ -21,6 +21,7 @@ import json, os, shutil, struct, subprocess, sys, tempfile
 from collections import Counter
 from datetime import timedelta
 import lineups_thread as lt
+import stories
 import top_player as tp
 from common import CFG, HERE, commit_state, fpl, load_state, log, now, save_state, telegram
 
@@ -28,6 +29,7 @@ STATE = 'week_posts.json'
 OPTS = CFG['weekPosts']
 NETWORKS = ('x', 'instagram')
 KINDS = ('team', 'ghosters')
+STORY = {'team': 'How many did you have?', 'ghosters': 'Did you have any of them?'}     # under the picture in the Story
 LINES = (('G', 'Goalkeeper'), ('D', 'Defenders'), ('M', 'Midfielders'), ('F', 'Forwards'))
 SHAPES = [(d, m, 10 - d - m) for d in range(3, 6) for m in range(2, 6) if 1 <= 10 - d - m <= 3]
 
@@ -200,6 +202,8 @@ def send(kind, gw, lines, day, st, draft):
                 asset, words, description = lt.upload(path, org), text(n, kind, gw, lines), alt(kind, gw, lines)
                 if draft:
                     create(n, channel, words, asset, description)
+                    if n == 'instagram':
+                        stories.slides(org, channel, [(path, description)], STORY[kind])
                     log('draft saved in Buffer: %s, %s' % (title, n))
                     continue
                 at = slot(kind, day, now())
@@ -214,7 +218,8 @@ def send(kind, gw, lines, day, st, draft):
                 sent = True
                 mine[n]['id'] = create(n, channel, words, asset, description, at)
                 save()
-                tell('scheduled on %s for %s. To stop it, delete it in Buffer.' % (n, lt.clock(at)))
+                story = stories.slides(org, channel, [(path, description)], STORY[kind], at) if n == 'instagram' else ''
+                tell('scheduled on %s for %s%s. To stop it, delete it in Buffer.' % (n, lt.clock(at), story))
                 continue
             except lt.Refused as e:
                 mine.pop(n, None)                           # Buffer said no: nothing was created
