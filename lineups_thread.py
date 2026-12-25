@@ -221,6 +221,11 @@ def clock(t):
     return k.strftime('%A ') + k.strftime('%H:%M') + ' UK'
 
 
+def fixtures(games):
+    """One match per line, for the captions: people search for their club."""
+    return '\n'.join('%s v %s' % (CLUBS[h][1], CLUBS[a][1]) for h, a, _ in games)
+
+
 def texts(network, gw, teams, games, diff=None, t=None, more=PREP, old=None):
     """What the post says. X: the opener without a link (X shows posts with one to fewer people), one per
     match, the link to the lineups page, then the link to the gameweek's articles (in an update only if it
@@ -228,7 +233,7 @@ def texts(network, gw, teams, games, diff=None, t=None, more=PREP, old=None):
     diff and t: an update. The time is in every text, because X refuses a post it has seen before."""
     o, n = OPTS['networks'][network], sum(len(i) for i, _ in (diff or {}).values())
     link = PAGE if network == 'x' else PAGE.split('www.')[1]
-    first = o['text' if diff is None else 'update'].format(gw=gw, link=link, n=len(games), time=t and clock(t), changes='%d change%s' % (n, '' if n == 1 else 's'))
+    first = o['text' if diff is None else 'update'].format(gw=gw, link=link, n=len(games), matches=fixtures(games), time=t and clock(t), changes='%d change%s' % (n, '' if n == 1 else 's'))
     if network == 'instagram':
         if diff:
             swapped = '\n\n' + '\n'.join(swaps(c, diff) for c in sorted(diff, key=lambda c: CLUBS[c][1]))
@@ -237,7 +242,7 @@ def texts(network, gw, teams, games, diff=None, t=None, more=PREP, old=None):
         return [first]
     out = [first]
     for h, a, ko in games:
-        p = '%s v %s' % (CLUBS[h][1], CLUBS[a][1])
+        p = '%s v %s predicted lineups, Gameweek %d' % (CLUBS[h][1], CLUBS[a][1], gw)
         if ko:
             k = london(ko)
             p += '\n%s, %s UK' % (k.strftime('%A ') + str(k.day) + k.strftime(' %B'), k.strftime('%H:%M'))

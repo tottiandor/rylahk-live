@@ -54,7 +54,8 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   pull (`--top` says whose are needed, Actions → **top player** → *xx* keeps them); without them the video goes out
   without XXPts. `PITCHAPI_KEY` (optional secret) adds xG circle sizes and the glow. On or off: `topPlayer.enabled`.
 - **Articles carousel** (`prep_carousel.py`, same workflow): the gameweek's articles on Instagram, one
-  slide each with the header picture, once every series in `prepCarousel` is published. On the deadline
+  slide each with the header picture, once every series in `prepCarousel` is published (Trade Advice is
+  added if it is out, never waited for). On the deadline
   day, from 9:00 UK, it goes out with the articles there are. Press photos are left out. *articles-draft*
   in Run workflow saves a draft.
 

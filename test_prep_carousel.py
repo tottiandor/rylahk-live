@@ -39,9 +39,26 @@ class Carousel(unittest.TestCase):
         self.go(WEEK + OLD, st=st)
         network, text, n, at = self.sent[0]
         self.assertEqual((network, n, at.hour, at.minute), ('instagram', 4, 21, 10))
-        self.assertIn('Sleepers XI\nWaiver Wire\nGhost Point Hunters\nTuesday Tactical Takeaway', text)
+        self.assertRegex(text, 'Sleepers XI: .+\n\nWaiver Wire: .+\n\nGhost Point Hunters: .+\n\nTuesday Tactical Takeaway: ')
         self.go(WEEK + OLD, st=st)
         self.assertEqual(self.sent, [])
+
+    def test_names(self):
+        wire = lambda n, wall: ('<script>{"x":"Hidden Man (Ros 5%)"}</script>' + ''.join('<h3><span>Free %s</span> (Ros\xa0%d%%)</h3><p>He (Ros up) is good.</p>' % (c, i) for i, c in enumerate('ABCDEF'[:n]))
+                                + '<div>Want to read more?</div>' * wall + '<h3>Paid Man (Ros 4%)</h3>')
+        self.assertEqual(pc.players(wire(3, True), 'free'), ['Free A', 'Free B', 'Free C'])
+        self.assertEqual(pc.players(wire(6, False), 'free'), ['Free A', 'Free B', 'Free C'])
+        self.assertEqual(pc.players(wire(2, True), 'free'), [])                 # never a paywalled one to make three
+        xi = lambda n: '<h3>Keeper One (G, Hull)</h3>' + ''.join("<h3>Player O'%s (D, Man Utd)</h3><p>Text (a, b).</p>" % c for c in 'ABCDEFGHIJKL'[:n])
+        self.assertEqual(len(pc.players(xi(10), 'xi')), 11)
+        self.assertEqual((pc.players(xi(9), 'xi'), pc.players(xi(11), 'xi')), ([], []))
+        arts = pc.articles(''.join(WEEK), 18)
+        with mock.patch.object(pc.lt, 'http', lambda u: xi(10) + wire(3, True)):
+            pc.add_players(arts)
+        text = pc.caption(18, arts)
+        self.assertIn('this week.\nFree A, Free B, Free C\n', text)
+        self.assertIn("picks.\nKeeper One, Player O'A, ", text)
+        self.assertNotIn('Paid', text)
 
     def test_waits(self):
         for kw in (dict(items=WEEK[1:] + OLD), dict(items=WEEK, t=FRI.replace(hour=23)), dict(items=WEEK, t=FRI.replace(hour=10)),
@@ -63,9 +80,19 @@ class Carousel(unittest.TestCase):
             self.go(WEEK, st={'18': {'x': {'sending': '2027-01-01T18:00:00+00:00'}}})
             self.assertEqual(len(self.sent), 1)
 
-    def test_extra_article(self):
+    def test_trade_advice(self):
         self.go(WEEK + [item('Gameweek 18: Fantrax EPL Trade Advice')])
-        self.assertIn('Takeaway\nTrade Advice', self.sent[0][1])
+        self.assertEqual(self.sent[0][2], 5)
+        self.assertRegex(self.sent[0][1], 'Waiver Wire: .+\n\nTrade Advice: .+\n\nGhost Point Hunters: ')
+        self.go(WEEK + [item('Gameweek 17: Fantrax EPL Trade Advice')])         # last week's
+        self.assertEqual(self.sent[0][2], 4)
+        self.assertNotIn('Trade Advice', self.sent[0][1])
+        self.go(WEEK[1:] + [item('Gameweek 18: Fantrax EPL Trade Advice')])     # does not stand in for a missing one
+        self.assertEqual(self.sent, [])
+
+    def test_extra_article(self):
+        self.go(WEEK + [item('Gameweek 18: Fantrax EPL Mailbag')])
+        self.assertIn('last round of games.\n\nMailbag', self.sent[0][1])
 
     def test_no_and_maybe(self):
         st = {}

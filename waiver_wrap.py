@@ -138,13 +138,25 @@ def video(gw, lists, path):
 
 
 def text(network, gw, won, ros):
-    best = ' and '.join('%s $%d (%s)' % (top[0][0][0], top[0][1], OPTS['leagues'][k]['short']) for k, (_, top) in won.items())
-    lines = ['Top bids: ' + best]
-    if ros:
-        up, down = movers(ros)
-        more = ['Most added: %s, +%d%%' % (up[0][0][0], up[0][2]), 'Most dropped: %s, %d%%' % (down[0][0][0], down[0][2])]
-        lines = lines + more if OPTS['leaguesFirst'] else more + lines
-    return OPTS['text'][network].format(gw=gw, lines='\n'.join(lines))
+    """Instagram searches captions, so every player in the video is named there. X gets the first three of each
+    list and the best bid per league, fewer if it would not fit in a post."""
+    def bids_of(k, n):
+        return ', '.join('%s $%d' % (who[0], bid) for who, bid, _ in won[k][1][:n])
+
+    def lines(n):
+        if network == 'x':
+            leagues = ['Top bids: ' + ', '.join('%s (%s)' % (bids_of(k, 1), OPTS['leagues'][k]['short']) for k in won)]
+        else:
+            leagues = ['Top waiver bids, %s: %s' % (OPTS['leagues'][k]['name'], bids_of(k, n)) for k in won]
+        if not ros:
+            return leagues
+        moves = ['%s: %s' % (name, ', '.join('%s %+d%%' % (p[0][0], p[2]) for p in ps[:n])) for name, ps in zip(('Most added', 'Most dropped'), movers(ros))]
+        return leagues + moves if OPTS['leaguesFirst'] else moves + leagues
+    for n in (3, 2, 1) if network == 'x' else (5,):
+        words = OPTS['text'][network].format(gw=gw, lines=('\n' if network == 'x' else '\n\n').join(lines(n)))
+        if len(words) <= 280:
+            break
+    return words
 
 
 def create(network, channel, words, asset, at=None):
