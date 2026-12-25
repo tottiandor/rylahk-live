@@ -90,16 +90,20 @@
   "_lineupsReel": "The lineups as one Instagram Reel (lineups_reel.py), at hourUK on the evening before the gameweek's first match; not later than lastHourUK. The hashtags and the account are the lineups carousel's.",
   "waiverWrap": {
     "enabled": true,
-    "leagues": {"yb5sb5camrzcbh8e": "Community", "5cfv4rkwmrcniqha": "IGL"},
-    "who": "DraftPL Community League + IGL",
+    "leagues": {
+      "5cfv4rkwmrcniqha": {"key": "igl", "name": "International Genie League", "short": "IGL", "badge": "IGL", "colours": ["#6a35b8", "#4a2188", "#ffc21a"]},
+      "yb5sb5camrzcbh8e": {"key": "community", "name": "DraftPL Community League", "short": "Community League", "badge": "CL", "colours": ["#1f4fc4", "#153a96", "#ffc21a"]}
+    },
+    "who": "IGL + DraftPL Community League",
     "minClaims": 25,
-    "postHoursUK": [15, 22],
+    "minMoved": 20,
+    "postHoursUK": [9, 22],
     "text": {
-      "x": "Gameweek {gw} waiver wrap from the DraftPL Community League and the International Genie League on @Fantrax.\n\nMost claimed: {added}\nMost dropped: {dropped}\nBiggest bid: {bid}",
-      "instagram": "Gameweek {gw} waiver wrap from the DraftPL Community League and the International Genie League.\n\nMost claimed: {added}\nMost dropped: {dropped}\nBiggest bid: {bid}\n\n#WaiverWire #DraftFPL #PremierLeague #FPL @fantraxsports"
+      "x": "Gameweek {gw} waiver wrap from the International Genie League, the DraftPL Community League and all of @Fantrax.\n\n{lines}",
+      "instagram": "Gameweek {gw} waiver wrap from the International Genie League, the DraftPL Community League and all of Fantrax.\n\n{lines}\n\n#WaiverWire #DraftFPL #PremierLeague #FPL @fantraxsports"
     }
   },
-  "_waiverWrap": "The week's main waiver run as a short video on X and Instagram (waiver_wrap.py), the same day, between postHoursUK. leagues = where it counts; minClaims = a run with fewer winning claims in either league is not the main one.",
+  "_waiverWrap": "The week's main waiver run as a short video on X and Instagram (waiver_wrap.py), the same day or the next, between postHoursUK. leagues = a board each, in this order (logo: reel/league_<key>.png); minClaims = a run with fewer winning claims in either league is not the main one; minMoved = how many players' rostered % must have changed since before the run.",
   "prepCarousel": {
     "enabled": true,
     "category": "Gameweek Prep",

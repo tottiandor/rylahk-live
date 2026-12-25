@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""The week's waiver wrap as a short video on X and Instagram, sent through Buffer: the most claimed players,
-the most dropped ones and the biggest winning bids in the leagues in config.json (`waiverWrap`).
+"""The week's waiver wrap as a short video on X and Instagram, sent through Buffer: the top winning bids in each
+league in config.json (`waiverWrap`), then the players whose rostered % moved most across Fantrax this week.
 
-It reads the leagues' public claim lists on Fantrax: no login, and no team or manager is ever named. It goes out
-once per main waiver run, on the day of the run (Thursday, or whichever day a midweek gameweek moves it to).
-The main run is the one where every league has at least `minClaims` winning claims. Claims are that run's; drops are
-everything since the run before it, free agent moves too. The video is drawn by reel/render.js (Chrome and ffmpeg).
+It reads public pages on Fantrax: no login, and no team or manager is ever named. It goes out once per main waiver run
+(Thursday, or whichever day a midweek gameweek moves it to): the one where every league has at least `minClaims`
+winning claims. The bids are there at once. The rostered % is not, so it waits until those numbers have moved since
+before the run; if they have not by the last chance, it goes out with the leagues' boards only.
+A league's logo is reel/league_<key>.png; without that file its board has a badge with the letters in config.json.
 
 Secret, in GitHub only and never printed: BUFFER_API_KEY.
 
     python waiver_wrap.py                normal run: sends if it is time and `enabled` in config.json
-    python waiver_wrap.py --due          only say if it is time (go=true for GitHub), before installing anything
+    python waiver_wrap.py --due          note the rostered % before a run, and say if it is time (go=true for GitHub)
     python waiver_wrap.py --draft        save the last run's wrap as drafts in Buffer, whatever the day
     python waiver_wrap.py --preview DIR  make the video and print the texts, send nothing
 """
@@ -19,11 +20,11 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 import lineups_reel as lr
 import lineups_thread as lt
-from common import CFG, commit_state, fantrax, fpl, load_state, log, now, save_state, telegram
+from common import CFG, HERE, commit_state, fantrax, fpl, load_state, log, now, save_state, telegram
 
 STATE = 'waiver_wrap.json'
 OPTS = CFG['waiverWrap']
-INTRO, EACH = 2.2, 4.6                                      # seconds, as in reel/wrap.js
+INTRO, EACH = 2.2, 4.4                                      # seconds, as in reel/wrap.js
 NETWORKS = ('x', 'instagram')
 PER_PAGE, PAGES = 500, 4
 
@@ -60,67 +61,88 @@ def main_runs(moves):
 
 
 def history(league):
-    """A league's moves, back to its second newest main run."""
+    """A league's moves, back to its newest main run and past it."""
     moves = []
     for page in range(1, PAGES + 1):
         d = fantrax('getTransactionDetailsHistory', league, ok=lambda d: d.get('table'), maxResultsPerPage=str(PER_PAGE),
                     view='CLAIM_DROP', pageNumber=str(page))
         moves += parse(d['table']['rows'])
-        if len(main_runs(moves)) > 2 or page >= d['paginatedResultSet']['totalNumPages']:
+        runs = main_runs(moves)
+        if runs and moves[-1][0] < runs[0] or page >= d['paginatedResultSet']['totalNumPages']:
             break
     return moves
 
 
-def wrap(leagues):
-    """(time of the run, {added, dropped, bids}) from {league: moves}, or (None, None) while a league's run is missing."""
-    runs = [main_runs(m) for m in leagues.values()]
-    if any(len(r) < 2 for r in runs) or len({r[0] for r in runs}) > 1 or len({r[1] for r in runs}) > 1:
+def bids(leagues):
+    """(time of the run, {league: (winning claims, [(player, top bid, his winning claims)])}), or (None, None) while a league's run is missing."""
+    runs = {next(iter(main_runs(m)), None) for m in leagues.values()}
+    if len(runs) != 1 or None in runs:
         return None, None
-    run, before = runs[0][:2]
-    added, dropped, bids = Counter(), Counter(), {}
-    for name, moves in leagues.items():
+    run, out = runs.pop(), {}
+    for key, moves in leagues.items():
+        won = {}
         for at, kind, who, bid in moves:
             if kind == 'claim' and at == run:
-                added[who] += 1
-                if bid > bids.get(who, (0,))[0]:
-                    bids[who] = (bid, name)
-            elif kind == 'drop' and before < at <= run:
-                dropped[who] += 1
-    return run, {'added': sorted(added.items(), key=lambda a: (-a[1], -bids.get(a[0], (0,))[0], a[0]))[:5],
-                 'dropped': sorted(dropped.items(), key=lambda a: (-a[1], a[0]))[:5],
-                 'bids': sorted(bids.items(), key=lambda b: (-b[1][0], -added[b[0]], b[0]))[:5]}
+                won.setdefault(who, []).append(bid)
+        top = sorted(((who, max(b), len(b)) for who, b in won.items()), key=lambda x: (-x[1], -x[2], x[0]))
+        out[key] = (sum(map(len, won.values())), top[:5])
+    return run, out
 
 
-def data(gw, w):
-    """What reel/wrap.js draws, as data.js."""
-    def row(who, small, v, pre):
+def rostered(league):
+    """{player id: ((name, club), rostered %, change in the week)} across Fantrax, whichever league it is asked for."""
+    d = fantrax('getPlayerStats', league, ok=lambda d: len(d.get('statsTable') or []) > 300, statusOrTeamFilter='ALL', maxResultsPerPage='1000', view='STATS')
+    head = [c.get('shortName') for c in d['tableHeader']['cells']]
+    r, c = head.index('Ros'), head.index('+/-')
+    num = lambda x: int(float(str(x.get('content') or 0).replace('%', '').replace('+', '') or 0))
+    return {p['scorer']['scorerId']: ((p['scorer']['name'], p['scorer'].get('teamShortName')), num(p['cells'][r]), num(p['cells'][c])) for p in d['statsTable']}
+
+
+def moved(before, ros):
+    """How many players' rostered % is not what it was before the run."""
+    return sum(before.get(i, 0) != p[1] for i, p in ros.items()) if before else 0
+
+
+def movers(ros):
+    """(up, down): five each, only players at a Premier League club now."""
+    ps = [p for p in ros.values() if p[0][1] in lt.CLUBS]
+    return (sorted((p for p in ps if p[2] > 0), key=lambda p: (-p[2], -p[1], p[0]))[:5],
+            sorted((p for p in ps if p[2] < 0), key=lambda p: (p[2], p[1], p[0]))[:5])
+
+
+# ---------- what it looks like and says ----------
+
+def boards(won, ros):
+    def row(who, small, v, pre, post=''):
         _, club, body, sleeve = lt.CLUBS.get(who[1], ('', '', '#888', '#888'))    # he may have left the league since
-        return {'n': who[0], 's': ' · '.join(filter(None, (club, small))), 'v': v, 'pre': pre, 'post': '', 'b': body, 'sl': sleeve}
-    lists = [
-        {'title': 'Most claimed', 'sub': 'Teams that won him on waivers', 'c': ['#1f8f4e', '#156b39', '#22c063'],
-         'rows': [row(p, '', n, '+') for p, n in w['added']]},
-        {'title': 'Most dropped', 'sub': 'Teams that dropped him this week', 'c': ['#d81e26', '#8f0d14', '#ff4048'],
-         'rows': [row(p, '', n, '-') for p, n in w['dropped']]},
-        {'title': 'Biggest bids', 'sub': 'Top winning FAAB bids', 'c': ['#1f4fc4', '#153a96', '#ffc21a'],
-         'rows': [row(p, league, bid, '$') for p, (bid, league) in w['bids']]}]
-    return 'const GW=%d,WHO=%s,LISTS=%s;' % (gw, json.dumps(OPTS['who']), json.dumps([x for x in lists if x['rows']], ensure_ascii=False).replace('</', '<\\/'))
+        return {'n': who[0], 's': ' · '.join(filter(None, (club, small))), 'v': v, 'pre': pre, 'post': post, 'b': body, 'sl': sleeve}
+    out = []
+    for key, (claims, top) in won.items():
+        lg = OPTS['leagues'][key]
+        logo = 'league_%s.png' % lg['key']
+        out.append({'title': 'Top bids', 'sub': '%s · %d winning claims' % (lg['name'], claims), 'c': lg['colours'], 'badge': lg['badge'],
+                    'logo': logo if os.path.exists(os.path.join(HERE, 'reel', logo)) else None,
+                    'rows': [row(who, '%d winning claim%s' % (n, 's' * (n > 1)), bid, '$') for who, bid, n in top]})
+    if ros:
+        up, down = movers(ros)
+        sub = 'Weekly change in rostered %, all of Fantrax'
+        out.append({'title': 'Most added', 'sub': sub, 'c': ['#1f8f4e', '#156b39', '#22c063'], 'rows': [row(w, 'on %d%% of rosters' % r, c, '+', '%') for w, r, c in up]})
+        out.append({'title': 'Most dropped', 'sub': sub, 'c': ['#d81e26', '#8f0d14', '#ff4048'], 'rows': [row(w, 'on %d%% of rosters' % r, -c, '-', '%') for w, r, c in down]})
+    return out
 
 
-def boards(w):
-    return sum(bool(w[k]) for k in ('added', 'dropped', 'bids'))
+def video(gw, lists, path):
+    js = 'const GW=%d,WHO=%s,LISTS=%s;' % (gw, json.dumps(OPTS['who']), json.dumps(lists, ensure_ascii=False))
+    lr.film('wrap.html', js, INTRO + EACH * len(lists), 1000000, path)
 
 
-def video(gw, w, path):
-    lr.film('wrap.html', data(gw, w), INTRO + EACH * boards(w), 1000000, path)
-
-
-def text(network, gw, w):
-    def top(k):
-        first = w[k][0][1]
-        names = [who[0] for who, n in w[k] if n == first][:2]
-        return '%s (%d teams)' % (' and '.join(names), first)
-    who, (bid, _) = w['bids'][0]
-    return OPTS['text'][network].format(gw=gw, added=top('added'), dropped=top('dropped'), bid='%s, $%d' % (who[0], bid))
+def text(network, gw, won, ros):
+    best = ' and '.join('%s $%d (%s)' % (top[0][0][0], top[0][1], OPTS['leagues'][k]['short']) for k, (_, top) in won.items())
+    lines = ['Top bids: ' + best]
+    if ros:
+        up, down = movers(ros)
+        lines += ['Most added: %s, +%d%%' % (up[0][0][0], up[0][2]), 'Most dropped: %s, %d%%' % (down[0][0][0], down[0][2])]
+    return OPTS['text'][network].format(gw=gw, lines='\n'.join(lines))
 
 
 def create(network, channel, words, asset, at=None):
@@ -145,40 +167,61 @@ def main(args):
         log('the waiver wrap is off')
         return 0
     first, last = OPTS['postHoursUK']
-    if alone and not first <= lt.london(t).hour < last:
+    hour = lt.london(t).hour
+    if alone and not first <= hour < last:
         log('not the hours for the waiver wrap')
         return 0
-    run, w = wrap({name: history(league) for league, name in OPTS['leagues'].items()})
-    if not run or alone and lt.london(run).date() != lt.london(t).date():
-        log('no main waiver run today')
-        return 0 if alone else 1
+    some = next(iter(OPTS['leagues']))
+    run, won = bids({key: history(key) for key in OPTS['leagues']})
+    st = load_state(STATE, {})
+    age = (lt.london(t).date() - lt.london(run).date()).days if run else 99
+    if alone and age > 1:                                   # nothing to post: remember the numbers as they are before the next run
+        ros = {i: p[1] for i, p in rostered(some).items() if p[1]}
+        if due and hour < 16 and ros != st.get('before'):
+            save_state(STATE, dict(st, before=ros))
+            commit_state('rostered % before the waivers')
+        log('no main waiver run since yesterday')
+        return 0
+    if not run:
+        log('no main waiver run')
+        return 1
     key = run.isoformat()
-    mine = load_state(STATE, {}).get(key, {})
+    mine = st.get(key, {})
     todo = [n for n in NETWORKS if not (alone and mine.get(n, {}).get('sending'))]
     if not todo:
         log('the waiver wrap is already out')
         return 0
-    if len(w['added']) < 5 or len(w['dropped']) < 5 or not w['bids']:
-        log('too few moves for a wrap')
+    if any(len(top) < 5 for _, top in won.values()):
+        log('too few claims for a wrap')
         return 0 if alone else 1
-    gw, _ = lt.next_gameweek(fpl('bootstrap-static/'), run)
-    if not gw:
+    gw, deadline = lt.next_gameweek(fpl('bootstrap-static/'), run)
+    if not gw or alone and t > deadline - timedelta(hours=1):
+        log('too late for this waiver wrap')
         return 0
+    ros = rostered(some)
+    if alone and moved(st.get('before'), ros) < OPTS['minMoved']:
+        if t < deadline - timedelta(hours=3) and not (age == 1 and hour >= last - 2):
+            log('Fantrax has not updated the rostered % since the run yet')
+            return 0
+        ros = None
+    if ros and min(map(len, movers(ros))) < 5:
+        ros = None
     if due:
         log('time for the waiver wrap of gameweek %d' % gw)
         if os.environ.get('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
                 f.write('go=true\n')
         return 0
+    lists = boards(won, ros)
     if preview:
         folder = args[args.index('--preview') + 1]
         os.makedirs(folder, exist_ok=True)
-        video(gw, w, os.path.join(folder, 'gw%d-waiver-wrap.mp4' % gw))
-        print('\n\n---\n\n'.join(text(n, gw, w) for n in NETWORKS))
+        video(gw, lists, os.path.join(folder, 'gw%d-waiver-wrap.mp4' % gw))
+        print('\n\n---\n\n'.join(text(n, gw, won, ros) for n in NETWORKS))
         return 0
 
     def save():
-        save_state(STATE, {key: mine})
+        save_state(STATE, {'before': st.get('before', {}), key: mine})
         commit_state('waiver wrap state')
 
     def tell(words):
@@ -193,7 +236,7 @@ def main(args):
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, 'gw%d-waiver-wrap.mp4' % gw)
         try:
-            video(gw, w, path)
+            video(gw, lists, path)
         except Exception as e:
             tell('not sent: %s.' % type(e).__name__)
             return 1
@@ -203,7 +246,7 @@ def main(args):
                 org, channel = lt.find_channel(n)
                 asset = lt.upload(path, org)
                 if draft:
-                    create(n, channel, text(n, gw, w), asset)
+                    create(n, channel, text(n, gw, won, ros), asset)
                     log('draft saved in Buffer: waiver wrap, %s' % n)
                     continue
                 at = now() + timedelta(minutes=10)
@@ -213,9 +256,9 @@ def main(args):
                     log('could not save the state: not sending')
                     return 1
                 sent = True
-                mine[n]['id'] = create(n, channel, text(n, gw, w), asset, at)
+                mine[n]['id'] = create(n, channel, text(n, gw, won, ros), asset, at)
                 save()
-                tell('scheduled on %s for %s. To stop it, delete it in Buffer.' % (n, lt.clock(at)))
+                tell('scheduled on %s for %s%s. To stop it, delete it in Buffer.' % (n, lt.clock(at), '' if ros else ', without the rostered % boards'))
                 continue
             except lt.Refused as e:
                 mine.pop(n, None)                           # Buffer said no: nothing was created

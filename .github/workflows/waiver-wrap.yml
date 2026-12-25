@@ -1,5 +1,5 @@
 name: waiver wrap
-# The week's waiver wrap video on X and Instagram, on the day of the main waiver run (waiver_wrap.py).
+# The week's waiver wrap video on X and Instagram, after the main waiver run (waiver_wrap.py).
 # It follows the "lineups thread" workflow, which a script in Totti's Google account starts every hour; GitHub's own
 # timer is only a second chance. Its own workflow, because the lineups button waits while the other one is running.
 on:
@@ -8,7 +8,7 @@ on:
     types: [completed]
     branches: [main]
   schedule:
-    - cron: '47 15-21 * * *'
+    - cron: '47 9-21 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -37,8 +37,12 @@ jobs:
         id: due
         if: inputs.mode != 'draft'
         env:
+          COMMIT_STATE: '1'
           PYTHONUTF8: '1'
-        run: python waiver_wrap.py --due
+        run: |
+          git config user.name "rylahk-live bot"
+          git config user.email "actions@users.noreply.github.com"
+          python waiver_wrap.py --due
       - uses: actions/setup-node@v4
         if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
         with:
