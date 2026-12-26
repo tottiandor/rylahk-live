@@ -12,7 +12,7 @@
    "06ma0": "BHA 4 @ FUL 0 F|06ma0|3",
    "06ma1": "LIV 1 @ HUL 1 F|06ma1|3",
    "06ma2": "BRF 0 @ IPS 0 F|06ma2|3",
-   "06ma4": "MCI 2 @ NEW 1 96'|06ma4|2",
+   "06ma4": "MCI 2 @ NEW 1 F|06ma4|3",
    "06ma5": "BOU 0 @ TOT 1 F|06ma5|3"
   },
   "labels": {
@@ -1803,7 +1803,7 @@
    "06ma0": "BHA 4 @ FUL 0 F|06ma0|3",
    "06ma1": "LIV 1 @ HUL 1 F|06ma1|3",
    "06ma2": "BRF 0 @ IPS 0 F|06ma2|3",
-   "06ma4": "MCI 2 @ NEW 1 96'|06ma4|2",
+   "06ma4": "MCI 2 @ NEW 1 F|06ma4|3",
    "06ma5": "BOU 0 @ TOT 1 F|06ma5|3"
   },
   "labels": {
@@ -3525,7 +3525,7 @@
    "06ma0": "BHA 4 @ FUL 0 F|06ma0|3",
    "06ma1": "LIV 1 @ HUL 1 F|06ma1|3",
    "06ma2": "BRF 0 @ IPS 0 F|06ma2|3",
-   "06ma4": "MCI 2 @ NEW 1 96'|06ma4|2",
+   "06ma4": "MCI 2 @ NEW 1 F|06ma4|3",
    "06ma5": "BOU 0 @ TOT 1 F|06ma5|3"
   },
   "labels": {
