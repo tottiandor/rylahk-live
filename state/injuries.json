@@ -88,7 +88,9 @@
     "status": []
    },
    "0414o": {
-    "news": [],
+    "news": [
+     "Dec 26, 4:42 PM: Maddison scored one goal and registered..."
+    ],
     "status": []
    },
    "04qr9": {
@@ -96,7 +98,9 @@
     "status": []
    },
    "04ug0": {
-    "news": [],
+    "news": [
+     "Dec 26, 4:11 PM: Longstaff generated five crosses (zero..."
+    ],
     "status": []
    },
    "04y92": {
@@ -120,7 +124,9 @@
     "status": []
    },
    "06fuw": {
-    "news": [],
+    "news": [
+     "Dec 26, 4:52 PM: Petrovic made three saves and conceded..."
+    ],
     "status": []
    },
    "06kwp": {
@@ -213,9 +219,9 @@
   },
   "lag": {
    "0414o": {
-    "fx": "2026-12-19 20:35",
-    "rw": "2026-12-19 20:35",
-    "what": "Scores in Liverpool defeat"
+    "fx": "2026-12-26 22:57",
+    "rw": "2026-12-26 22:57",
+    "what": "Scores winning goal Saturday"
    },
    "04hk9": {
     "fx": "2026-10-24 18:23",
@@ -231,9 +237,9 @@
     "what": "Creates five chances"
    },
    "04ug0": {
-    "fx": "2026-12-19 23:30",
-    "rw": "2026-12-19 23:30",
-    "what": "Delivers four crosses in win"
+    "fx": "2026-12-26 22:57",
+    "rw": "2026-12-26 22:57",
+    "what": "Three tackles in defeat"
    },
    "04y92": {
     "fx": "2026-12-23 17:50",
@@ -280,6 +286,11 @@
    "06clt": {
     "fx": "2026-12-14 22:56",
     "what": "Dec 14, 5:22 AM: Kluivert assisted once to go with one..."
+   },
+   "06fuw": {
+    "fx": "2026-12-26 22:57",
+    "rw": "2026-12-26 22:57",
+    "what": "Makes three saves in loss"
    },
    "06mgd": {
     "fx": "2026-12-02 08:45",
@@ -363,6 +374,7 @@
     "bryan-mbeumo-25472": "05trb",
     "bukayo-saka-29889": "04y92",
     "diego-gomez-39929": "06r5b",
+    "djordje-petrovic-36625": "06fuw",
     "ethan-pinnock-31322": "05tr1",
     "florian-wirtz-32412": "06v21",
     "gabriel-gudmundsson-35627": "06yb7",
@@ -383,31 +395,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "554976",
-    "554977",
-    "554978",
-    "554979",
-    "554998",
-    "554999",
-    "555000",
-    "555001",
-    "555002",
-    "555003",
-    "555004",
-    "555005",
-    "555006",
-    "555007",
-    "555008",
-    "555009",
-    "555010",
-    "555011",
-    "555012",
-    "555013",
-    "555014",
-    "555015",
-    "555016",
-    "555017",
-    "555018",
     "555019",
     "555020",
     "555021",
@@ -582,13 +569,38 @@
     "555286",
     "555287",
     "555289",
-    "555290"
+    "555290",
+    "555313",
+    "555314",
+    "555315",
+    "555316",
+    "555317",
+    "555318",
+    "555319",
+    "555320",
+    "555321",
+    "555322",
+    "555323",
+    "555324",
+    "555325",
+    "555326",
+    "555327",
+    "555328",
+    "555329",
+    "555330",
+    "555331",
+    "555332",
+    "555333",
+    "555334",
+    "555335",
+    "555336",
+    "555337"
    ]
   },
   "rwSent": {
-   "0414o": 1797712551.339738,
+   "0414o": 1798325820.379108,
    "04qr9": 1797816553.99737,
-   "04ug0": 1797723025.047048,
+   "04ug0": 1798325820.378638,
    "04y92": 1798048244.852208,
    "051k7": 1791638728.685333,
    "052cb": 1794422671.106566,
@@ -600,6 +612,7 @@
    "05u1m": 1792241759.671321,
    "0639x": 1796584215.348399,
    "06clt": 1796584215.34841,
+   "06fuw": 1798325820.379381,
    "06r5b": 1797805232.150967,
    "06uzo": 1797805232.150894,
    "06v21": 1798313032.231979,
@@ -615,9 +628,9 @@
  "rylahk": {
   "fpl": {
    "02lm7": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
+    "chance": 0,
+    "news": "Ineligible to face parent club - Expected back 1 Jan",
+    "status": "n"
    },
    "03rxs": {
     "chance": 100,
@@ -706,7 +719,9 @@
     "status": []
    },
    "03rxs": {
-    "news": [],
+    "news": [
+     "Dec 26, 3:21 PM: Wilson had two shots (one on goal),..."
+    ],
     "status": []
    },
    "04fk1": {
@@ -722,14 +737,14 @@
     "status": []
    },
    "05oz3": {
-    "news": [],
+    "news": [
+     "Dec 26, 2:48 PM: Trafford had five saves and allowed two..."
+    ],
     "status": []
    },
    "05y9n": {
     "news": [],
-    "status": [
-     "Starting in upcoming/current game"
-    ]
+    "status": []
    },
    "068n8": {
     "news": [],
@@ -754,7 +769,9 @@
     "status": []
    },
    "06v0y": {
-    "news": [],
+    "news": [
+     "Dec 26, 5:33 PM: Vuskovic recorded one shot (zero on..."
+    ],
     "status": []
    },
    "06zbx": {
@@ -770,7 +787,9 @@
     "status": []
    },
    "078wo": {
-    "news": [],
+    "news": [
+     "Dec 26, 3:40 PM: Elvedi recorded three tackles (one..."
+    ],
     "status": []
    },
    "0794e": {
@@ -866,9 +885,8 @@
     "what": "Nov 28, 11:22 AM: Wilson (foot) picked up a knock early..."
    },
    "03rxs": {
-    "fx": "2026-12-19 23:30",
-    "rw": "2026-12-19 23:30",
-    "what": "Provides assist against former club"
+    "fx": "2026-12-26 22:56",
+    "what": "Dec 26, 3:21 PM: Wilson had two shots (one on goal),..."
    },
    "04fk1": {
     "fx": "2026-12-20 22:20",
@@ -901,9 +919,8 @@
     "what": "Dec 13, 2:17 PM: Williams generated five crosses (two..."
    },
    "05oz3": {
-    "fx": "2026-12-19 23:30",
-    "rw": "2026-12-19 23:30",
-    "what": "Keeps seventh clean sheet of season"
+    "fx": "2026-12-26 22:56",
+    "what": "Dec 26, 2:48 PM: Trafford had five saves and allowed two..."
    },
    "05tr1": {
     "fx": "2026-11-22 16:24",
@@ -956,8 +973,9 @@
     "what": "Dec 3, 6:51 PM: Marmoush delivered one assist to go..."
    },
    "06v0y": {
-    "fx": "2026-12-14 22:56",
-    "what": "Dec 14, 6:46 AM: Vuskovic generated one tackle (one..."
+    "fx": "2026-12-26 22:56",
+    "rw": "2026-12-26 22:56",
+    "what": "Shows aerial strength in win"
    },
    "06y9o": {
     "fx": "2026-12-11 17:48",
@@ -1004,8 +1022,8 @@
     "what": "Nov 29, 5:14 PM: Gonzalo Garcia generated one cross..."
    },
    "078wo": {
-    "fx": "2026-12-14 05:14",
-    "what": "Dec 13, 11:59 AM: Elvedi had three clearances in..."
+    "fx": "2026-12-26 22:56",
+    "what": "Dec 26, 3:40 PM: Elvedi recorded three tackles (one..."
    },
    "0794e": {
     "fx": "2026-12-21 07:47",
@@ -1047,31 +1065,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "554976",
-    "554977",
-    "554978",
-    "554979",
-    "554998",
-    "554999",
-    "555000",
-    "555001",
-    "555002",
-    "555003",
-    "555004",
-    "555005",
-    "555006",
-    "555007",
-    "555008",
-    "555009",
-    "555010",
-    "555011",
-    "555012",
-    "555013",
-    "555014",
-    "555015",
-    "555016",
-    "555017",
-    "555018",
     "555019",
     "555020",
     "555021",
@@ -1246,7 +1239,32 @@
     "555286",
     "555287",
     "555289",
-    "555290"
+    "555290",
+    "555313",
+    "555314",
+    "555315",
+    "555316",
+    "555317",
+    "555318",
+    "555319",
+    "555320",
+    "555321",
+    "555322",
+    "555323",
+    "555324",
+    "555325",
+    "555326",
+    "555327",
+    "555328",
+    "555329",
+    "555330",
+    "555331",
+    "555332",
+    "555333",
+    "555334",
+    "555335",
+    "555336",
+    "555337"
    ]
   },
   "rwSent": {
@@ -1264,7 +1282,7 @@
    "06cmm": 1794754882.07955,
    "06do4": 1792021583.080403,
    "06do9": 1793627585.083321,
-   "06v0y": 1796122690.702973,
+   "06v0y": 1798325816.464687,
    "06zbx": 1797515110.541847,
    "076kg": 1795275372.685876,
    "0784b": 1791637355.409559,
@@ -1364,16 +1382,18 @@
     "news": [
      "Dec 26, 1:51 PM: Burn (ankle) is available and in the..."
     ],
-    "status": [
-     "Starting in upcoming/current game"
-    ]
+    "status": []
    },
    "032f9": {
-    "news": [],
+    "news": [
+     "Dec 26, 3:43 PM: Pickford made three saves and conceded..."
+    ],
     "status": []
    },
    "03rxs": {
-    "news": [],
+    "news": [
+     "Dec 26, 3:21 PM: Wilson had two shots (one on goal),..."
+    ],
     "status": []
    },
    "04gpx": {
@@ -1390,9 +1410,7 @@
    },
    "068y0": {
     "news": [],
-    "status": [
-     "Starting in upcoming/current game"
-    ]
+    "status": []
    },
    "06jgi": {
     "news": [],
@@ -1408,12 +1426,12 @@
    },
    "06v07": {
     "news": [],
-    "status": [
-     "On the bench, potential substitute"
-    ]
+    "status": []
    },
    "06ybp": {
-    "news": [],
+    "news": [
+     "Dec 26, 3:28 PM: Barry registered three shots (none on..."
+    ],
     "status": []
    },
    "076qg": {
@@ -1431,7 +1449,7 @@
      "Dec 26, 11:44 AM: Barcola (undisclosed) has been left out..."
     ],
     "status": [
-     "Undisclosed - Out for next game - Expected return Dec 30"
+     "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 30"
     ]
    },
    "0794e": {
@@ -1497,13 +1515,12 @@
     "what": "Available, starting Saturday"
    },
    "032f9": {
-    "fx": "2026-12-21 01:29",
-    "what": "Dec 20, 5:34 PM: Pickford had three saves and allowed..."
+    "fx": "2026-12-26 22:57",
+    "what": "Dec 26, 3:43 PM: Pickford made three saves and conceded..."
    },
    "03rxs": {
-    "fx": "2026-12-19 23:30",
-    "rw": "2026-12-19 23:30",
-    "what": "Provides assist against former club"
+    "fx": "2026-12-26 22:57",
+    "what": "Dec 26, 3:21 PM: Wilson had two shots (one on goal),..."
    },
    "0477b": {
     "fx": "2026-12-05 21:34",
@@ -1611,8 +1628,8 @@
     "what": "Nov 7, 10:36 AM: Gudmundsson was replaced at halftime of..."
    },
    "06ybp": {
-    "fx": "2026-12-21 01:29",
-    "what": "Dec 20, 5:46 PM: Barry had one shot (zero on goal) and..."
+    "fx": "2026-12-26 22:57",
+    "what": "Dec 26, 3:28 PM: Barry registered three shots (none on..."
    },
    "0700p": {
     "fx": "2026-11-07 18:51",
@@ -1681,31 +1698,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "554976",
-    "554977",
-    "554978",
-    "554979",
-    "554998",
-    "554999",
-    "555000",
-    "555001",
-    "555002",
-    "555003",
-    "555004",
-    "555005",
-    "555006",
-    "555007",
-    "555008",
-    "555009",
-    "555010",
-    "555011",
-    "555012",
-    "555013",
-    "555014",
-    "555015",
-    "555016",
-    "555017",
-    "555018",
     "555019",
     "555020",
     "555021",
@@ -1880,7 +1872,32 @@
     "555286",
     "555287",
     "555289",
-    "555290"
+    "555290",
+    "555313",
+    "555314",
+    "555315",
+    "555316",
+    "555317",
+    "555318",
+    "555319",
+    "555320",
+    "555321",
+    "555322",
+    "555323",
+    "555324",
+    "555325",
+    "555326",
+    "555327",
+    "555328",
+    "555329",
+    "555330",
+    "555331",
+    "555332",
+    "555333",
+    "555334",
+    "555335",
+    "555336",
+    "555337"
    ]
   },
   "rwSent": {
