@@ -65,6 +65,11 @@
     "pos": "D",
     "short": "A. Smith"
    },
+   "03gu4": {
+    "club": "MUN",
+    "pos": "D",
+    "short": "H. Maguire"
+   },
    "03rzp": {
     "club": "FUL",
     "pos": "D",
@@ -104,6 +109,11 @@
     "club": "LEE",
     "pos": "D",
     "short": "J. Justin"
+   },
+   "052cb": {
+    "club": "AVL",
+    "pos": "D",
+    "short": "I. Maatsen"
    },
    "05g2o": {
     "club": "CHE",
@@ -155,6 +165,11 @@
     "pos": "D",
     "short": "J. Acheampong"
    },
+   "06mgd": {
+    "club": "IPS",
+    "pos": "F",
+    "short": "Abdul Fatawu"
+   },
    "06r5b": {
     "club": "BHA",
     "pos": "M",
@@ -169,11 +184,6 @@
     "club": "SUN",
     "pos": "D",
     "short": "T. Hume"
-   },
-   "06v0m": {
-    "club": "SUN",
-    "pos": "D",
-    "short": "L. O'Nien"
    },
    "06v0t": {
     "club": "SUN",
@@ -195,11 +205,6 @@
     "pos": "D",
     "short": "N. Mukiele"
    },
-   "070hs": {
-    "club": "MCI",
-    "pos": "G",
-    "short": "G. Donnarumma"
-   },
    "072wq": {
     "club": "BOU",
     "pos": "F",
@@ -214,11 +219,6 @@
     "club": "NOT",
     "pos": "D",
     "short": "O. Diomande"
-   },
-   "0793x": {
-    "club": "AVL",
-    "pos": "F",
-    "short": "I. Mbaye"
    }
   },
   "opp": "pnwb3dp7ms76d6jt",
@@ -517,15 +517,15 @@
     "pos": "M",
     "short": "O. Bobb"
    },
-   "05ylx": {
-    "club": "TOT",
-    "pos": "M",
-    "short": "D. Kulusevski"
-   },
    "061vn": {
     "club": "FUL",
     "pos": "F",
     "short": "Rodrigo Muniz"
+   },
+   "062oh": {
+    "club": "EVE",
+    "pos": "D",
+    "short": "J. O'Brien"
    },
    "068n8": {
     "club": "ARS",
@@ -552,10 +552,10 @@
     "pos": "D",
     "short": "F. Kadioglu"
    },
-   "06r9w": {
-    "club": "MCI",
+   "06rlj": {
+    "club": "MUN",
     "pos": "D",
-    "short": "A. Khusanov"
+    "short": "P. Dorgu"
    },
    "06uyc": {
     "club": "BOU",
@@ -751,6 +751,11 @@
     "pos": "D",
     "short": "J. Hill"
    },
+   "062oh": {
+    "club": "EVE",
+    "pos": "D",
+    "short": "J. O'Brien"
+   },
    "063zi": {
     "club": "MCI",
     "pos": "D",
@@ -796,10 +801,10 @@
     "pos": "M",
     "short": "Diego Gomez"
    },
-   "06r9w": {
-    "club": "MCI",
+   "06rlj": {
+    "club": "MUN",
     "pos": "D",
-    "short": "A. Khusanov"
+    "short": "P. Dorgu"
    },
    "06rm8": {
     "club": "TOT",
@@ -810,11 +815,6 @@
     "club": "MCI",
     "pos": "M",
     "short": "R. Cherki"
-   },
-   "06yb9": {
-    "club": "SUN",
-    "pos": "D",
-    "short": "Reinildo"
    },
    "06ybp": {
     "club": "EVE",
