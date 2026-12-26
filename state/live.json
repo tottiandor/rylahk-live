@@ -3,14 +3,7 @@
   "announced": true,
   "digest": {
    "6jj1vsj8mruuonm3": {},
-   "pnwb3dp7ms76d6jt": {
-    "06ex4": {
-     "AER": [
-      1.0,
-      1.0
-     ]
-    }
-   }
+   "pnwb3dp7ms76d6jt": {}
   },
   "finalSent": false,
   "games": {
@@ -72,7 +65,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1798318082.1664286,
+  "lastDigest": 1798318403.0399969,
   "me": "6jj1vsj8mruuonm3",
   "names": {
    "03gu4": {
