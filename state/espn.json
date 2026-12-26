@@ -44,10 +44,68 @@
  },
  "sched": {
   "days": [
-   "20261225"
+   "20261225",
+   "20261226"
   ],
-  "matches": [],
-  "t": 1798234850.549735
+  "matches": [
+   {
+    "away": "Leeds United",
+    "club": true,
+    "home": "Aston Villa",
+    "id": "401878737",
+    "kickoff": "2026-12-26T12:30Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Sunderland",
+    "club": true,
+    "home": "Everton",
+    "id": "401879197",
+    "kickoff": "2026-12-26T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Brighton & Hove Albion",
+    "club": true,
+    "home": "Fulham",
+    "id": "401878734",
+    "kickoff": "2026-12-26T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Brentford",
+    "club": true,
+    "home": "Ipswich Town",
+    "id": "401879196",
+    "kickoff": "2026-12-26T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "AFC Bournemouth",
+    "club": true,
+    "home": "Tottenham Hotspur",
+    "id": "401878731",
+    "kickoff": "2026-12-26T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Liverpool",
+    "club": true,
+    "home": "Hull City",
+    "id": "401878733",
+    "kickoff": "2026-12-26T17:30Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Manchester City",
+    "club": true,
+    "home": "Newcastle United",
+    "id": "401878732",
+    "kickoff": "2026-12-26T20:00Z",
+    "slug": "eng.1"
+   }
+  ],
+  "t": 1798249860.751856
  },
  "sent": [
   "401878738|5cfv4rkwmrcniqha|lineup",
