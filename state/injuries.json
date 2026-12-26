@@ -26,11 +26,6 @@
     "news": "Thigh injury - Expected back 30 Dec",
     "status": "i"
    },
-   "052cb": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
-   },
    "05g2o": {
     "chance": 100,
     "news": "",
@@ -42,6 +37,11 @@
     "status": "a"
    },
    "0639x": {
+    "chance": null,
+    "news": "",
+    "status": "a"
+   },
+   "06fuw": {
     "chance": null,
     "news": "",
     "status": "a"
@@ -61,17 +61,17 @@
     "news": "",
     "status": "a"
    },
-   "06uzo": {
-    "chance": null,
-    "news": "",
-    "status": "a"
-   },
    "06v21": {
     "chance": 100,
     "news": "",
     "status": "a"
    },
    "0703c": {
+    "chance": 100,
+    "news": "",
+    "status": "a"
+   },
+   "070hq": {
     "chance": 100,
     "news": "",
     "status": "a"
@@ -89,7 +89,9 @@
    },
    "0414o": {
     "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "04qr9": {
     "news": [],
@@ -105,10 +107,6 @@
      "Quadriceps - Out for next game - Expected return Dec 30"
     ]
    },
-   "052cb": {
-    "news": [],
-    "status": []
-   },
    "05g2o": {
     "news": [
      "Dec 23, 8:54 AM: Pedro (thigh) could return to the..."
@@ -121,7 +119,15 @@
    },
    "0639x": {
     "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
+   },
+   "06fuw": {
+    "news": [],
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "06kwp": {
     "news": [],
@@ -129,21 +135,27 @@
    },
    "06mgd": {
     "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "06r5b": {
     "news": [],
-    "status": []
-   },
-   "06uzo": {
-    "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "06v21": {
     "news": [],
     "status": []
    },
    "0703c": {
+    "news": [],
+    "status": [
+     "Starting in upcoming/current game"
+    ]
+   },
+   "070hq": {
     "news": [],
     "status": []
    },
@@ -176,6 +188,7 @@
    "0639x": 68,
    "0689w": 125,
    "06clt": 70,
+   "06fuw": 57,
    "06kwp": 151,
    "06mgd": 315,
    "06mn1": 600,
@@ -194,6 +207,7 @@
    "070ci": 77,
    "070cj": 336,
    "070hj": 263,
+   "070hq": 9,
    "070hs": 384,
    "072mq": 582,
    "076db": 194,
@@ -378,31 +392,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "554778",
-    "554779",
-    "554780",
-    "554781",
-    "554885",
-    "554886",
-    "554887",
-    "554888",
-    "554889",
-    "554890",
-    "554891",
-    "554892",
-    "554893",
-    "554894",
-    "554895",
-    "554896",
-    "554897",
-    "554898",
-    "554899",
-    "554900",
-    "554901",
-    "554902",
-    "554903",
-    "554904",
-    "554905",
     "554906",
     "554907",
     "554908",
@@ -577,7 +566,32 @@
     "555193",
     "555194",
     "555195",
-    "555196"
+    "555196",
+    "555229",
+    "555230",
+    "555231",
+    "555232",
+    "555233",
+    "555234",
+    "555235",
+    "555236",
+    "555237",
+    "555238",
+    "555239",
+    "555240",
+    "555241",
+    "555242",
+    "555243",
+    "555244",
+    "555245",
+    "555246",
+    "555247",
+    "555248",
+    "555249",
+    "555250",
+    "555251",
+    "555252",
+    "555253"
    ]
   },
   "rwSent": {
@@ -644,11 +658,6 @@
     "news": "",
     "status": "a"
    },
-   "062oh": {
-    "chance": null,
-    "news": "",
-    "status": "a"
-   },
    "068n8": {
     "chance": 100,
     "news": "",
@@ -659,13 +668,18 @@
     "news": "",
     "status": "a"
    },
-   "06l4i": {
-    "chance": null,
+   "06pia": {
+    "chance": 100,
     "news": "",
     "status": "a"
    },
    "06rlj": {
     "chance": 100,
+    "news": "",
+    "status": "a"
+   },
+   "06uzo": {
+    "chance": null,
     "news": "",
     "status": "a"
    },
@@ -679,13 +693,13 @@
     "news": "Knock - 50% chance of playing",
     "status": "d"
    },
-   "078wo": {
-    "chance": 100,
+   "078j4": {
+    "chance": null,
     "news": "",
     "status": "a"
    },
-   "0793x": {
-    "chance": null,
+   "078wo": {
+    "chance": 100,
     "news": "",
     "status": "a"
    },
@@ -698,7 +712,9 @@
   "fx": {
    "02lm7": {
     "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "03rxs": {
     "news": [],
@@ -706,11 +722,15 @@
    },
    "04fk1": {
     "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "04gpx": {
     "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "05a6e": {
     "news": [],
@@ -724,10 +744,6 @@
     "news": [],
     "status": []
    },
-   "062oh": {
-    "news": [],
-    "status": []
-   },
    "068n8": {
     "news": [],
     "status": []
@@ -736,31 +752,41 @@
     "news": [],
     "status": []
    },
-   "06l4i": {
-    "news": [],
+   "06pia": {
+    "news": [
+     "Dec 12, 11:26 AM: Lacroix (hamstring) is among the..."
+    ],
     "status": []
    },
    "06rlj": {
     "news": [],
     "status": []
    },
+   "06uzo": {
+    "news": [],
+    "status": [
+     "Starting in upcoming/current game"
+    ]
+   },
    "06v0y": {
     "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "06zbx": {
     "news": [
-     "Dec 23, 8:44 AM: Stach is dealing with a rib injury and..."
+     "Dec 26, 6:19 AM: Stach (ribs) is not in the squad for..."
     ],
     "status": [
-     "Ribs - Late fitness test (Game-time decision) - Expected return Dec 26"
+     "Ribs - Late fitness test (Game-time decision) - Expected return Dec 29"
     ]
    },
-   "078wo": {
+   "078j4": {
     "news": [],
     "status": []
    },
-   "0793x": {
+   "078wo": {
     "news": [],
     "status": []
    },
@@ -812,6 +838,7 @@
    "06msb": 605,
    "06p4k": 416,
    "06pe1": 525,
+   "06pia": 200,
    "06r9w": 393,
    "06rf9": 401,
    "06rlj": 415,
@@ -835,6 +862,7 @@
    "0785d": 461,
    "07877": 565,
    "07898": 569,
+   "078j4": 581,
    "078wn": 599,
    "078wo": 598,
    "0793x": 631,
@@ -957,8 +985,8 @@
     "what": "Nov 9, 5:49 AM: Diouf registered one tackle (one won),..."
    },
    "06zbx": {
-    "fx": "2026-12-23 17:50",
-    "what": "Dec 23, 8:44 AM: Stach is dealing with a rib injury and..."
+    "fx": "2026-12-26 15:00",
+    "what": "Dec 26, 6:19 AM: Stach (ribs) is not in the squad for..."
    },
    "076db": {
     "fx": "2026-12-14 22:56",
@@ -1036,31 +1064,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "554778",
-    "554779",
-    "554780",
-    "554781",
-    "554885",
-    "554886",
-    "554887",
-    "554888",
-    "554889",
-    "554890",
-    "554891",
-    "554892",
-    "554893",
-    "554894",
-    "554895",
-    "554896",
-    "554897",
-    "554898",
-    "554899",
-    "554900",
-    "554901",
-    "554902",
-    "554903",
-    "554904",
-    "554905",
     "554906",
     "554907",
     "554908",
@@ -1235,7 +1238,32 @@
     "555193",
     "555194",
     "555195",
-    "555196"
+    "555196",
+    "555229",
+    "555230",
+    "555231",
+    "555232",
+    "555233",
+    "555234",
+    "555235",
+    "555236",
+    "555237",
+    "555238",
+    "555239",
+    "555240",
+    "555241",
+    "555242",
+    "555243",
+    "555244",
+    "555245",
+    "555246",
+    "555247",
+    "555248",
+    "555249",
+    "555250",
+    "555251",
+    "555252",
+    "555253"
    ]
   },
   "rwSent": {
@@ -1297,11 +1325,6 @@
     "news": "",
     "status": "a"
    },
-   "062oh": {
-    "chance": null,
-    "news": "",
-    "status": "a"
-   },
    "068y0": {
     "chance": 100,
     "news": "",
@@ -1329,6 +1352,11 @@
    },
    "06ybp": {
     "chance": null,
+    "news": "",
+    "status": "a"
+   },
+   "076qg": {
+    "chance": 100,
     "news": "",
     "status": "a"
    },
@@ -1359,7 +1387,9 @@
    },
    "032f9": {
     "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "03rxs": {
     "news": [],
@@ -1367,17 +1397,15 @@
    },
    "04gpx": {
     "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "04qr9": {
     "news": [],
     "status": []
    },
    "05uht": {
-    "news": [],
-    "status": []
-   },
-   "062oh": {
     "news": [],
     "status": []
    },
@@ -1391,7 +1419,9 @@
    },
    "06r5b": {
     "news": [],
-    "status": []
+    "status": [
+     "Starting in upcoming/current game"
+    ]
    },
    "06rlj": {
     "news": [],
@@ -1403,6 +1433,14 @@
    },
    "06ybp": {
     "news": [],
+    "status": [
+     "Starting in upcoming/current game"
+    ]
+   },
+   "076qg": {
+    "news": [
+     "Dec 23, 9:15 AM: Munoz is battling an illness ahead of..."
+    ],
     "status": []
    },
    "078j4": {
@@ -1462,6 +1500,7 @@
    "072zs": 551,
    "076db": 194,
    "076kd": 119,
+   "076qg": 377,
    "078j4": 581,
    "078ud": 593,
    "0793q": 627,
@@ -1658,31 +1697,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "554778",
-    "554779",
-    "554780",
-    "554781",
-    "554885",
-    "554886",
-    "554887",
-    "554888",
-    "554889",
-    "554890",
-    "554891",
-    "554892",
-    "554893",
-    "554894",
-    "554895",
-    "554896",
-    "554897",
-    "554898",
-    "554899",
-    "554900",
-    "554901",
-    "554902",
-    "554903",
-    "554904",
-    "554905",
     "554906",
     "554907",
     "554908",
@@ -1857,7 +1871,32 @@
     "555193",
     "555194",
     "555195",
-    "555196"
+    "555196",
+    "555229",
+    "555230",
+    "555231",
+    "555232",
+    "555233",
+    "555234",
+    "555235",
+    "555236",
+    "555237",
+    "555238",
+    "555239",
+    "555240",
+    "555241",
+    "555242",
+    "555243",
+    "555244",
+    "555245",
+    "555246",
+    "555247",
+    "555248",
+    "555249",
+    "555250",
+    "555251",
+    "555252",
+    "555253"
    ]
   },
   "rwSent": {
