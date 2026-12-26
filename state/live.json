@@ -7,7 +7,7 @@
   },
   "finalSent": false,
   "games": {
-   "06m9w": "LEE 0 @ AVL 2 93'|06m9w|2"
+   "06m9w": "LEE 0 @ AVL 2 F|06m9w|3"
   },
   "labels": {
    "5010#6002#-1": "KP",
@@ -475,23 +475,12 @@
  "rylahk": {
   "announced": true,
   "digest": {
-   "0lhxwdo4mrsux39s": {
-    "0521z": {
-     "AER": [
-      1.0,
-      1.0
-     ],
-     "CLR": [
-      1.0,
-      0.25
-     ]
-    }
-   },
+   "0lhxwdo4mrsux39s": {},
    "wfwa6qr6mrsux39t": {}
   },
   "finalSent": false,
   "games": {
-   "06m9w": "LEE 0 @ AVL 2 93'|06m9w|2"
+   "06m9w": "LEE 0 @ AVL 2 F|06m9w|3"
   },
   "labels": {
    "5010#6002#-1": "KP",
@@ -544,7 +533,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1798294767.2523153,
+  "lastDigest": 1798294964.2413611,
   "me": "wfwa6qr6mrsux39t",
   "names": {
    "02lm7": {
@@ -1040,7 +1029,7 @@
   },
   "finalSent": false,
   "games": {
-   "06m9w": "LEE 0 @ AVL 2 93'|06m9w|2"
+   "06m9w": "LEE 0 @ AVL 2 F|06m9w|3"
   },
   "labels": {
    "5010#6002#-1": "KP",
