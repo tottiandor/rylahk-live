@@ -48,7 +48,8 @@
  },
  "sched": {
   "days": [
-   "20261226"
+   "20261226",
+   "20261227"
   ],
   "matches": [
    {
@@ -106,9 +107,33 @@
     "id": "401878732",
     "kickoff": "2026-12-26T20:00Z",
     "slug": "eng.1"
+   },
+   {
+    "away": "Chelsea",
+    "club": true,
+    "home": "Coventry City",
+    "id": "401878736",
+    "kickoff": "2026-12-27T14:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Nottingham Forest",
+    "club": true,
+    "home": "Manchester United",
+    "id": "401879195",
+    "kickoff": "2026-12-27T16:30Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Arsenal",
+    "club": true,
+    "home": "Crystal Palace",
+    "id": "401878735",
+    "kickoff": "2026-12-27T19:00Z",
+    "slug": "eng.1"
    }
   ],
-  "t": 1798324378.167476
+  "t": 1798325144.215425
  },
  "sent": [
   "401878731|5cfv4rkwmrcniqha|lineup",
