@@ -89,6 +89,13 @@ class Text(unittest.TestCase):
             self.assertIn(w, i)
 
 
+    def test_short_match_and_accents(self):
+        d = {'gw': 17, 'name': tp.full('Joao Pedro'), 'pts': 34, 'score': '', 'xx': '', 'rows': [['goal', 'goals', 3, 27], ['time dispossessed', 'times dispossessed', 1, -.5]]}
+        t = tp.text('instagram', d, [])
+        self.assertTrue(t.startswith('João Pedro'))
+        self.assertNotIn('smaller', t)
+
+
 class Run(unittest.TestCase):
     def go(self, args=(), t=WED, state=None, xx=None, best=None, **over):
         store, create = {tp.STATE: state or {}, tp.XX: xx or {}}, mock.Mock(**{'return_value': 'id', 'side_effect': None, **over})
