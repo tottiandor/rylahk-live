@@ -11,6 +11,11 @@
     "news": "",
     "status": "a"
    },
+   "04hk9": {
+    "chance": null,
+    "news": "",
+    "status": "a"
+   },
    "04qr9": {
     "chance": 100,
     "news": "",
@@ -28,7 +33,7 @@
    },
    "05g2o": {
     "chance": 75,
-    "news": "Unspecified injury - 75% chance of playing",
+    "news": "Knee injury - 75% chance of playing",
     "status": "d"
    },
    "05l2z": {
@@ -71,11 +76,6 @@
     "news": "",
     "status": "a"
    },
-   "070hq": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
-   },
    "078j4": {
     "chance": null,
     "news": "",
@@ -85,9 +85,7 @@
   "fx": {
    "03gu4": {
     "news": [],
-    "status": [
-     "Starting in upcoming/current game"
-    ]
+    "status": []
    },
    "0414o": {
     "news": [
@@ -95,11 +93,15 @@
     ],
     "status": []
    },
-   "04qr9": {
+   "04hk9": {
     "news": [],
-    "status": [
-     "Starting in upcoming/current game"
-    ]
+    "status": []
+   },
+   "04qr9": {
+    "news": [
+     "Dec 27, 2:45 PM: Gibbs-White had five shots (one on..."
+    ],
+    "status": []
    },
    "04ug0": {
     "news": [
@@ -110,19 +112,21 @@
    "04y92": {
     "news": [],
     "status": [
-     "Quadriceps - Out for next game - Expected return Dec 30"
+     "Quadriceps - Late fitness test (Game-time decision) - Expected return Dec 30"
     ]
    },
    "05g2o": {
     "news": [
-     "Dec 27, 10:31 AM: Pedro was forced off with an apparent..."
+     "Dec 27, 10:31 AM: Pedro suffered a knee injury after..."
     ],
     "status": [
-     "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 30"
+     "Knee - Late fitness test (Game-time decision) - Expected return Dec 30"
     ]
    },
    "05l2z": {
-    "news": [],
+    "news": [
+     "Dec 27, 11:46 AM: Thomas had one shot (zero on goal) in..."
+    ],
     "status": []
    },
    "0639x": {
@@ -136,7 +140,9 @@
     "status": []
    },
    "06kwp": {
-    "news": [],
+    "news": [
+     "Dec 27, 11:24 AM: Acheampong registered two tackles (two..."
+    ],
     "status": []
    },
    "06mgd": {
@@ -148,24 +154,16 @@
     "status": []
    },
    "06v21": {
-    "news": [
-     "Dec 26, 11:49 AM: Wirtz is on the bench for Saturday's..."
-    ],
+    "news": [],
     "status": []
    },
    "0703c": {
     "news": [],
     "status": []
    },
-   "070hq": {
-    "news": [],
-    "status": []
-   },
    "078j4": {
     "news": [],
-    "status": [
-     "Starting in upcoming/current game"
-    ]
+    "status": []
    }
   },
   "idmap": {
@@ -240,9 +238,9 @@
     "what": "Dec 6, 9:19 AM: Sessegnon was forced off in the 13th..."
    },
    "04qr9": {
-    "fx": "2026-12-21 01:29",
-    "rw": "2026-12-21 01:29",
-    "what": "Creates five chances"
+    "fx": "2026-12-27 20:53",
+    "rw": "2026-12-27 20:53",
+    "what": "Active day attacking"
    },
    "04ug0": {
     "fx": "2026-12-26 22:57",
@@ -263,13 +261,12 @@
     "what": "Nov 29, 1:57 PM: Maatsen had one shot (zero on goal),..."
    },
    "05g2o": {
-    "fx": "2026-12-27 16:21",
-    "rw": "2026-12-27 16:21",
-    "what": "Limps off after hat trick"
+    "fx": "2026-12-27 20:53",
+    "what": "Dec 27, 10:31 AM: Pedro suffered a knee injury after..."
    },
    "05l2z": {
-    "fx": "2026-12-14 22:56",
-    "what": "Dec 14, 11:05 AM: Thomas registered one cross (zero..."
+    "fx": "2026-12-27 20:53",
+    "what": "Dec 27, 11:46 AM: Thomas had one shot (zero on goal) in..."
    },
    "05ogb": {
     "fx": "2026-11-03 11:24",
@@ -300,6 +297,10 @@
     "fx": "2026-12-26 22:57",
     "rw": "2026-12-26 22:57",
     "what": "Makes three saves in loss"
+   },
+   "06kwp": {
+    "fx": "2026-12-27 20:53",
+    "what": "Dec 27, 11:24 AM: Acheampong registered two tackles (two..."
    },
    "06mgd": {
     "fx": "2026-12-02 08:45",
@@ -404,31 +405,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "555091",
-    "555092",
-    "555093",
-    "555094",
-    "555095",
-    "555096",
-    "555097",
-    "555098",
-    "555099",
-    "555100",
-    "555101",
-    "555102",
-    "555103",
-    "555104",
-    "555105",
-    "555132",
-    "555133",
-    "555134",
-    "555135",
-    "555136",
-    "555137",
-    "555138",
-    "555140",
-    "555141",
-    "555142",
     "555143",
     "555144",
     "555145",
@@ -603,12 +579,37 @@
     "555382",
     "555383",
     "555384",
-    "555385"
+    "555385",
+    "555417",
+    "555418",
+    "555419",
+    "555420",
+    "555421",
+    "555422",
+    "555423",
+    "555424",
+    "555425",
+    "555426",
+    "555427",
+    "555428",
+    "555429",
+    "555430",
+    "555431",
+    "555432",
+    "555433",
+    "555434",
+    "555435",
+    "555436",
+    "555437",
+    "555438",
+    "555439",
+    "555440",
+    "555441"
    ]
   },
   "rwSent": {
    "0414o": 1798325820.379108,
-   "04qr9": 1797816553.99737,
+   "04qr9": 1798404811.995907,
    "04ug0": 1798325820.378638,
    "04y92": 1798048244.852208,
    "051k7": 1791638728.685333,
@@ -687,9 +688,9 @@
     "status": "a"
    },
    "06rlj": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
+    "chance": 75,
+    "news": "Knock - 75% chance of playing",
+    "status": "d"
    },
    "06uzo": {
     "chance": null,
@@ -728,9 +729,7 @@
     "status": []
    },
    "03rxs": {
-    "news": [
-     "Dec 26, 3:21 PM: Wilson had two shots (one on goal),..."
-    ],
+    "news": [],
     "status": []
    },
    "04fk1": {
@@ -744,15 +743,13 @@
     "status": []
    },
    "05a6e": {
-    "news": [],
-    "status": [
-     "On the bench, potential substitute"
-    ]
+    "news": [
+     "Dec 27, 3:01 PM: Williams generated five crosses (two..."
+    ],
+    "status": []
    },
    "05oz3": {
-    "news": [
-     "Dec 26, 2:48 PM: Trafford had five saves and allowed two..."
-    ],
+    "news": [],
     "status": []
    },
    "05y9n": {
@@ -771,14 +768,16 @@
    },
    "06pia": {
     "news": [
-     "Dec 12, 11:26 AM: Lacroix (hamstring) is among the..."
+     "Dec 27, 11:20 AM: Lacroix registered one tackle (zero..."
     ],
     "status": []
    },
    "06rlj": {
-    "news": [],
+    "news": [
+     "Dec 27, 1:12 PM: Dorgu would ask for a substitute and be..."
+    ],
     "status": [
-     "Starting in upcoming/current game"
+     "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 30"
     ]
    },
    "06uzo": {
@@ -801,14 +800,10 @@
    },
    "078j4": {
     "news": [],
-    "status": [
-     "Starting in upcoming/current game"
-    ]
+    "status": []
    },
    "078wo": {
-    "news": [
-     "Dec 26, 3:40 PM: Elvedi recorded three tackles (one..."
-    ],
+    "news": [],
     "status": []
    },
    "0794e": {
@@ -934,8 +929,9 @@
     "what": "Nov 7, 10:16 AM: Longstaff generated one shot (one on..."
    },
    "05a6e": {
-    "fx": "2026-12-14 05:14",
-    "what": "Dec 13, 2:17 PM: Williams generated five crosses (two..."
+    "fx": "2026-12-27 20:53",
+    "rw": "2026-12-27 20:53",
+    "what": "Dropped to bench"
    },
    "05oz3": {
     "fx": "2026-12-26 22:56",
@@ -989,12 +985,18 @@
     "what": "Dec 5, 11:27 AM: Wieffer (ankle) is among the..."
    },
    "06pia": {
+    "fx": "2026-12-27 20:53",
     "rw": "2026-12-27 16:21",
     "what": "Records eight clearances"
    },
    "06rf9": {
     "fx": "2026-12-04 07:16",
     "what": "Dec 3, 6:51 PM: Marmoush delivered one assist to go..."
+   },
+   "06rlj": {
+    "fx": "2026-12-27 20:53",
+    "rw": "2026-12-27 20:53",
+    "what": "Suffers poetnial knock"
    },
    "06uzo": {
     "fx": "2026-12-27 16:21",
@@ -1091,36 +1093,12 @@
     "nico-elvedi-19409": "078wo",
     "noni-madueke-29972": "068n8",
     "pascal-gross-19912": "04fk1",
+    "patrick-dorgu-39983": "06rlj",
     "taiwo-awoniyi-26412": "04rzl",
     "yasin-ayari-38732": "068yc",
     "zian-flemming-37452": "06uzo"
    },
    "seen": [
-    "555091",
-    "555092",
-    "555093",
-    "555094",
-    "555095",
-    "555096",
-    "555097",
-    "555098",
-    "555099",
-    "555100",
-    "555101",
-    "555102",
-    "555103",
-    "555104",
-    "555105",
-    "555132",
-    "555133",
-    "555134",
-    "555135",
-    "555136",
-    "555137",
-    "555138",
-    "555140",
-    "555141",
-    "555142",
     "555143",
     "555144",
     "555145",
@@ -1295,7 +1273,32 @@
     "555382",
     "555383",
     "555384",
-    "555385"
+    "555385",
+    "555417",
+    "555418",
+    "555419",
+    "555420",
+    "555421",
+    "555422",
+    "555423",
+    "555424",
+    "555425",
+    "555426",
+    "555427",
+    "555428",
+    "555429",
+    "555430",
+    "555431",
+    "555432",
+    "555433",
+    "555434",
+    "555435",
+    "555436",
+    "555437",
+    "555438",
+    "555439",
+    "555440",
+    "555441"
    ]
   },
   "rwSent": {
@@ -1304,7 +1307,7 @@
    "04fk1": 1798338196.11666,
    "04gpx": 1791667171.982495,
    "04rzl": 1795310236.528588,
-   "05a6e": 1795335146.020762,
+   "05a6e": 1798404809.985226,
    "05oz3": 1797723023.478261,
    "05tr1": 1793550203.944561,
    "05y9n": 1797702127.582662,
@@ -1314,6 +1317,7 @@
    "06do4": 1792021583.080403,
    "06do9": 1793627585.083321,
    "06pia": 1798388499.436824,
+   "06rlj": 1798404809.984786,
    "06uzo": 1798388499.436365,
    "06v0y": 1798325816.464687,
    "06zbx": 1797515110.541847,
@@ -1375,9 +1379,9 @@
     "status": "a"
    },
    "06rlj": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
+    "chance": 75,
+    "news": "Knock - 75% chance of playing",
+    "status": "d"
    },
    "06v07": {
     "chance": null,
@@ -1418,15 +1422,11 @@
     "status": []
    },
    "032f9": {
-    "news": [
-     "Dec 26, 3:43 PM: Pickford made three saves and conceded..."
-    ],
+    "news": [],
     "status": []
    },
    "03rxs": {
-    "news": [
-     "Dec 26, 3:21 PM: Wilson had two shots (one on goal),..."
-    ],
+    "news": [],
     "status": []
    },
    "04gpx": {
@@ -1434,10 +1434,10 @@
     "status": []
    },
    "04qr9": {
-    "news": [],
-    "status": [
-     "Starting in upcoming/current game"
-    ]
+    "news": [
+     "Dec 27, 2:45 PM: Gibbs-White had five shots (one on..."
+    ],
+    "status": []
    },
    "05uht": {
     "news": [
@@ -1451,18 +1451,18 @@
    },
    "06jgi": {
     "news": [],
-    "status": [
-     "Starting in upcoming/current game"
-    ]
+    "status": []
    },
    "06r5b": {
     "news": [],
     "status": []
    },
    "06rlj": {
-    "news": [],
+    "news": [
+     "Dec 27, 1:12 PM: Dorgu would ask for a substitute and be..."
+    ],
     "status": [
-     "Starting in upcoming/current game"
+     "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 30"
     ]
    },
    "06v07": {
@@ -1470,9 +1470,7 @@
     "status": []
    },
    "06ybp": {
-    "news": [
-     "Dec 26, 3:28 PM: Barry registered three shots (none on..."
-    ],
+    "news": [],
     "status": []
    },
    "076qg": {
@@ -1483,14 +1481,10 @@
    },
    "078j4": {
     "news": [],
-    "status": [
-     "Starting in upcoming/current game"
-    ]
+    "status": []
    },
    "0793q": {
-    "news": [
-     "Dec 26, 11:44 AM: Barcola (undisclosed) has been left out..."
-    ],
+    "news": [],
     "status": [
      "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 30"
     ]
@@ -1587,9 +1581,9 @@
     "what": "Dec 6, 9:19 AM: Sessegnon was forced off in the 13th..."
    },
    "04qr9": {
-    "fx": "2026-12-21 01:29",
-    "rw": "2026-12-21 01:29",
-    "what": "Creates five chances"
+    "fx": "2026-12-27 20:53",
+    "rw": "2026-12-27 20:53",
+    "what": "Active day attacking"
    },
    "04tig": {
     "fx": "2026-11-03 11:24",
@@ -1652,6 +1646,11 @@
     "fx": "2026-12-20 22:20",
     "rw": "2026-12-20 22:20",
     "what": "Brace against Ipswich"
+   },
+   "06rlj": {
+    "fx": "2026-12-27 20:53",
+    "rw": "2026-12-27 20:53",
+    "what": "Suffers poetnial knock"
    },
    "06v07": {
     "fx": "2026-12-20 22:20",
@@ -1733,6 +1732,7 @@
     "oliver-mcburnie-23104": "0477b",
     "oscar-bobb-37935": "05ye7",
     "ousmane-diomande-38747": "078j4",
+    "patrick-dorgu-39983": "06rlj",
     "rayan-cherki-30601": "06v07",
     "sean-longstaff-26683": "04ug0",
     "thierno-barry-44100": "06ybp",
@@ -1741,31 +1741,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "555091",
-    "555092",
-    "555093",
-    "555094",
-    "555095",
-    "555096",
-    "555097",
-    "555098",
-    "555099",
-    "555100",
-    "555101",
-    "555102",
-    "555103",
-    "555104",
-    "555105",
-    "555132",
-    "555133",
-    "555134",
-    "555135",
-    "555136",
-    "555137",
-    "555138",
-    "555140",
-    "555141",
-    "555142",
     "555143",
     "555144",
     "555145",
@@ -1940,7 +1915,32 @@
     "555382",
     "555383",
     "555384",
-    "555385"
+    "555385",
+    "555417",
+    "555418",
+    "555419",
+    "555420",
+    "555421",
+    "555422",
+    "555423",
+    "555424",
+    "555425",
+    "555426",
+    "555427",
+    "555428",
+    "555429",
+    "555430",
+    "555431",
+    "555432",
+    "555433",
+    "555434",
+    "555435",
+    "555436",
+    "555437",
+    "555438",
+    "555439",
+    "555440",
+    "555441"
    ]
   },
   "rwSent": {
@@ -1950,7 +1950,7 @@
    "0477b": 1795473440.115741,
    "04e1e": 1794445416.516352,
    "04gpx": 1791667173.812962,
-   "04qr9": 1797816557.343071,
+   "04qr9": 1798404818.611033,
    "04tig": 1793705065.691015,
    "04ug0": 1795335149.283683,
    "05o4c": 1792277968.589061,
@@ -1962,6 +1962,7 @@
    "06jgi": 1797816557.343289,
    "06mn0": 1796525062.639132,
    "06r5b": 1797805234.291198,
+   "06rlj": 1798404818.610894,
    "06v07": 1797415256.167219,
    "06v0g": 1793525848.615731,
    "06xzd": 1792351346.661948,
