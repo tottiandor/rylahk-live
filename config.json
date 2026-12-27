@@ -140,7 +140,7 @@
         "xx": "\nXXPts from our Scouting Tool: {xx}."
       },
       "instagram": {
-        "text": "{name} was the top Fantrax scorer of Premier League Gameweek {gw} with {points} points ({score}): {stats} and the smaller stats, in the order they came.{xx}\n\nNext best this gameweek: {others}.\n\nPlayer stats for your draft league, waivers and trades: thedraftsociety.com/scouting-tool\n\n#DraftFPL #PremierLeague #FantasyFootball #FPL @fantraxsports",
+        "text": "{name} was the top Fantrax scorer of Premier League Gameweek {gw} with {points} points ({score}): {stats}{more}, in the order they came.{xx}\n\nNext best this gameweek: {others}.\n\nPlayer stats for your draft league, waivers and trades: thedraftsociety.com/scouting-tool\n\n#DraftFPL #PremierLeague #FantasyFootball #FPL @fantraxsports",
         "xx": "\n{xx} XXPts: the score you'd expect from what he tried and the chances involved, from our Scouting Tool."
       }
     }

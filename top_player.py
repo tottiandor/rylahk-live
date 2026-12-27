@@ -103,6 +103,11 @@ def worth(pos, k):
     return STATS[k][{'M': 1, 'F': 2}.get(pos, 0)]
 
 
+def full(name):
+    """His name as we write it: with its accents, where we know them."""
+    return lt.NICK.get(norm(name), name)
+
+
 def rows(p):
     """[[words, count, points, stat]], most points first. They must add up to what Fantrax says."""
     out = [[STATS[k][3 if n == 1 else 4], n, worth(p['pos'], k) * n, k] for k, n in p['st'].items() if n and worth(p['pos'], k)]
@@ -371,7 +376,7 @@ def build(gw, p, home, away, ko, score, xx):
     name = espn_name(m, p)
     found = plays(m, name, p['club'])
     heat = pitchapi(home, away, ko, found, p, name)
-    d = {'gw': gw, 'name': p['name'], 'sur': lt.short(p['name']), 'pts': p['pts'], 'score': score, 'rows': [[STATS[r[3]][3], STATS[r[3]][4], r[1], r[2]] for r in table], 'heat': heat,
+    d = {'gw': gw, 'name': full(p['name']), 'sur': lt.short(p['name']), 'pts': p['pts'], 'score': score, 'rows': [[STATS[r[3]][3], STATS[r[3]][4], r[1], r[2]] for r in table], 'heat': heat,
          'ev': events(p, table, found, logged(p, ko, m)), 'xx': show(xx[-1][2]) if xx else '', 'season': xx if xx and len(xx) >= 4 else []}
     d['beats'] = beats(d['season'])
     d['step'] = round(min(1.25, 21 / len(d['ev'])), 3)
@@ -381,7 +386,7 @@ def build(gw, p, home, away, ko, score, xx):
 def seconds(d):
     """As in reel/pitch.js."""
     match = 1.1 + d['step'] * len(d['ev']) + 2.3
-    s = match + (1.35 if d['xx'] else 0) + (2.1 + (1.75 * len(d['beats']) or 1) if d['season'] else 0) + 3.7
+    s = match + (1.35 if d['xx'] else 0) + (2.1 + (1.75 * len(d['beats']) or 2.4) if d['season'] else 0) + 3.7
     return math.ceil(round(s * 30, 3)) / 30                 # whole frames, as reel/render.js films it
 
 
@@ -391,9 +396,11 @@ def video(d, path):
 
 def text(network, d, others):
     o = OPTS['text'][network]
-    best = [r for r in d['rows'] if r[3] > 0][:4]
+    good = [r for r in d['rows'] if r[3] > 0]
+    best = good[:4]
     return o['text'].format(gw=d['gw'], name=d['name'], points=show(d['pts']), score=d['score'], stats=', '.join('%d %s' % (r[2], r[r[2] != 1]) for r in best),
-                            xx='\n' + o['xx'].format(xx=d['xx']) if d['xx'] else '', others=', '.join('%s (%s)' % (q['name'], show(q['pts'])) for q in others))
+                            more=' and the smaller stats' if len(good) > 4 else '',
+                            xx='\n' + o['xx'].format(xx=d['xx']) if d['xx'] else '', others=', '.join('%s (%s)' % (full(q['name']), show(q['pts'])) for q in others))
 
 
 def create(network, channel, words, asset, at=None):
