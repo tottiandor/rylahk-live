@@ -23,7 +23,7 @@ from datetime import timedelta
 import lineups_thread as lt
 import stories
 import top_player as tp
-from common import CFG, HERE, commit_state, fpl, load_state, log, now, save_state, telegram
+from common import CFG, HERE, commit_state, discord, fpl, load_state, log, now, save_state, telegram
 
 STATE = 'week_posts.json'
 OPTS = CFG['weekPosts']
@@ -220,6 +220,7 @@ def send(kind, gw, lines, day, st, draft):
                 save()
                 story = stories.slides(org, channel, [(path, description)], STORY[kind], at) if n == 'instagram' else ''
                 tell('scheduled on %s for %s%s. To stop it, delete it in Buffer.' % (n, lt.clock(at), story))
+                discord('%s, Gameweek %d' % (title, gw), n, at)
                 continue
             except lt.Refused as e:
                 mine.pop(n, None)                           # Buffer said no: nothing was created

@@ -64,6 +64,9 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   in `config.json`; `enabled` turns it off. Actions → **article tweets** → *draft* saves drafts in Buffer instead.
 - **Stories** (`stories.py`): every automated Instagram post also goes in the Story, `minutesAfter` it. Videos as
   they are, carousels as upright frames. A Story that fails never stops the post; the Telegram message says so.
+- **Discord notices** (`discord` in `common.py`): each time one of these posts is scheduled, a Discord channel hears what,
+  where and when. Problems go to Telegram only. The channel's webhook address is the GitHub secret `DISCORD_WEBHOOK_URL`; without
+  it nothing is sent there. Actions → **discord test** sends one test message.
 - **Articles carousel** (`prep_carousel.py`, same workflow): the gameweek's articles on Instagram, one
   slide each with the header picture, once every series in `prepCarousel` is published (Trade Advice is
   added if it is out, never waited for). On the deadline

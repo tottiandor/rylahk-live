@@ -50,6 +50,7 @@ jobs:
         if: steps.due.outputs.go == 'true' || inputs.mode == 'draft'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           LINEUPS_FEED_URL: ${{ secrets.LINEUPS_FEED_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

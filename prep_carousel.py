@@ -17,7 +17,7 @@ import base64, html, os, re, sys, tempfile, time, urllib.request
 from datetime import timedelta
 import lineups_thread as lt
 import stories
-from common import CFG, UA, commit_state, fpl, load_state, log, now, save_state, telegram
+from common import CFG, UA, commit_state, discord, fpl, load_state, log, now, save_state, telegram
 
 STATE = 'prep_carousel.json'
 OPTS = CFG['prepCarousel']
@@ -204,6 +204,7 @@ def main(args):
             save()
             tell('scheduled for %s with %d articles%s%s. To stop it, delete it in Buffer.' % (
                 lt.clock(at), len(arts), ' (not out: %s)' % ', '.join(gone) if gone else '', stories.slides(org, channel, files, WORDS, at)))
+            discord('Articles carousel, Gameweek %d' % gw, 'instagram', at)
             return 0
     except lt.Refused as e:
         mine.pop('sending', None)                           # Buffer said no: nothing was created

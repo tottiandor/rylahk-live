@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 import lineups_reel as lr
 import lineups_thread as lt
 import stories
-from common import CFG, HERE, commit_state, fantrax, fpl, load_state, log, now, save_state, telegram
+from common import CFG, HERE, commit_state, discord, fantrax, fpl, load_state, log, now, save_state, telegram
 
 STATE = 'waiver_wrap.json'
 OPTS = CFG['waiverWrap']
@@ -284,6 +284,7 @@ def main(args):
                 save()
                 story = stories.video(channel, asset, INTRO + EACH * len(lists), at) if n == 'instagram' else ''
                 tell('scheduled on %s for %s%s%s. To stop it, delete it in Buffer.' % (n, lt.clock(at), story, '' if ros else ', without the rostered % boards'))
+                discord('Waiver wrap, Gameweek %d' % gw, n, at)
                 continue
             except lt.Refused as e:
                 mine.pop(n, None)                           # Buffer said no: nothing was created

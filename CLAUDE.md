@@ -12,6 +12,7 @@ Rules:
   Totti sets it with `python setup_telegram.py` in his own terminal.
 - The Buffer key and the lineups feed address (`BUFFER_API_KEY`, `LINEUPS_FEED_URL`) also live only in
   GitHub secrets. `lineups_thread.py`, `prep_carousel.py` and the others that use `stories.py` post to X and Instagram with nobody checking first: keep their checks strict, and never post press photos (only TDS's own drawn pictures).
+- `DISCORD_WEBHOOK_URL` too: anyone who has it can post in the channel. Never print it or an error that holds it.
 - The repo is public: nothing private (e-mails, recipients) goes in it.
 - Join Fantrax and FPL players on ids (`state/injuries.json` idmap, `idmap_manual.json`), never
   on names at alert time.
