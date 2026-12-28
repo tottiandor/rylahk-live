@@ -18,7 +18,7 @@ import html, os, re, sys, tempfile
 from datetime import timedelta
 import lineups_thread as lt
 import prep_carousel as pc
-from common import CFG, commit_state, fpl, load_state, log, now, save_state, telegram
+from common import CFG, commit_state, discord, fpl, load_state, log, now, save_state, telegram
 
 STATE = 'article_tweets.json'
 OPTS = CFG['articleTweets']
@@ -161,6 +161,7 @@ def main(args):
         it['id'] = lt.create('x', channel, posts, ids, at)
         save()
         tell('scheduled for %s. To stop it, delete it in Buffer.' % lt.clock(at))
+        discord(a['title'], 'x', at)
         return 0
     except lt.Refused as e:
         it.pop('sending', None)                             # Buffer said no: nothing was created

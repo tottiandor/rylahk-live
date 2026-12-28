@@ -17,7 +17,7 @@ import json, os, shutil, subprocess, sys, tempfile
 from datetime import timedelta
 import lineups_thread as lt
 import stories
-from common import CFG, HERE, commit_state, fpl, load_state, log, now, save_state, telegram
+from common import CFG, HERE, commit_state, discord, fpl, load_state, log, now, save_state, telegram
 
 STATE = 'lineups_reel.json'
 OPTS = CFG['lineupsReel']
@@ -172,6 +172,7 @@ def main(args):
         mine['id'] = create(channel, caption(gw, games), asset, at)
         save()
         tell('scheduled for %s%s. To stop it, delete it in Buffer.' % (lt.clock(at), stories.video(channel, asset, seconds(games), at)))
+        discord('Lineup Reel, Gameweek %d' % gw, 'instagram', at)
         return 0
     except lt.Refused as e:
         mine.clear()

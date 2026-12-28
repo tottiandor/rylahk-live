@@ -185,6 +185,39 @@ def telegram(text, dry=False, chat=None):
         log('telegram send failed:', str(e).split('(')[-1])
 
 
+# ---------- Discord ----------
+
+def discord(what, network, at):
+    """Tell the Discord channel that a post is scheduled: what it is, where it goes and when (everyone sees their own time).
+    Good news only: what went wrong is for Telegram. True if it was sent. It never raises, so it can't stop a post."""
+    try:
+        return _discord('\U0001f4c5 **%s** is scheduled on %s for <t:%d:F>.' % (what, {'x': 'X', 'instagram': 'Instagram'}[network], at.timestamp()))
+    except Exception as e:
+        # the address is a password: say what kind of problem it was, never the message or the URL
+        log('discord notice failed: %s %s' % (type(e).__name__, getattr(e, 'code', '')))
+        return False
+
+
+def _discord(text):
+    url = os.environ.get('DISCORD_WEBHOOK_URL', '').strip()
+    if not url:
+        log('no Discord channel connected, not sent there: ' + text)
+        return False
+    if not re.match(r'https://((ptb|canary)\.)?discord(app)?\.com/api/webhooks/', url):
+        log('DISCORD_WEBHOOK_URL is not a Discord webhook address')
+        return False
+    req = urllib.request.Request(url, data=json.dumps({'content': text, 'allowed_mentions': {'parse': []}}).encode(),
+                                 headers={'Content-Type': 'application/json', 'User-Agent': UA})
+    for last in (False, True):
+        try:
+            with urllib.request.urlopen(req, timeout=15):   # it answers 204, with nothing in it
+                return True
+        except urllib.error.HTTPError as e:                 # only when Discord surely did not take it: no double notices
+            if last or e.code != 429:
+                raise
+            time.sleep(5)
+
+
 def tg_api(method, **data):
     tok = os.environ['TELEGRAM_BOT_TOKEN']
     req = urllib.request.Request('https://api.telegram.org/bot%s/%s' % (tok, method),

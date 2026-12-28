@@ -27,7 +27,7 @@ Secrets, in GitHub only and never printed: BUFFER_API_KEY, LINEUPS_FEED_URL.
 """
 import base64, html, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
-from common import CFG, HERE, UA, commit_state, fpl, load_state, log, norm, now, save_state, telegram
+from common import CFG, HERE, UA, commit_state, discord, fpl, load_state, log, norm, now, save_state, telegram
 
 PAGE = 'https://www.thedraftsociety.com/predicted-lineups'
 SITE = 'https://www.thedraftsociety.com'
@@ -542,6 +542,7 @@ class Run:
                 mine['id'] = create(network, channel, posts, ids, at)
                 self.save()
                 self.tell(network, 'the %s%s is scheduled for %s%s. To stop it, delete it in Buffer.' % (label, ' update' if diff else '', clock(at), self.story(network, org, channel, files, at)))
+                discord('Predicted lineups%s, Gameweek %d' % (' update' if diff else '', self.gw), network, at)
                 return True
         except Refused as e:
             told = {k: mine[k] for k in ('told', 'toldAt') if k in mine}
