@@ -1,0 +1,27 @@
+name: story check
+# Temporary, read only: did the Stories publish? Never merged.
+on:
+  push:
+    branches: [claude/project-thread-m1ivgo]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PYTHONUTF8: '1'
+        run: |
+          python3 - <<'P'
+          import lineups_thread as lt
+          org, ch = lt.find_channel('instagram')
+          F = 'id status dueAt sentAt externalLink error { message } metadata { ... on InstagramPostMetadata { type } } assets { __typename }'
+          for q in ('{ posts(first: 25, input: {organizationId: "%s", filter: {channelIds: ["%s"], status: [%s]}, sort: [{field: dueAt, direction: desc}]}) { edges { node { %s } } } }' % (org, ch, s, F) for s in ('sent', 'error', 'scheduled')):
+              try:
+                  for e in lt.buffer(q)['posts']['edges']:
+                      n = e['node']; print(n['status'], n['dueAt'], n['sentAt'], n['metadata'], len(n['assets']), n['externalLink'], n['error'])
+              except Exception as e: print(type(e).__name__, str(e).replace(org, 'ORG').replace(ch, 'CH')[:600])
+          P
