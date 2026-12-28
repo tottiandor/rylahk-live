@@ -1,0 +1,20 @@
+name: try status
+on:
+  push:
+    branches: [claude/project-thread-4vq3cv]
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python - <<'P'
+          import json, lineups_thread as lt
+          for kind, v in json.load(open('state/week_posts.json'))['17'].items():
+              for n in ('x', 'instagram'):
+                  print(kind, n, lt.buffer('{ post(input: %s) { status sentAt externalLink error { message } } }' % lt.gql({'id': v[n]['id']})))
+          P
