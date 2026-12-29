@@ -5,7 +5,7 @@ league in config.json (`waiverWrap`), then the players whose rostered % moved mo
 It reads public pages on Fantrax: no login, and no team or manager is ever named. It goes out once per main waiver run
 (Thursday, or whichever day a midweek gameweek moves it to): the one where every league has at least `minClaims`
 winning claims. The bids are there at once. The rostered % is not, so it waits until those numbers have moved since
-before the run; if they have not by the last chance, it goes out with the leagues' boards only.
+before the run and the players claimed in it are up; if they have not by the last chance, it goes out with the leagues' boards only.
 A league's logo is reel/league_<key>.png; without that file its board has a badge with the letters in config.json.
 
 Secret, in GitHub only and never printed: BUFFER_API_KEY.
@@ -105,6 +105,18 @@ def moved(before, ros):
     return sum(before.get(i, 0) != p[1] for i, p in ros.items()) if before else 0
 
 
+def settled(before, ros, leagues, run):
+    """Whether Fantrax has finished with the rostered % after the run. On Dec 29 2026 it had counted the drops but not the
+    adds: the player our leagues claimed most was shown as the most dropped. So the players claimed in the run must be up
+    on the whole (weighted by winning claims), and every player on the Most added board by at least `minRise`."""
+    if moved(before, ros) < OPTS['minMoved']:
+        return False
+    won = Counter(who for moves in leagues.values() for at, kind, who, _ in moves if kind == 'claim' and at == run)
+    change = sum(won[p[0]] * (p[1] - before.get(i, 0)) for i, p in ros.items() if p[0] in won)
+    up = movers(ros)[0]
+    return change > 0 and len(up) == 5 and up[-1][2] >= OPTS['minRise']
+
+
 def movers(ros):
     """(up, down): five each, only players at a Premier League club now."""
     ps = [p for p in ros.values() if p[0][1] in lt.CLUBS]
@@ -188,7 +200,8 @@ def main(args):
         log('not the hours for the waiver wrap')
         return 0
     some = next(iter(OPTS['leagues']))
-    run, won = bids({key: history(key) for key in OPTS['leagues']})
+    leagues = {key: history(key) for key in OPTS['leagues']}
+    run, won = bids(leagues)
     st = load_state(STATE, {})
     age = (lt.london(t).date() - lt.london(run).date()).days if run else 99
     if auto and age > 1:                                   # nothing to post: remember the numbers as they are before the next run
@@ -221,9 +234,9 @@ def main(args):
         log('no rostered % from before this run: waiting for the next one')
         return 0
     ros = rostered(some)
-    if auto and moved(st.get('before'), ros) < OPTS['minMoved']:
+    if auto and not settled(st['before'], ros, leagues, run):
         if t < deadline - timedelta(hours=3) and not (age == 1 and hour >= last - 2):
-            log('Fantrax has not updated the rostered % since the run yet')
+            log('Fantrax has not finished updating the rostered %% since the run yet (%d players changed)' % moved(st['before'], ros))
             return 0
         ros = None
     if ros and min(map(len, movers(ros))) < 5:

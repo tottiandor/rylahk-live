@@ -103,13 +103,14 @@
     "leaguesFirst": false,
     "minClaims": 25,
     "minMoved": 20,
+    "minRise": 2,
     "postHoursUK": [9, 22],
     "text": {
       "x": "Gameweek {gw} waiver wrap for Premier League draft leagues on @Fantrax\n\n{lines}",
       "instagram": "Gameweek {gw} waiver wrap for Premier League draft leagues on Fantrax.\n\n{lines}\n\n#WaiverWire #DraftFPL #PremierLeague #FPL @fantraxsports"
     }
   },
-  "_waiverWrap": "The week's main waiver run as a short video on X and Instagram (waiver_wrap.py), the same day or the next, between postHoursUK. leagues = a board each, in this order (logo: reel/league_<key>.png); leaguesFirst = their boards come before the rostered % ones; minClaims = a run with fewer winning claims in either league is not the main one; minMoved = how many players' rostered % must have changed since before the run.",
+  "_waiverWrap": "The week's main waiver run as a short video on X and Instagram (waiver_wrap.py), the same day or the next, between postHoursUK. leagues = a board each, in this order (logo: reel/league_<key>.png); leaguesFirst = their boards come before the rostered % ones; minClaims = a run with fewer winning claims in either league is not the main one; minMoved = how many players' rostered % must have changed since before the run; minRise = the least a player on the Most added board must be up, in % points. Until the numbers make sense it waits, and at the last chance it goes out with the leagues' boards only.",
   "weekPosts": {
     "enabled": true,
     "hourUK": {"team": 14, "ghosters": 17},
