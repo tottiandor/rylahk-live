@@ -87,6 +87,9 @@ class Wrap(unittest.TestCase):
         self.assertLessEqual(ww.text('instagram', 17, won, ros()).count('#'), 5)
 
 
+CLAIMED = [(RUN, 'claim', p[0], 0) for p in list(ros().values())[50:60]]
+
+
 class Post(unittest.TestCase):
     def go(self, t=NOW, st=None, args=(), moves=None, answer='b1', pushed=True, enabled=True, fresh=True):
         self.story = []
@@ -99,7 +102,7 @@ class Post(unittest.TestCase):
             if isinstance(answer, Exception):
                 raise answer
             return answer
-        with mock.patch.multiple(ww, now=lambda: t, fpl=lambda p: BOOT, telegram=self.said.append, commit_state=lambda m: None, history=lambda l: moves or league(),
+        with mock.patch.multiple(ww, now=lambda: t, fpl=lambda p: BOOT, telegram=self.said.append, commit_state=lambda m: None, history=lambda l: moves or league() + CLAIMED,
                                  load_state=lambda n, d: state, video=lambda gw, lists, path: self.boards.append(len(lists)), rostered=lambda l: ros(3 if fresh else 0),
                                  save_state=lambda n, s: (state.clear(), state.update(json.loads(json.dumps(s))))), \
                 mock.patch.multiple(lt, upload=lambda p, o: 'vid', find_channel=lambda n: ('o', 'c'), pushed=lambda: pushed), \
@@ -125,6 +128,21 @@ class Post(unittest.TestCase):
         self.assertEqual((len(self.sent), self.boards), (2, [4]))
         self.go(t=RUN + timedelta(hours=29), fresh=False)                       # never updated: the leagues only
         self.assertEqual((len(self.sent), self.boards), (2, [2]))
+
+    def test_percentages_that_make_no_sense(self):
+        """Dec 29 2026: 241 players changed, but the most claimed ones were down and nobody was up by more than 3%."""
+        old = {i: p[1] for i, p in ros().items()}
+        claims = {IGL: CLAIMED, COM: CLAIMED}
+        self.assertTrue(ww.settled(old, ros(3), claims, RUN))
+        self.assertFalse(ww.settled(old, ros(-3), claims, RUN))
+        self.assertFalse(ww.settled(old, ros(3), {IGL: league()}, RUN))         # nobody claimed has changed
+        flat = {i: (p[0], p[1], min(p[2], 1)) for i, p in ros(3).items()}
+        self.assertFalse(ww.settled(old, flat, claims, RUN))
+        with mock.patch.object(ww, 'settled', lambda *a: False):
+            self.go(t=RUN + timedelta(hours=18))
+            self.assertEqual(self.sent, [])
+            self.go(t=RUN + timedelta(hours=29))
+            self.assertEqual((len(self.sent), self.boards), (2, [2]))
 
     def test_remembers_the_numbers_before_a_run(self):
         st = {}
