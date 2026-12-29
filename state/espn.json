@@ -52,10 +52,36 @@
  },
  "sched": {
   "days": [
-   "20261228"
+   "20261228",
+   "20261229"
   ],
-  "matches": [],
-  "t": 1798481201.528453
+  "matches": [
+   {
+    "away": "Leeds United",
+    "club": true,
+    "home": "Hull City",
+    "id": "401879190",
+    "kickoff": "2026-12-29T19:30Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Brighton & Hove Albion",
+    "club": true,
+    "home": "Tottenham Hotspur",
+    "id": "401879186",
+    "kickoff": "2026-12-29T19:30Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Manchester City",
+    "club": true,
+    "home": "Everton",
+    "id": "401879192",
+    "kickoff": "2026-12-29T20:15Z",
+    "slug": "eng.1"
+   }
+  ],
+  "t": 1798508923.752488
  },
  "sent": [
   "401878731|5cfv4rkwmrcniqha|lineup",
