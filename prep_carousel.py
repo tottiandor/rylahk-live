@@ -3,9 +3,9 @@
 with the article's own header picture. Runs right after lineups_thread.py, every hour.
 
 It goes out once, when every series in `series` has its article for the gameweek, between
-`postHoursUK`. An `optional` series (Trade Advice) is added if it is out and never waited for. If one is still missing on the morning of the deadline day (some weeks a series
-is skipped), it goes out from `lastChanceHourUK` with the articles there are, if there are at least two.
-Not in a gameweek listed in `waitForAll`: there it goes out complete or not at all.
+`postHoursUK`. An `optional` series (Trade Advice) is added if it is out and never waited for. On the deadline day it can go out from
+`deadlineDayHourUK`. If one is still missing at the last hourly check before the deadline (some weeks a series
+is skipped), it goes out with the articles there are, if there are at least two.
 Press photos are never posted: an article with one gets a slide without a picture.
 
 Secret, in GitHub only and never printed: BUFFER_API_KEY.
@@ -96,7 +96,8 @@ def when(t, deadline, complete):
     """When to post, seen from t. None: not now."""
     k, end = lt.london(t), lt.london(deadline)
     if k.date() == end.date():
-        return t if k.hour >= OPTS['lastChanceHourUK'] and t < deadline - timedelta(hours=1) else None
+        last_check = t >= deadline - timedelta(hours=2)      # one hourly run falls between this and the hour kept free
+        return t if (complete or last_check) and k.hour >= OPTS['deadlineDayHourUK'] and t < deadline - timedelta(hours=1) else None
     first, last = OPTS['postHoursUK']
     return t if complete and first <= k.hour < last else None
 
@@ -159,7 +160,7 @@ def main(args):
         return 0
     arts = articles(lt.http(lt.BLOG), gw)[:10]
     gone = missing(arts)
-    if len(arts) < 2 or alone and (gone and gw in OPTS['waitForAll'] or not when(t, deadline, not gone)):
+    if len(arts) < 2 or alone and not when(t, deadline, not gone):
         log('articles for gameweek %d: %d, missing: %s' % (gw, len(arts), ', '.join(gone) or 'none'))
         return 0
 
