@@ -21,7 +21,7 @@ OLD = [item('Gameweek 17 Sleepers XI: Draft EPL'), item('Tuesday Tactical Takeaw
 
 
 class Carousel(unittest.TestCase):
-    def go(self, items, t=FRI, st=None, args=(), pushed=True, answer='b1', enabled=True, wait=()):
+    def go(self, items, t=FRI, st=None, args=(), pushed=True, answer='b1', enabled=True):
         self.story = []
         self.sent, self.said, state = [], [], {} if st is None else st
 
@@ -34,7 +34,7 @@ class Carousel(unittest.TestCase):
                                  save_state=lambda n, s: (state.clear(), state.update(json.loads(json.dumps(s)))), fetch=lambda u: b'\x89PNG'), \
                 mock.patch.multiple(pc.lt, http=lambda u: ''.join(items), draw=lambda *a, **k: None, upload=lambda p, o: 'pic', find_channel=lambda n: ('o', 'c'),
                                     pushed=lambda: pushed), mock.patch.object(pc.lt, 'create', create), mock.patch.object(stories, 'frame', lambda *a: None), \
-                mock.patch.object(stories, 'create', lambda channel, assets, at=None: self.story.append((channel, len(assets), at))), mock.patch.dict(pc.OPTS, enabled=enabled, waitForAll=wait):
+                mock.patch.object(stories, 'create', lambda channel, assets, at=None: self.story.append((channel, len(assets), at))), mock.patch.dict(pc.OPTS, enabled=enabled):
             return pc.main(list(args))
 
     def test_all_out(self):
@@ -76,15 +76,20 @@ class Carousel(unittest.TestCase):
         self.assertEqual(self.sent[0][2], 3)
         self.assertIn('not out: Ghost Point Hunters', self.said[0])
 
-    def test_a_gameweek_that_waits_for_all(self):
-        self.go(WEEK[1::2] + OLD, t=SAT, wait=[18])
-        self.assertEqual((self.sent, self.said), ([], []))
-        self.go(WEEK[1:] + OLD, t=SAT, wait=[18])
-        self.assertEqual((self.sent, self.said), ([], []))
-        self.go(WEEK + OLD, t=SAT, wait=[18])
-        self.assertEqual(self.sent[0][2], 4)
-        self.go(WEEK[1:] + OLD, t=SAT, wait=[17])               # any other gameweek keeps the last chance
-        self.assertEqual(self.sent[0][2], 3)
+    def test_evening_deadline_waits_for_the_last_check(self):
+        boot = {'events': [{'id': 18, 'deadline_time': '2027-01-01T18:30:00Z'}]}
+        at = lambda h: datetime(2027, 1, 1, h, 7, tzinfo=UTC)
+        late = WEEK[:2] + WEEK[3:] + OLD
+        with mock.patch.dict(BOOT, boot):
+            for h in range(9, 17):
+                self.go(late, t=at(h))
+                self.assertEqual((self.sent, self.said), ([], []), h)
+            self.go(late, t=at(17))
+            self.assertEqual(self.sent[0][2], 3)
+            self.go(late, t=at(18))                             # too close to the deadline
+            self.assertEqual(self.sent, [])
+            self.go(WEEK + OLD, t=at(9))                        # complete: no need to wait
+            self.assertEqual(self.sent[0][2], 4)
 
     def test_waits_for_the_lineups(self):
         with mock.patch.dict(pc.OPTS, afterLineups=[18]):

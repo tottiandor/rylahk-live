@@ -70,8 +70,8 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
 - **Articles carousel** (`prep_carousel.py`, same workflow): the gameweek's articles on Instagram, one
   slide each with the header picture, once every series in `prepCarousel` is published (Trade Advice is
   added if it is out, never waited for). On the deadline
-  day, from 9:00 UK, it goes out with the articles there are, except in a gameweek listed in
-  `waitForAll`, which only goes out complete. Press photos are left out. *articles-draft*
+  day it can go out from 9:00 UK, and at the last hourly check, 1 to 2 hours before the deadline, it goes
+  out with the articles there are. Press photos are left out. *articles-draft*
   in Run workflow saves a draft.
 
 Every Fantrax call is a read, with no login: the league must stay publicly viewable on Fantrax.
