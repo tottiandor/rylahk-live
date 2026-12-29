@@ -152,6 +152,7 @@
     "postHoursUK": [15, 23],
     "lastChanceHourUK": 9,
     "afterLineups": [17],
+    "waitForAll": [18],
     "series": [
       {"match": "Sleepers XI", "names": "xi", "line": "A full squad of under-the-radar picks."},
       {"match": "Waiver Wire", "names": "free", "line": "The best players to pick up this week."},
@@ -162,7 +163,7 @@
     "text": "Our Gameweek {gw} prep for Premier League draft leagues on Fantrax is ready:\n\n{list}\n\nRead them all through the link in our bio.",
     "hashtags": "#PremierLeague #DraftFPL #FantasyFootball #FPL @fantraxsports"
   },
-  "_prepCarousel": "The week's articles as an Instagram carousel (prep_carousel.py). series = the articles it waits for, in slide order; match = words in the title, looksBack = the title has last week's number; optional = added if it is out, never waited for; names = players named in the caption: xi = the whole XI, free = the first three picks, never a paywalled one. On the deadline day, from lastChanceHourUK, it goes out with the articles there are. afterLineups = gameweeks where nothing goes out before the lineups thread on X.",
+  "_prepCarousel": "The week's articles as an Instagram carousel (prep_carousel.py). series = the articles it waits for, in slide order; match = words in the title, looksBack = the title has last week's number; optional = added if it is out, never waited for; names = players named in the caption: xi = the whole XI, free = the first three picks, never a paywalled one. On the deadline day, from lastChanceHourUK, it goes out with the articles there are, except in the gameweeks in waitForAll, where it only goes out once every article is published. afterLineups = gameweeks where nothing goes out before the lineups thread on X.",
   "articleTweets": {
     "enabled": true,
     "fromGameweek": 18,
