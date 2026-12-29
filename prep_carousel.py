@@ -5,6 +5,7 @@ with the article's own header picture. Runs right after lineups_thread.py, every
 It goes out once, when every series in `series` has its article for the gameweek, between
 `postHoursUK`. An `optional` series (Trade Advice) is added if it is out and never waited for. If one is still missing on the morning of the deadline day (some weeks a series
 is skipped), it goes out from `lastChanceHourUK` with the articles there are, if there are at least two.
+Not in a gameweek listed in `waitForAll`: there it goes out complete or not at all.
 Press photos are never posted: an article with one gets a slide without a picture.
 
 Secret, in GitHub only and never printed: BUFFER_API_KEY.
@@ -158,7 +159,7 @@ def main(args):
         return 0
     arts = articles(lt.http(lt.BLOG), gw)[:10]
     gone = missing(arts)
-    if len(arts) < 2 or alone and not when(t, deadline, not gone):
+    if len(arts) < 2 or alone and (gone and gw in OPTS['waitForAll'] or not when(t, deadline, not gone)):
         log('articles for gameweek %d: %d, missing: %s' % (gw, len(arts), ', '.join(gone) or 'none'))
         return 0
 

@@ -21,7 +21,7 @@ OLD = [item('Gameweek 17 Sleepers XI: Draft EPL'), item('Tuesday Tactical Takeaw
 
 
 class Carousel(unittest.TestCase):
-    def go(self, items, t=FRI, st=None, args=(), pushed=True, answer='b1', enabled=True):
+    def go(self, items, t=FRI, st=None, args=(), pushed=True, answer='b1', enabled=True, wait=()):
         self.story = []
         self.sent, self.said, state = [], [], {} if st is None else st
 
@@ -34,7 +34,7 @@ class Carousel(unittest.TestCase):
                                  save_state=lambda n, s: (state.clear(), state.update(json.loads(json.dumps(s)))), fetch=lambda u: b'\x89PNG'), \
                 mock.patch.multiple(pc.lt, http=lambda u: ''.join(items), draw=lambda *a, **k: None, upload=lambda p, o: 'pic', find_channel=lambda n: ('o', 'c'),
                                     pushed=lambda: pushed), mock.patch.object(pc.lt, 'create', create), mock.patch.object(stories, 'frame', lambda *a: None), \
-                mock.patch.object(stories, 'create', lambda channel, assets, at=None: self.story.append((channel, len(assets), at))), mock.patch.dict(pc.OPTS, enabled=enabled):
+                mock.patch.object(stories, 'create', lambda channel, assets, at=None: self.story.append((channel, len(assets), at))), mock.patch.dict(pc.OPTS, enabled=enabled, waitForAll=wait):
             return pc.main(list(args))
 
     def test_all_out(self):
@@ -75,6 +75,16 @@ class Carousel(unittest.TestCase):
         self.go(WEEK[:2] + WEEK[3:] + OLD, t=SAT)
         self.assertEqual(self.sent[0][2], 3)
         self.assertIn('not out: Ghost Point Hunters', self.said[0])
+
+    def test_a_gameweek_that_waits_for_all(self):
+        self.go(WEEK[1::2] + OLD, t=SAT, wait=[18])
+        self.assertEqual((self.sent, self.said), ([], []))
+        self.go(WEEK[1:] + OLD, t=SAT, wait=[18])
+        self.assertEqual((self.sent, self.said), ([], []))
+        self.go(WEEK + OLD, t=SAT, wait=[18])
+        self.assertEqual(self.sent[0][2], 4)
+        self.go(WEEK[1:] + OLD, t=SAT, wait=[17])               # any other gameweek keeps the last chance
+        self.assertEqual(self.sent[0][2], 3)
 
     def test_waits_for_the_lineups(self):
         with mock.patch.dict(pc.OPTS, afterLineups=[18]):
