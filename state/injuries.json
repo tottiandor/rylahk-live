@@ -27,22 +27,22 @@
     "status": "i"
    },
    "05g2o": {
-    "chance": 75,
-    "news": "Knee injury - 75% chance of playing",
-    "status": "d"
+    "chance": 100,
+    "news": "",
+    "status": "a"
    },
    "05l2z": {
     "chance": 100,
     "news": "",
     "status": "a"
    },
+   "061ve": {
+    "chance": 0,
+    "news": "Suspended until 5 Jan",
+    "status": "s"
+   },
    "0639x": {
     "chance": null,
-    "news": "",
-    "status": "a"
-   },
-   "06kwp": {
-    "chance": 100,
     "news": "",
     "status": "a"
    },
@@ -104,26 +104,28 @@
    "04y92": {
     "news": [],
     "status": [
-     "Quadriceps - Late fitness test (Game-time decision) - Expected return Dec 30"
+     "Quadriceps - Out for next game - Expected return Jan 2"
     ]
    },
    "05g2o": {
     "news": [
-     "Dec 28, 3:42 PM: Pedro (knee) avoided a serious injury..."
+     "Dec 30, 2:09 PM: Pedro (knee) is among the substitutes..."
     ],
-    "status": [
-     "Knee - Late fitness test (Game-time decision) - Expected return Dec 30"
-    ]
+    "status": []
    },
    "05l2z": {
     "news": [],
     "status": []
    },
-   "0639x": {
-    "news": [],
-    "status": []
+   "061ve": {
+    "news": [
+     "Dec 30, 4:43 PM: Christie received his fifth Premier..."
+    ],
+    "status": [
+     "Suspended"
+    ]
    },
-   "06kwp": {
+   "0639x": {
     "news": [],
     "status": []
    },
@@ -134,7 +136,9 @@
     "status": []
    },
    "06v21": {
-    "news": [],
+    "news": [
+     "Dec 30, 5:43 PM: Wirtz scored one goal and assisted..."
+    ],
     "status": []
    },
    "0703c": {
@@ -180,6 +184,7 @@
    "05tr1": 91,
    "05trb": 427,
    "05u1m": 84,
+   "061ve": 75,
    "0635j": 202,
    "0639x": 68,
    "0689w": 125,
@@ -262,9 +267,8 @@
     "what": "Nov 29, 1:57 PM: Maatsen had one shot (zero on goal),..."
    },
    "05g2o": {
-    "fx": "2026-12-29 01:48",
-    "rw": "2026-12-29 01:48",
-    "what": "Avoids serious knee injury"
+    "fx": "2026-12-30 23:32",
+    "what": "Dec 30, 2:09 PM: Pedro (knee) is among the substitutes..."
    },
    "05l2z": {
     "fx": "2026-12-27 20:53",
@@ -320,9 +324,9 @@
     "what": "Quiet during loss"
    },
    "06v21": {
-    "fx": "2026-12-26 19:23",
-    "rw": "2026-12-26 19:23",
-    "what": "On bench after illness this week"
+    "fx": "2026-12-30 23:32",
+    "rw": "2026-12-30 23:32",
+    "what": "Brilliant in win"
    },
    "06y26": {
     "fx": "2026-11-29 18:17",
@@ -417,31 +421,6 @@
     "zion-suzuki-35017": "078wl"
    },
    "seen": [
-    "555459",
-    "555460",
-    "555461",
-    "555462",
-    "555463",
-    "555464",
-    "555465",
-    "555466",
-    "555467",
-    "555468",
-    "555469",
-    "555470",
-    "555471",
-    "555472",
-    "555473",
-    "555474",
-    "555499",
-    "555500",
-    "555501",
-    "555502",
-    "555503",
-    "555504",
-    "555505",
-    "555506",
-    "555507",
     "555508",
     "555509",
     "555510",
@@ -616,7 +595,32 @@
     "555762",
     "555763",
     "555764",
-    "555765"
+    "555765",
+    "555811",
+    "555812",
+    "555813",
+    "555814",
+    "555815",
+    "555816",
+    "555817",
+    "555818",
+    "555819",
+    "555820",
+    "555821",
+    "555822",
+    "555823",
+    "555824",
+    "555825",
+    "555826",
+    "555827",
+    "555828",
+    "555829",
+    "555830",
+    "555831",
+    "555832",
+    "555833",
+    "555834",
+    "555835"
    ]
   },
   "rwSent": {
@@ -640,7 +644,7 @@
    "06mgd": 1798481194.102213,
    "06r5b": 1798653773.714207,
    "06uzo": 1797805232.150894,
-   "06v21": 1798313032.231979,
+   "06v21": 1798673551.757914,
    "06y26": 1795976223.785586,
    "06yb7": 1794060668.925411,
    "0703c": 1797816553.998306,
@@ -709,9 +713,9 @@
     "status": "a"
    },
    "06rlj": {
-    "chance": 75,
-    "news": "Knock - 75% chance of playing",
-    "status": "d"
+    "chance": 100,
+    "news": "",
+    "status": "a"
    },
    "06v0y": {
     "chance": 100,
@@ -741,9 +745,7 @@
   },
   "fx": {
    "02lm7": {
-    "news": [
-     "Dec 29, 5:11 PM: Grealish is back in contention..."
-    ],
+    "news": [],
     "status": []
    },
    "03rxs": {
@@ -785,7 +787,9 @@
     "status": []
    },
    "06cmm": {
-    "news": [],
+    "news": [
+     "Dec 30, 6:12 PM: Szoboszlai assisted twice to go with..."
+    ],
     "status": []
    },
    "06l4i": {
@@ -795,10 +799,10 @@
     "status": []
    },
    "06rlj": {
-    "news": [],
-    "status": [
-     "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 30"
-    ]
+    "news": [
+     "Dec 30, 1:39 PM: Dorgu (undisclosed) starts against..."
+    ],
+    "status": []
    },
    "06v0y": {
     "news": [],
@@ -984,9 +988,9 @@
     "what": "Oct 26, 12:33 PM: Ayari registered three shots (zero on..."
    },
    "06cmm": {
-    "fx": "2026-12-27 02:23",
-    "rw": "2026-12-27 02:23",
-    "what": "Delivers assist versus Hull"
+    "fx": "2026-12-30 23:32",
+    "rw": "2026-12-30 23:32",
+    "what": "Pair of assists"
    },
    "06do4": {
     "fx": "2026-10-14 23:46",
@@ -1016,8 +1020,8 @@
     "what": "Dec 3, 6:51 PM: Marmoush delivered one assist to go..."
    },
    "06rlj": {
-    "fx": "2026-12-29 16:59",
-    "what": "Dec 29, 6:49 AM: Dorgu (undisclosed) participated in..."
+    "fx": "2026-12-30 23:32",
+    "what": "Dec 30, 1:39 PM: Dorgu (undisclosed) starts against..."
    },
    "06uzo": {
     "fx": "2026-12-27 16:21",
@@ -1127,31 +1131,6 @@
     "zian-flemming-37452": "06uzo"
    },
    "seen": [
-    "555459",
-    "555460",
-    "555461",
-    "555462",
-    "555463",
-    "555464",
-    "555465",
-    "555466",
-    "555467",
-    "555468",
-    "555469",
-    "555470",
-    "555471",
-    "555472",
-    "555473",
-    "555474",
-    "555499",
-    "555500",
-    "555501",
-    "555502",
-    "555503",
-    "555504",
-    "555505",
-    "555506",
-    "555507",
     "555508",
     "555509",
     "555510",
@@ -1326,7 +1305,32 @@
     "555762",
     "555763",
     "555764",
-    "555765"
+    "555765",
+    "555811",
+    "555812",
+    "555813",
+    "555814",
+    "555815",
+    "555816",
+    "555817",
+    "555818",
+    "555819",
+    "555820",
+    "555821",
+    "555822",
+    "555823",
+    "555824",
+    "555825",
+    "555826",
+    "555827",
+    "555828",
+    "555829",
+    "555830",
+    "555831",
+    "555832",
+    "555833",
+    "555834",
+    "555835"
    ]
   },
   "rwSent": {
@@ -1341,7 +1345,7 @@
    "05y9n": 1798563575.35089,
    "068n8": 1795998588.261867,
    "068yc": 1792351343.957616,
-   "06cmm": 1798338196.117474,
+   "06cmm": 1798673550.249076,
    "06do4": 1792021583.080403,
    "06do9": 1793627585.083321,
    "06l4i": 1798627055.404052,
@@ -1364,12 +1368,12 @@
  "yb5sb5camrzcbh8e": {
   "fpl": {
    "02lsa": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
+    "chance": 0,
+    "news": "Suspended until 16 Jan",
+    "status": "s"
    },
-   "03rxs": {
-    "chance": 100,
+   "04abn": {
+    "chance": null,
     "news": "",
     "status": "a"
    },
@@ -1383,8 +1387,13 @@
     "news": "",
     "status": "a"
    },
-   "05r34": {
-    "chance": 100,
+   "056iy": {
+    "chance": null,
+    "news": "",
+    "status": "a"
+   },
+   "05tr1": {
+    "chance": null,
     "news": "",
     "status": "a"
    },
@@ -1393,15 +1402,15 @@
     "news": "",
     "status": "a"
    },
-   "068y0": {
-    "chance": 100,
-    "news": "",
-    "status": "a"
-   },
    "06jgi": {
     "chance": 75,
     "news": "Knee injury - 75% chance of playing",
     "status": "d"
+   },
+   "06mvz": {
+    "chance": 0,
+    "news": "Hamstring injury - Unknown return date",
+    "status": "i"
    },
    "06pia": {
     "chance": 100,
@@ -1419,12 +1428,7 @@
     "status": "a"
    },
    "06rlj": {
-    "chance": 75,
-    "news": "Knock - 75% chance of playing",
-    "status": "d"
-   },
-   "06v07": {
-    "chance": null,
+    "chance": 100,
     "news": "",
     "status": "a"
    },
@@ -1432,11 +1436,6 @@
     "chance": null,
     "news": "",
     "status": "a"
-   },
-   "0793q": {
-    "chance": 75,
-    "news": "Unspecified injury - 75% chance of playing",
-    "status": "d"
    },
    "0794e": {
     "chance": null,
@@ -1447,14 +1446,14 @@
   "fx": {
    "02lsa": {
     "news": [
-     "Dec 26, 1:51 PM: Burn (ankle) is available and in the..."
+     "Dec 30, 4:28 PM: Burn received a red card after a..."
     ],
-    "status": []
+    "status": [
+     "Suspended"
+    ]
    },
-   "03rxs": {
-    "news": [
-     "Dec 30, 3:32 AM: Wilson assisted once to go with two..."
-    ],
+   "04abn": {
+    "news": [],
     "status": []
    },
    "04gpx": {
@@ -1465,7 +1464,11 @@
     "news": [],
     "status": []
    },
-   "05r34": {
+   "056iy": {
+    "news": [],
+    "status": []
+   },
+   "05tr1": {
     "news": [],
     "status": []
    },
@@ -1473,16 +1476,20 @@
     "news": [],
     "status": []
    },
-   "068y0": {
-    "news": [
-     "Dec 30, 4:44 AM: Semenyo had two shots (zero on goal),..."
-    ],
-    "status": []
-   },
    "06jgi": {
-    "news": [],
+    "news": [
+     "Dec 30, 1:46 PM: Munoz (knee) is not in the squad for..."
+    ],
     "status": [
-     "Knee - Late fitness test (Game-time decision) - Expected return Dec 30"
+     "Knee - Out for next game - Expected return Jan 2"
+    ]
+   },
+   "06mvz": {
+    "news": [
+     "Dec 28, 11:28 AM: Savio (hamstring) is intensifying his..."
+    ],
+    "status": [
+     "Hamstring - Late fitness test (Game-time decision) - Expected return Jan 3"
     ]
    },
    "06pia": {
@@ -1502,14 +1509,8 @@
     "status": []
    },
    "06rlj": {
-    "news": [],
-    "status": [
-     "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 30"
-    ]
-   },
-   "06v07": {
     "news": [
-     "Dec 30, 4:46 AM: Cherki registered three crosses (zero..."
+     "Dec 30, 1:39 PM: Dorgu (undisclosed) starts against..."
     ],
     "status": []
    },
@@ -1518,12 +1519,6 @@
      "Dec 30, 4:50 AM: Barry recorded no stats in Tuesday's..."
     ],
     "status": []
-   },
-   "0793q": {
-    "news": [],
-    "status": [
-     "Undisclosed - Late fitness test (Game-time decision) - Expected return Dec 30"
-    ]
    },
    "0794e": {
     "news": [],
@@ -1537,6 +1532,7 @@
    "03am7": 457,
    "03rxs": 260,
    "0477b": 295,
+   "04abn": 453,
    "04adp": 611,
    "04e1e": 10,
    "04gpx": 304,
@@ -1545,9 +1541,11 @@
    "04tig": 446,
    "04ug0": 339,
    "052cb": 36,
+   "056iy": 156,
    "05o4c": 258,
    "05opl": 145,
    "05r34": 431,
+   "05tr1": 91,
    "05u1m": 84,
    "05uht": 40,
    "05ye7": 264,
@@ -1558,6 +1556,7 @@
    "06jgi": 201,
    "06mn0": 106,
    "06mn1": 600,
+   "06mvz": 403,
    "06nbu": 656,
    "06p4k": 416,
    "06pia": 200,
@@ -1587,9 +1586,8 @@
   },
   "lag": {
    "02lsa": {
-    "fx": "2026-12-26 19:23",
-    "rw": "2026-12-26 19:23",
-    "what": "Available, starting Saturday"
+    "fx": "2026-12-30 23:32",
+    "what": "Dec 30, 4:28 PM: Burn received a red card after a..."
    },
    "032f9": {
     "fx": "2026-12-26 22:57",
@@ -1670,9 +1668,8 @@
     "what": "Oct 26, 12:33 PM: Ayari registered three shots (zero on..."
    },
    "06jgi": {
-    "fx": "2026-12-28 18:06",
-    "rw": "2026-12-28 18:06",
-    "what": "Managing persistent knee issue"
+    "fx": "2026-12-30 23:32",
+    "what": "Dec 30, 1:46 PM: Munoz (knee) is not in the squad for..."
    },
    "06mn0": {
     "fx": "2026-12-06 02:44",
@@ -1694,8 +1691,8 @@
     "what": "Makes four saves in Brighton draw"
    },
    "06rlj": {
-    "fx": "2026-12-29 16:59",
-    "what": "Dec 29, 6:49 AM: Dorgu (undisclosed) participated in..."
+    "fx": "2026-12-30 23:32",
+    "what": "Dec 30, 1:39 PM: Dorgu (undisclosed) starts against..."
    },
    "06v07": {
     "fx": "2026-12-30 10:37",
@@ -1789,31 +1786,6 @@
     "yasin-ayari-38732": "068yc"
    },
    "seen": [
-    "555459",
-    "555460",
-    "555461",
-    "555462",
-    "555463",
-    "555464",
-    "555465",
-    "555466",
-    "555467",
-    "555468",
-    "555469",
-    "555470",
-    "555471",
-    "555472",
-    "555473",
-    "555474",
-    "555499",
-    "555500",
-    "555501",
-    "555502",
-    "555503",
-    "555504",
-    "555505",
-    "555506",
-    "555507",
     "555508",
     "555509",
     "555510",
@@ -1988,7 +1960,32 @@
     "555762",
     "555763",
     "555764",
-    "555765"
+    "555765",
+    "555811",
+    "555812",
+    "555813",
+    "555814",
+    "555815",
+    "555816",
+    "555817",
+    "555818",
+    "555819",
+    "555820",
+    "555821",
+    "555822",
+    "555823",
+    "555824",
+    "555825",
+    "555826",
+    "555827",
+    "555828",
+    "555829",
+    "555830",
+    "555831",
+    "555832",
+    "555833",
+    "555834",
+    "555835"
    ]
   },
   "rwSent": {
