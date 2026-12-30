@@ -100,6 +100,52 @@ class Race(unittest.TestCase):
         for f in (lr.read_hub, lr.read_ffs, lr.read_gambler):
             self.assertRaises(ValueError, f, '<html>new design</html>')
 
+    def late(self, looks, whistle=2):
+        """looks: per hour {site: (state of the first race, players per club)}; the match before ends just before look `whistle`"""
+        week = {}
+        for h, sites in enumerate(looks):
+            t = T0 + timedelta(hours=h)
+            for s, (there, xis) in sites.items():
+                m = week.setdefault(s, {})
+                if not m.get('at'):
+                    m['at' if there else 'before'] = lr.stamp(t)
+                lr.after_whistle(week, s, xis, h >= whistle, t)
+        return {s: m['late'].get('at', '')[11:13] for s, m in week.items() if isinstance(m, dict)}, week
+
+    def test_after_the_whistle(self):
+        a, one = {c: [c] for c in CODES}, {c: [c] for c in CODES}
+        one['ARS'] = ['x']
+        up, no = (True, a), (False, {})
+        got, week = self.late([{'tds': no, 'rotowire': up, 'hub': up, 'gambler': (True, {})}] * 3
+                              + [{'tds': up, 'rotowire': up, 'hub': (True, one), 'gambler': (True, {})}])
+        self.assertEqual(got, {'tds': '12', 'rotowire': '', 'hub': '12', 'gambler': ''})      # untouched since: not in this race
+        late = {s: week[s]['late'] for s in got}
+        self.assertEqual([lr.versus(late['tds'], late[s]) for s in ('rotowire', 'hub', 'gambler')], [1, 0, 0])
+        self.assertIn('not changed since', lr.late_line('rotowire', week['rotowire']))
+        self.assertIn('not known', lr.late_line('gambler', week['gambler']))
+
+    def test_ours_up_before_the_whistle(self):
+        a, one, new = {c: [c] for c in CODES}, {c: [c] for c in CODES}, {c: [c, 2] for c in CODES}
+        one['ARS'] = ['x']
+        looks = lambda *xs: [{'tds': (True, x)} for x in xs]
+        self.assertEqual(self.late(looks(a, a, a, one, one))[0], {'tds': ''})                   # a small fix is not a new set
+        self.assertEqual(self.late(looks(a, a, new, new))[0], {'tds': ''})                      # may be from before the whistle
+        self.assertEqual(self.late(looks(a, a, a, new))[0], {'tds': ''})                        # maybe half edited
+        self.assertEqual(self.late(looks(a, a, a, new, new))[0], {'tds': '13'})
+        self.assertEqual(self.late([{'tds': (False, {})}] * 2 + looks(a, a))[0], {'tds': ''})   # the first of its two looks was before
+
+    def test_both_races_are_reported(self):
+        st = {}
+        real = lr.after_whistle
+        with mock.patch.object(lr, 'after_whistle', lambda w, s, x, o, t: real(w, s, x, True, t)):
+            self.go(st, 0)
+            self.go(st, 1, xi(18, 'new'))
+            self.go(st, 2, xi(18, 'new'))
+            self.go(st, 3, xi(18, 'new'), PAIRS)
+        said = self.go(st, 60)[0]
+        self.assertIn('First after the whistle in 1 of 1', said)
+        self.assertEqual(st['18']['lateResult'], 'first')
+
 
 if __name__ == '__main__':
     unittest.main()

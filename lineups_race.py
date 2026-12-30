@@ -11,6 +11,11 @@ opponent. Our page and Fantasy Football Scout show one lineup per club all year,
 before the players do, so theirs count only once `minChangedClubs` clubs differ from the previous gameweek's.
 Ours also have to be the same in two looks in a row, so a half-finished edit never counts in our favour.
 
+A second race starts at the final whistle of the previous gameweek's last match (`late`), because a set made
+before that can't know about the injuries in it. A set counts there if it was completed after the whistle, or was
+already up and changed after it: one new player is enough for another site, for ours it takes `minChangedClubs` clubs.
+Sports Gambler's players are not read, so whether it changed a set that was already up can't be told.
+
 Tells Totti in Telegram when another site is up before us, and after each deadline who was first. Posts nothing.
 The state holds times and fingerprints of the lineups, never another site's names.
 
@@ -183,6 +188,45 @@ def look(week, src, got, gw, games, t):
         mine.update(before=stamp(t), clubs=len(there))
 
 
+def after_whistle(week, src, xis, is_over, t):
+    """The second race: writes down when the site's set was completed, or changed, after the previous gameweek ended.
+    xis: {club: players} as last seen there, empty if the players are not read."""
+    mine = week.get(src, {})
+    late = mine.setdefault('late', {})
+    if not mine or late.get('at'):
+        return
+    marks = {c: mark(map(str, x)) for c, x in xis.items()}
+    if not is_over:
+        if mine.get('at') and marks:
+            late['base'] = marks                        # what was up before the whistle
+        return
+    whistle = week.setdefault('over', stamp(t))         # the first look after it
+    if not mine.get('at'):
+        if mine.get('before', '') >= whistle:
+            late['before'] = mine['before']
+        return
+    # ours were seen twice before they counted, so the first look after the whistle means they were up before it
+    if mine['at'] > whistle or (mine['at'] == whistle and src != US):
+        late['at'] = mine['at']
+        if mine.get('before'):
+            late['before'] = mine['before']
+    elif marks and (src == US and whistle == stamp(t) or 'base' not in late):
+        late.update(base=marks, before=stamp(t))
+    elif marks:
+        changed = sum(late['base'].get(c) != m for c, m in marks.items())
+        if src == US and changed >= lt.OPTS['minChangedClubs'] and late.get('last') != marks:
+            late['last'] = marks                        # maybe half edited: the next look has to be the same
+            return
+        if changed >= (lt.OPTS['minChangedClubs'] if src == US else 1):
+            late['at'] = stamp(t)
+        else:
+            late['before'] = stamp(t)
+            late.pop('last', None)
+    if late.get('at'):
+        late.pop('base', None)
+        late.pop('last', None)
+
+
 def versus(ours, theirs):
     """1: we were first for certain, -1: they were for certain, 0: can't tell."""
     if ours.get('at') and theirs.get('before') and ours['at'] <= theirs['before']:
@@ -205,6 +249,15 @@ def line(src, m):
     return '%s: %s' % (NAMES[src], '%d of 20 clubs up at %s, my last look' % (m.get('clubs', 0), clock(m['before'])) if m.get('before') else 'could not be read')
 
 
+def late_line(src, m):
+    late = m.get('late', {})
+    if late.get('at'):
+        return '%s: %s' % (NAMES[src], clock(late['at']))
+    if m.get('at'):
+        return '%s: up before the whistle, %s' % (NAMES[src], 'not changed since' if late.get('before') else 'later changes not known')
+    return line(src, m)
+
+
 def verdict(week):
     res = {s: versus(week.get(US, {}), week.get(s, {})) for s in SOURCES if s != US}
     if all(v == 1 for v in res.values()):
@@ -220,8 +273,16 @@ def report(gw, st):
     week['result'], text = verdict(week)
     done = [w['result'] for k, w in st.items() if k.isdigit() and w.get('result')]
     order = sorted(SOURCES, key=lambda s: week.get(s, {}).get('at') or '9')
-    return 'Predicted lineups race, Gameweek %d. %s\n\nAll lineups up (checked hourly):\n%s\n\nFirst in %d of %d gameweeks so far.' % (
+    out = 'Predicted lineups race, Gameweek %d. %s\n\nAll lineups up (checked hourly):\n%s\n\nFirst in %d of %d gameweeks so far.' % (
         gw, text, '\n'.join(line(s, week.get(s, {})) for s in order), done.count('first'), len(done))
+    if not week.get('over'):
+        return out
+    late = {s: week.get(s, {}).get('late', {}) for s in SOURCES}
+    week['lateResult'], text = verdict(late)
+    done = [w['lateResult'] for k, w in st.items() if k.isdigit() and w.get('lateResult')]
+    order = sorted(SOURCES, key=lambda s: late[s].get('at') or '9')
+    return out + '\n\nCompleted or updated after Gameweek %d\'s final whistle: %s\n%s\n\nFirst after the whistle in %d of %d gameweeks so far.' % (
+        gw - 1, text, '\n'.join(late_line(s, week.get(s, {})) for s in order), done.count('first'), len(done))
 
 
 # ---------- the run ----------
@@ -260,7 +321,9 @@ def main(args):
         log('no scores: %s: %s' % (type(e).__name__, e))
     squads = ls.players(boot, code)
     coming = [g for g in sorted(events) if events[g] > t][:2]
-    weeks = [(g, lt.matches(boot, fpl('fixtures/?event=%d' % g), g)) for g in coming]
+    fixtures = {g: fpl('fixtures/?event=%d' % g) for g in sorted({n for g in coming for n in (g - 1, g)}) if g in events}
+    over = {g: bool(fixtures.get(g - 1)) and all(f.get('finished_provisional') for f in fixtures[g - 1]) for g in coming}
+    weeks = [(g, lt.matches(boot, fixtures[g], g)) for g in coming]
     weeks = [(g, m) for g, m in weeks if m]
     trouble = st.setdefault('trouble', {})
     for src, read in SOURCES.items():
@@ -278,6 +341,8 @@ def main(args):
             if gw >= first:
                 look(st.setdefault(str(gw), {}), src, got, gw, games, t)
             ls.record(scores, src, got, gw, games, squads, st.get(str(gw), {}).get(src, {}).get('at'))
+            if gw >= first:
+                after_whistle(st[str(gw)], src, scores.get(str(gw), {}).get(src, {}).get('deadline', {}), over[gw], t)
         if show:
             print(NAMES[src], {k: sorted(v) if k == 'games' else {g: len(c) for g, c in v.items()} if k == 'gw' else len(v) for k, v in got.items()})
     for gw, _ in weeks:
