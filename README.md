@@ -38,6 +38,7 @@ Telegram feed for a Fantrax league, run by GitHub Actions: nothing needs to be o
   was first seen on our page and on RotoWire, Fantasy Football Hub, Fantasy Football Scout and Sports Gambler.
   Telegram hears when another site is up before us, and after each deadline who was first. It only counts as
   first when our lineups were up before the last look at which the other site's were not. Posts nothing.
+  A second race starts at the previous gameweek's final whistle: who first completed, or updated, a full set after it.
   It also scores them (`lineups_score.py`): the lineups each site showed at the last look before the deadline, and when it
   first had them all, against the real starters from the official FPL game. Telegram gets the result once a
   gameweek is over. Sports Gambler is only timed. A name it can't place is reported; add it to `HAND`.
