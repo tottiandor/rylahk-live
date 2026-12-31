@@ -108,6 +108,12 @@ def full(name):
     return lt.NICK.get(norm(name), name)
 
 
+def first(best, kept):
+    """The one to show, and whether others have as many points. Of those level on points: the one with XXPts, then the higher XXPts."""
+    level = [p for p in best if p['pts'] == best[0]['pts']]
+    return max(level, key=lambda p: kept[p['id']][-1][2] if p['id'] in kept else -99), len(level) > 1
+
+
 def rows(p):
     """[[words, count, points, stat]], most points first. They must add up to what Fantrax says."""
     out = [[STATS[k][3 if n == 1 else 4], n, worth(p['pos'], k) * n, k] for k, n in p['st'].items() if n and worth(p['pos'], k)]
@@ -370,13 +376,13 @@ def beats(log_):
 
 # ---------- what it looks like and says ----------
 
-def build(gw, p, home, away, ko, score, xx):
+def build(gw, p, home, away, ko, score, xx, tied=False):
     """What reel/pitch.js draws."""
     table, m = rows(p), match_file(home, away, ko)
     name = espn_name(m, p)
     found = plays(m, name, p['club'])
     heat = pitchapi(home, away, ko, found, p, name)
-    d = {'gw': gw, 'name': full(p['name']), 'sur': lt.short(p['name']), 'pts': p['pts'], 'score': score, 'rows': [[STATS[r[3]][3], STATS[r[3]][4], r[1], r[2]] for r in table], 'heat': heat,
+    d = {'gw': gw, 'top': 'joint top' if tied else 'top', 'name': full(p['name']), 'sur': lt.short(p['name']), 'pts': p['pts'], 'score': score, 'rows': [[STATS[r[3]][3], STATS[r[3]][4], r[1], r[2]] for r in table], 'heat': heat,
          'ev': events(p, table, found, logged(p, ko, m)), 'xx': show(xx[-1][2]) if xx else '', 'season': xx if xx and len(xx) >= 4 else []}
     d['beats'] = beats(d['season'])
     d['step'] = round(min(1.25, 21 / len(d['ev'])), 3)
@@ -398,7 +404,7 @@ def text(network, d, others):
     o = OPTS['text'][network]
     good = [r for r in d['rows'] if r[3] > 0]
     best = good[:4]
-    return o['text'].format(gw=d['gw'], name=d['name'], points=show(d['pts']), score=d['score'], stats=', '.join('%d %s' % (r[2], r[r[2] != 1]) for r in best),
+    return o['text'].format(gw=d['gw'], top=d['top'], name=d['name'], points=show(d['pts']), score=d['score'], stats=', '.join('%d %s' % (r[2], r[r[2] != 1]) for r in best),
                             more=' and the smaller stats' if len(good) > 4 else '',
                             xx='\n' + o['xx'].format(xx=d['xx']) if d['xx'] else '', others=', '.join('%s (%s)' % (full(q['name']), show(q['pts'])) for q in others))
 
@@ -500,7 +506,9 @@ def main(args):
             save()
 
     try:
-        p = best[0]
+        p, tied = first(best, kept.get('players') or {} if kept.get('gw') == gw else {})
+        best.remove(p)
+        best.insert(0, p)                                    # best[1:5] are the others in the caption
         played = [(h, a, k) for h, a, k in games if p['club'] in (h, a)]
         if len(played) != 1 or p['games'] > 1:
             raise NotReady('%s played %d matches, the video can only show one' % (p['name'], max(len(played), int(p['games']))))
@@ -511,7 +519,7 @@ def main(args):
         xx = (kept.get('players') or {}).get(p['id']) if kept.get('gw') == gw else None
         if xx:
             xx[-1][1] = p['pts']                             # corrected since they were kept
-        d = build(gw, p, home, away, ko, score, xx)
+        d = build(gw, p, home, away, ko, score, xx, tied)
     except (NotReady, RuntimeError) as e:
         tell('not sent: %s.' % e)
         return 1
