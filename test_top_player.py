@@ -90,10 +90,20 @@ class Text(unittest.TestCase):
 
 
     def test_short_match_and_accents(self):
-        d = {'gw': 17, 'name': tp.full('Joao Pedro'), 'pts': 34, 'score': '', 'xx': '', 'rows': [['goal', 'goals', 3, 27], ['time dispossessed', 'times dispossessed', 1, -.5]]}
+        d = {'gw': 17, 'top': 'top', 'name': tp.full('Joao Pedro'), 'pts': 34, 'score': '', 'xx': '', 'rows': [['goal', 'goals', 3, 27], ['time dispossessed', 'times dispossessed', 1, -.5]]}
         t = tp.text('instagram', d, [])
         self.assertTrue(t.startswith('João Pedro'))
         self.assertNotIn('smaller', t)
+
+
+class Tie(unittest.TestCase):
+    def test_level_on_points(self):
+        a, b, c = ({**BARNES, 'id': i, 'pts': n} for i, n in (('a', 36), ('b', 36), ('c', 35)))
+        kept = {'a': [[18, 36, 15]], 'b': [[18, 36, 20]]}
+        self.assertEqual(tp.first([a, b, c], kept), (b, True))
+        self.assertEqual(tp.first([a, b, c], {'b': [[18, 36, 2]]}), (b, True))
+        self.assertEqual(tp.first([a, b, c], {}), (a, True))
+        self.assertEqual(tp.first([a, c], kept), (a, False))
 
 
 class Run(unittest.TestCase):
@@ -134,6 +144,12 @@ class Run(unittest.TestCase):
     def test_refused_is_tried_again(self):
         store = self.go(side_effect=lt.Refused('no'))[3]
         self.assertEqual(self.go(state=store[tp.STATE])[1].call_count, 2)
+
+    def test_joint_top_scorer_is_called_that(self):
+        words = [c.args[2] for c in self.go(best=[BARNES, {**OTHER, 'pts': 41.25}])[1].call_args_list]
+        self.assertTrue(all('joint top' in w for w in words))
+        self.assertIn('Next Man (41.25)', words[1])
+        self.assertNotIn('joint', self.go()[1].call_args.args[2])
 
     def test_two_matches_stop_it(self):
         r, create, tg, _ = self.go(best=[{**BARNES, 'games': 2}])

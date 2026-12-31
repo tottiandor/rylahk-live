@@ -54,7 +54,7 @@ const LOGO=`<circle r="409" fill="${INK}"/>`+['bridge','ribbg','rib','ball','qui
 for(const n of['rib','ribbg','ball','bridge','mic','quill'])(new Image()).src=`l_${n}.png`;
 const match=t=>{const v=total(t),last=EV.filter(e=>t>=e.t).pop(),k=last&&last.p?1+.13*Math.sin(cl((t-last.t)/.35)*Math.PI):1,[sx,sy]=shake(t,EV.filter(e=>e.p>=6).map(e=>e.t+.02),10),nm=D.name.toUpperCase();
  return(`<rect width="1080" height="1920" fill="${INK}"/><path d="M0 0H1080V306L0 340Z" fill="${GOLD}"/><path d="M0 0H1080V306L0 340Z" fill="url(#dots)" opacity=".1"/>`
- +P(`GW${D.gw} top scorer`,52,82,34,{fill:INK})+T(esc(nm),50,216,fit(nm,104,D.xx?525:620))+P(esc(D.score),52,272,fit(D.score,30,D.xx?525:620,'OS'),{fill:INK})
+ +P(`GW${D.gw} ${D.top} scorer`,52,82,34,{fill:INK})+T(esc(nm),50,216,fit(nm,104,D.xx?525:620))+P(esc(D.score),52,272,fit(D.score,30,D.xx?525:620,'OS'),{fill:INK})
  +(D.xx?G(T(num(Math.round(v*4)/4),0,0,Math.min(...EV.map(e=>fit(num(e.b),112,228))),{a:'end',fill:RED}),868,216,k)+P('Fantrax points',868,272,27,{a:'end',fill:INK})+T(D.xx,1030,216,fit(D.xx,78,130),{a:'end'})+P('XXPts',1030,272,27,{a:'end',fill:INK})
   :G(T(num(Math.round(v*4)/4),0,0,fit(num(z),124,280),{a:'end',fill:RED}),1030,216,k)+P('Fantrax points',1030,272,30,{a:'end',fill:INK}))
  +G(`<g opacity="${eo(pr(t,END+.2,.9))}">${HEAT}</g>`+PITCH+PTS.map(p=>land(p,t)).join('')+PTS.map(p=>label(p,t)).join(''),sx,sy)
