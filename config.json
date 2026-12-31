@@ -132,6 +132,7 @@
     "league": "yb5sb5camrzcbh8e",
     "pitchapiLeague": "l_4WFCIZ",
     "weekday": 2,
+    "alsoOn": ["2027-01-01"],
     "hourUK": 13,
     "lastHourUK": 20,
     "maxDays": 9,
@@ -146,7 +147,7 @@
       }
     }
   },
-  "_topPlayer": "The top Fantrax scorer of the last finished gameweek as a video on X and Instagram (top_player.py), on weekday (0 = Monday) at hourUK, not later than lastHourUK. league = whose scoring counts (it must be Fantrax Default Scoring). maxDays = older gameweeks are not posted. The XXPts come from the Waiver Wire data pull (workflow 'top player', mode xx).",
+  "_topPlayer": "The top Fantrax scorer of the last finished gameweek as a video on X and Instagram (top_player.py), on weekday (0 = Monday) and on the alsoOn dates, at hourUK, not later than lastHourUK. league = whose scoring counts (it must be Fantrax Default Scoring). maxDays = older gameweeks are not posted. The XXPts come from the Waiver Wire data pull (workflow 'top player', mode xx).",
   "prepCarousel": {
     "enabled": true,
     "category": "Gameweek Prep",

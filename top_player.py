@@ -431,9 +431,9 @@ create.cover = 1600
 
 
 def slot(t):
-    """When it goes out, seen from t: at hourUK on Wednesday, or soon if that has passed. None: not the time. Work starts an hour early."""
+    """When it goes out, seen from t: at hourUK on Wednesday or an alsoOn date, or soon if that has passed. None: not the time. Work starts an hour early."""
     k = lt.london(t)
-    if k.weekday() != OPTS['weekday'] or not OPTS['hourUK'] - 1 <= k.hour < OPTS['lastHourUK']:
+    if (k.weekday() != OPTS['weekday'] and k.strftime('%Y-%m-%d') not in OPTS['alsoOn']) or not OPTS['hourUK'] - 1 <= k.hour < OPTS['lastHourUK']:
         return None
     return t + max(timedelta(minutes=10), k.replace(hour=OPTS['hourUK'], minute=0, second=0, microsecond=0) - k)
 

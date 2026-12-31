@@ -127,6 +127,13 @@ class Run(unittest.TestCase):
         self.assertEqual(self.story, [('instagram', [{'video': {'id': 'asset'}}], datetime(2026, 12, 23, 13, tzinfo=UTC))])
         self.assertEqual(self.go(state=store[tp.STATE])[1].call_count, 0)
 
+    def test_extra_day(self):
+        friday = WED + timedelta(days=2)
+        self.assertEqual(self.go(t=friday)[1].call_count, 0)
+        with mock.patch.dict(tp.OPTS, alsoOn=['2026-12-25']):
+            self.assertEqual(self.go(t=friday)[1].call_args.args[4], datetime(2026, 12, 25, 13, tzinfo=UTC))
+            self.assertEqual(self.go(t=friday + timedelta(days=1))[1].call_count, 0)
+
     def test_other_times(self):
         for t in (WED - timedelta(days=1), WED - timedelta(hours=2), WED + timedelta(hours=9), WED + timedelta(days=14)):
             self.assertEqual(self.go(t=t)[1].call_count, 0)
