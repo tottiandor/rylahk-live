@@ -62,10 +62,20 @@
  },
  "sched": {
   "days": [
-   "20261231"
+   "20261231",
+   "20270101"
   ],
-  "matches": [],
-  "t": 1798746312.801713
+  "matches": [
+   {
+    "away": "Everton",
+    "club": true,
+    "home": "Leeds United",
+    "id": "401879182",
+    "kickoff": "2027-01-01T20:00Z",
+    "slug": "eng.1"
+   }
+  ],
+  "t": 1798765071.342459
  },
  "sent": [
   "401878730|5cfv4rkwmrcniqha|lineup",
