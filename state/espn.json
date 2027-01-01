@@ -62,7 +62,8 @@
  },
  "sched": {
   "days": [
-   "20270101"
+   "20270101",
+   "20270102"
   ],
   "matches": [
    {
@@ -72,9 +73,73 @@
     "id": "401879182",
     "kickoff": "2027-01-01T20:00Z",
     "slug": "eng.1"
+   },
+   {
+    "away": "Manchester United",
+    "club": true,
+    "home": "Brighton & Hove Albion",
+    "id": "401878728",
+    "kickoff": "2027-01-02T12:30Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Ipswich Town",
+    "club": true,
+    "home": "Arsenal",
+    "id": "401879185",
+    "kickoff": "2027-01-02T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Crystal Palace",
+    "club": true,
+    "home": "Brentford",
+    "id": "401879184",
+    "kickoff": "2027-01-02T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Coventry City",
+    "club": true,
+    "home": "Liverpool",
+    "id": "401879181",
+    "kickoff": "2027-01-02T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Fulham",
+    "club": true,
+    "home": "Nottingham Forest",
+    "id": "401879179",
+    "kickoff": "2027-01-02T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Hull City",
+    "club": true,
+    "home": "Sunderland",
+    "id": "401879178",
+    "kickoff": "2027-01-02T15:00Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Aston Villa",
+    "club": true,
+    "home": "AFC Bournemouth",
+    "id": "401878729",
+    "kickoff": "2027-01-02T17:30Z",
+    "slug": "eng.1"
+   },
+   {
+    "away": "Jordan",
+    "club": false,
+    "home": "Saudi Arabia",
+    "id": "401931515",
+    "kickoff": "2027-01-02T15:00Z",
+    "slug": "fifa.friendly"
    }
   ],
-  "t": 1798843431.758913
+  "t": 1798843562.162591
  },
  "sent": [
   "401878730|5cfv4rkwmrcniqha|lineup",
