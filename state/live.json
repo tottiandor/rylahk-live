@@ -7,7 +7,7 @@
   },
   "finalSent": false,
   "games": {
-   "06mal": "EVE 0 @ LEE 3 48'|06mal|2"
+   "06mal": "EVE 0 @ LEE 3 Halftime|06mal|2"
   },
   "labels": {
    "5010#6002#-1": "KP",
@@ -570,26 +570,12 @@
  "rylahk": {
   "announced": true,
   "digest": {
-   "850o6ko7mrsux39s": {
-    "05ybq": {
-     "CLR": [
-      1.0,
-      0.25
-     ]
-    }
-   },
-   "wfwa6qr6mrsux39t": {
-    "078wo": {
-     "Int": [
-      1.0,
-      1.0
-     ]
-    }
-   }
+   "850o6ko7mrsux39s": {},
+   "wfwa6qr6mrsux39t": {}
   },
   "finalSent": false,
   "games": {
-   "06mal": "EVE 0 @ LEE 3 48'|06mal|2"
+   "06mal": "EVE 0 @ LEE 3 Halftime|06mal|2"
   },
   "labels": {
    "5010#6002#-1": "KP",
@@ -642,7 +628,7 @@
    "5020#6280#-1": "YC",
    "5020#6362#-1": "AT"
   },
-  "lastDigest": 1798836364.6972013,
+  "lastDigest": 1798836685.6851742,
   "me": "wfwa6qr6mrsux39t",
   "names": {
    "02lm7": {
@@ -1334,7 +1320,7 @@
   },
   "finalSent": false,
   "games": {
-   "06mal": "EVE 0 @ LEE 3 48'|06mal|2"
+   "06mal": "EVE 0 @ LEE 3 Halftime|06mal|2"
   },
   "labels": {
    "5010#6002#-1": "KP",
