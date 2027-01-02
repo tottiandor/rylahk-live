@@ -120,17 +120,9 @@
     "id": "401878729",
     "kickoff": "2027-01-02T17:30Z",
     "slug": "eng.1"
-   },
-   {
-    "away": "Jordan",
-    "club": false,
-    "home": "Saudi Arabia",
-    "id": "401931515",
-    "kickoff": "2027-01-02T15:00Z",
-    "slug": "fifa.friendly"
    }
   ],
-  "t": 1798858332.359945
+  "t": 1798883974.467298
  },
  "sent": [
   "401878730|5cfv4rkwmrcniqha|lineup",
