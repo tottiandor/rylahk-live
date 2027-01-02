@@ -27,6 +27,8 @@ permissions:
 
 jobs:
   live:
+    # off once the server runs it (repository variable ON_SERVER=1); a manual run still works
+    if: vars.ON_SERVER != '1' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -51,7 +53,7 @@ jobs:
           fi
       - name: start the next run
         # only after a clean run (a crash must not loop), never after a replay
-        if: success() && !inputs.replay
+        if: success() && !inputs.replay && vars.ON_SERVER != '1'
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONUTF8: '1'
